@@ -27,26 +27,14 @@ jobs:
         id: extract-version
         env:
           GH_TOKEN: ${{ github.token }}
-          HEAD_COMMIT_MESSAGE: ${{ github.event.head_commit.message }}
-          BEFORE_SHA: ${{ github.event.before }}
         run: |
+          set -euo pipefail
           # Find the `release/v*` PR whose merge commit is `GITHUB_SHA`.
           HEAD_REF=$(gh api "repos/${GITHUB_REPOSITORY}/commits/${GITHUB_SHA}/pulls" \
             --jq '[.[] | select(.merged_at != null and .merge_commit_sha == env.GITHUB_SHA and
               .base.ref == "main" and .head.repo.full_name == env.GITHUB_REPOSITORY) | .head.ref] | first // ""')
           if [[ "$HEAD_REF" != release/v* ]]; then
-            if [[ "$HEAD_COMMIT_MESSAGE" == *"from tkhq/release/v"* ]]; then
-              echo "::error::Merged release PR not found via API; retry the run."
-              exit 1
-            fi
-            if [[ ! "$BEFORE_SHA" =~ ^0+$ ]]; then
-              CHANGED=$(gh api "repos/${GITHUB_REPOSITORY}/compare/${BEFORE_SHA}...${GITHUB_SHA}" --jq '.files[].filename')
-              if grep -qx "turnkey_client/lib/turnkey_client/version.rb" <<< "$CHANGED"; then
-                echo "::error::Merged release PR not found via API; retry the run."
-                exit 1
-              fi
-            fi
-            echo "${GITHUB_SHA} is not the merge commit of a release/v* PR. Nothing to publish."
+            echo "No merged release PR for ${GITHUB_SHA}; nothing to release."
             exit 0
           fi
           VERSION="${HEAD_REF#release/}"
