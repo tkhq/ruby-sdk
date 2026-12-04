@@ -1,0 +1,6 @@
+# CI workflows.
+/.github/workflows/ @tkhq/dependency-reviewers
+
+# Gem build config that the publish workflow runs.
+/turnkey_client/turnkey_client.gemspec @tkhq/dependency-reviewers
+/turnkey_client/Gemfile @tkhq/dependency-reviewers
