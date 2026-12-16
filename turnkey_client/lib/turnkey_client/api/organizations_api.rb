@@ -16,7 +16,7 @@ module TurnkeyClient
       @api_client = api_client
     end
     # Create sub-organization
-    # Create a new sub-organization.
+    # Create a new sub-organization. Each root user must have at least one valid credential: an API key, an authenticator, an OAuth provider, a wallet authenticator, or an email or phone number with a login method enabled on the sub-organization (email, email OTP, or SMS).
     # @param body 
     # @param [Hash] opts the optional parameters
     # @return [ActivityResponse]
@@ -26,7 +26,7 @@ module TurnkeyClient
     end
 
     # Create sub-organization
-    # Create a new sub-organization.
+    # Create a new sub-organization. Each root user must have at least one valid credential: an API key, an authenticator, an OAuth provider, a wallet authenticator, or an email or phone number with a login method enabled on the sub-organization (email, email OTP, or SMS).
     # @param body 
     # @param [Hash] opts the optional parameters
     # @return [Array<(ActivityResponse, Integer, Hash)>] ActivityResponse data, response status code and response headers
@@ -70,64 +70,6 @@ module TurnkeyClient
 
       if @api_client.config.debugging
         @api_client.config.logger.debug "API called: OrganizationsApi#create_sub_organization\nData: #{data.inspect}\nStatus code: #{status_code}\nHeaders: #{headers}"
-      end
-      return data, status_code, headers
-    end
-    # Create webhook endpoint
-    # Create a webhook endpoint for an organization.
-    # @param body 
-    # @param [Hash] opts the optional parameters
-    # @return [ActivityResponse]
-    def create_webhook_endpoint(body, opts = {})
-      data, _status_code, _headers = create_webhook_endpoint_with_http_info(body, opts)
-      data
-    end
-
-    # Create webhook endpoint
-    # Create a webhook endpoint for an organization.
-    # @param body 
-    # @param [Hash] opts the optional parameters
-    # @return [Array<(ActivityResponse, Integer, Hash)>] ActivityResponse data, response status code and response headers
-    def create_webhook_endpoint_with_http_info(body, opts = {})
-      if @api_client.config.debugging
-        @api_client.config.logger.debug 'Calling API: OrganizationsApi.create_webhook_endpoint ...'
-      end
-      # verify the required parameter 'body' is set
-      if @api_client.config.client_side_validation && body.nil?
-        fail ArgumentError, "Missing the required parameter 'body' when calling OrganizationsApi.create_webhook_endpoint"
-      end
-      # resource path
-      local_var_path = '/public/v1/submit/create_webhook_endpoint'
-
-      # query parameters
-      query_params = opts[:query_params] || {}
-
-      # header parameters
-      header_params = opts[:header_params] || {}
-      # HTTP header 'Accept' (if needed)
-      header_params['Accept'] = @api_client.select_header_accept(['application/json'])
-      # HTTP header 'Content-Type'
-      header_params['Content-Type'] = @api_client.select_header_content_type(['application/json'])
-
-      # form parameters
-      form_params = opts[:form_params] || {}
-
-      # http body (model)
-      post_body = opts[:body] || @api_client.object_to_http_body(body) 
-
-      return_type = opts[:return_type] || 'ActivityResponse' 
-
-      auth_names = opts[:auth_names] || ['ApiKeyAuth', 'AuthenticatorAuth']
-      data, status_code, headers = @api_client.call_api(:POST, local_var_path,
-        :header_params => header_params,
-        :query_params => query_params,
-        :form_params => form_params,
-        :body => post_body,
-        :auth_names => auth_names,
-        :return_type => return_type)
-
-      if @api_client.config.debugging
-        @api_client.config.logger.debug "API called: OrganizationsApi#create_webhook_endpoint\nData: #{data.inspect}\nStatus code: #{status_code}\nHeaders: #{headers}"
       end
       return data, status_code, headers
     end
@@ -186,64 +128,6 @@ module TurnkeyClient
 
       if @api_client.config.debugging
         @api_client.config.logger.debug "API called: OrganizationsApi#delete_sub_organization\nData: #{data.inspect}\nStatus code: #{status_code}\nHeaders: #{headers}"
-      end
-      return data, status_code, headers
-    end
-    # Delete webhook endpoint
-    # Delete a webhook endpoint for an organization.
-    # @param body 
-    # @param [Hash] opts the optional parameters
-    # @return [ActivityResponse]
-    def delete_webhook_endpoint(body, opts = {})
-      data, _status_code, _headers = delete_webhook_endpoint_with_http_info(body, opts)
-      data
-    end
-
-    # Delete webhook endpoint
-    # Delete a webhook endpoint for an organization.
-    # @param body 
-    # @param [Hash] opts the optional parameters
-    # @return [Array<(ActivityResponse, Integer, Hash)>] ActivityResponse data, response status code and response headers
-    def delete_webhook_endpoint_with_http_info(body, opts = {})
-      if @api_client.config.debugging
-        @api_client.config.logger.debug 'Calling API: OrganizationsApi.delete_webhook_endpoint ...'
-      end
-      # verify the required parameter 'body' is set
-      if @api_client.config.client_side_validation && body.nil?
-        fail ArgumentError, "Missing the required parameter 'body' when calling OrganizationsApi.delete_webhook_endpoint"
-      end
-      # resource path
-      local_var_path = '/public/v1/submit/delete_webhook_endpoint'
-
-      # query parameters
-      query_params = opts[:query_params] || {}
-
-      # header parameters
-      header_params = opts[:header_params] || {}
-      # HTTP header 'Accept' (if needed)
-      header_params['Accept'] = @api_client.select_header_accept(['application/json'])
-      # HTTP header 'Content-Type'
-      header_params['Content-Type'] = @api_client.select_header_content_type(['application/json'])
-
-      # form parameters
-      form_params = opts[:form_params] || {}
-
-      # http body (model)
-      post_body = opts[:body] || @api_client.object_to_http_body(body) 
-
-      return_type = opts[:return_type] || 'ActivityResponse' 
-
-      auth_names = opts[:auth_names] || ['ApiKeyAuth', 'AuthenticatorAuth']
-      data, status_code, headers = @api_client.call_api(:POST, local_var_path,
-        :header_params => header_params,
-        :query_params => query_params,
-        :form_params => form_params,
-        :body => post_body,
-        :auth_names => auth_names,
-        :return_type => return_type)
-
-      if @api_client.config.debugging
-        @api_client.config.logger.debug "API called: OrganizationsApi#delete_webhook_endpoint\nData: #{data.inspect}\nStatus code: #{status_code}\nHeaders: #{headers}"
       end
       return data, status_code, headers
     end
@@ -306,7 +190,7 @@ module TurnkeyClient
       return data, status_code, headers
     end
     # Get sub-organizations
-    # Get all suborg IDs associated given a parent org ID and an optional filter.
+    # Get all suborg IDs (verified and unverified) associated with a given parent organization ID and an optional filter.
     # @param body 
     # @param [Hash] opts the optional parameters
     # @return [GetSubOrgIdsResponse]
@@ -316,7 +200,7 @@ module TurnkeyClient
     end
 
     # Get sub-organizations
-    # Get all suborg IDs associated given a parent org ID and an optional filter.
+    # Get all suborg IDs (verified and unverified) associated with a given parent organization ID and an optional filter.
     # @param body 
     # @param [Hash] opts the optional parameters
     # @return [Array<(GetSubOrgIdsResponse, Integer, Hash)>] GetSubOrgIdsResponse data, response status code and response headers
@@ -364,7 +248,7 @@ module TurnkeyClient
       return data, status_code, headers
     end
     # Get verified sub-organizations
-    # Get all email or phone verified suborg IDs associated given a parent org ID.
+    # Get all verified suborg IDs associated with a given parent organization ID and an optional filter.
     # @param body 
     # @param [Hash] opts the optional parameters
     # @return [GetVerifiedSubOrgIdsResponse]
@@ -374,7 +258,7 @@ module TurnkeyClient
     end
 
     # Get verified sub-organizations
-    # Get all email or phone verified suborg IDs associated given a parent org ID.
+    # Get all verified suborg IDs associated with a given parent organization ID and an optional filter.
     # @param body 
     # @param [Hash] opts the optional parameters
     # @return [Array<(GetVerifiedSubOrgIdsResponse, Integer, Hash)>] GetVerifiedSubOrgIdsResponse data, response status code and response headers
@@ -418,64 +302,6 @@ module TurnkeyClient
 
       if @api_client.config.debugging
         @api_client.config.logger.debug "API called: OrganizationsApi#get_verified_sub_org_ids\nData: #{data.inspect}\nStatus code: #{status_code}\nHeaders: #{headers}"
-      end
-      return data, status_code, headers
-    end
-    # List webhook endpoints
-    # List webhook endpoints within an organization.
-    # @param body 
-    # @param [Hash] opts the optional parameters
-    # @return [ListWebhookEndpointsResponse]
-    def list_webhook_endpoints(body, opts = {})
-      data, _status_code, _headers = list_webhook_endpoints_with_http_info(body, opts)
-      data
-    end
-
-    # List webhook endpoints
-    # List webhook endpoints within an organization.
-    # @param body 
-    # @param [Hash] opts the optional parameters
-    # @return [Array<(ListWebhookEndpointsResponse, Integer, Hash)>] ListWebhookEndpointsResponse data, response status code and response headers
-    def list_webhook_endpoints_with_http_info(body, opts = {})
-      if @api_client.config.debugging
-        @api_client.config.logger.debug 'Calling API: OrganizationsApi.list_webhook_endpoints ...'
-      end
-      # verify the required parameter 'body' is set
-      if @api_client.config.client_side_validation && body.nil?
-        fail ArgumentError, "Missing the required parameter 'body' when calling OrganizationsApi.list_webhook_endpoints"
-      end
-      # resource path
-      local_var_path = '/public/v1/query/list_webhook_endpoints'
-
-      # query parameters
-      query_params = opts[:query_params] || {}
-
-      # header parameters
-      header_params = opts[:header_params] || {}
-      # HTTP header 'Accept' (if needed)
-      header_params['Accept'] = @api_client.select_header_accept(['application/json'])
-      # HTTP header 'Content-Type'
-      header_params['Content-Type'] = @api_client.select_header_content_type(['application/json'])
-
-      # form parameters
-      form_params = opts[:form_params] || {}
-
-      # http body (model)
-      post_body = opts[:body] || @api_client.object_to_http_body(body) 
-
-      return_type = opts[:return_type] || 'ListWebhookEndpointsResponse' 
-
-      auth_names = opts[:auth_names] || ['ApiKeyAuth', 'AuthenticatorAuth']
-      data, status_code, headers = @api_client.call_api(:POST, local_var_path,
-        :header_params => header_params,
-        :query_params => query_params,
-        :form_params => form_params,
-        :body => post_body,
-        :auth_names => auth_names,
-        :return_type => return_type)
-
-      if @api_client.config.debugging
-        @api_client.config.logger.debug "API called: OrganizationsApi#list_webhook_endpoints\nData: #{data.inspect}\nStatus code: #{status_code}\nHeaders: #{headers}"
       end
       return data, status_code, headers
     end
@@ -592,64 +418,6 @@ module TurnkeyClient
 
       if @api_client.config.debugging
         @api_client.config.logger.debug "API called: OrganizationsApi#update_root_quorum\nData: #{data.inspect}\nStatus code: #{status_code}\nHeaders: #{headers}"
-      end
-      return data, status_code, headers
-    end
-    # Update webhook endpoint
-    # Update a webhook endpoint for an organization.
-    # @param body 
-    # @param [Hash] opts the optional parameters
-    # @return [ActivityResponse]
-    def update_webhook_endpoint(body, opts = {})
-      data, _status_code, _headers = update_webhook_endpoint_with_http_info(body, opts)
-      data
-    end
-
-    # Update webhook endpoint
-    # Update a webhook endpoint for an organization.
-    # @param body 
-    # @param [Hash] opts the optional parameters
-    # @return [Array<(ActivityResponse, Integer, Hash)>] ActivityResponse data, response status code and response headers
-    def update_webhook_endpoint_with_http_info(body, opts = {})
-      if @api_client.config.debugging
-        @api_client.config.logger.debug 'Calling API: OrganizationsApi.update_webhook_endpoint ...'
-      end
-      # verify the required parameter 'body' is set
-      if @api_client.config.client_side_validation && body.nil?
-        fail ArgumentError, "Missing the required parameter 'body' when calling OrganizationsApi.update_webhook_endpoint"
-      end
-      # resource path
-      local_var_path = '/public/v1/submit/update_webhook_endpoint'
-
-      # query parameters
-      query_params = opts[:query_params] || {}
-
-      # header parameters
-      header_params = opts[:header_params] || {}
-      # HTTP header 'Accept' (if needed)
-      header_params['Accept'] = @api_client.select_header_accept(['application/json'])
-      # HTTP header 'Content-Type'
-      header_params['Content-Type'] = @api_client.select_header_content_type(['application/json'])
-
-      # form parameters
-      form_params = opts[:form_params] || {}
-
-      # http body (model)
-      post_body = opts[:body] || @api_client.object_to_http_body(body) 
-
-      return_type = opts[:return_type] || 'ActivityResponse' 
-
-      auth_names = opts[:auth_names] || ['ApiKeyAuth', 'AuthenticatorAuth']
-      data, status_code, headers = @api_client.call_api(:POST, local_var_path,
-        :header_params => header_params,
-        :query_params => query_params,
-        :form_params => form_params,
-        :body => post_body,
-        :auth_names => auth_names,
-        :return_type => return_type)
-
-      if @api_client.config.debugging
-        @api_client.config.logger.debug "API called: OrganizationsApi#update_webhook_endpoint\nData: #{data.inspect}\nStatus code: #{status_code}\nHeaders: #{headers}"
       end
       return data, status_code, headers
     end

@@ -12,13 +12,13 @@ require 'date'
 
 module TurnkeyClient
   class SignRawPayloadResult
-    # Component of an ECSDA signature.
+    # Component of a cryptographic signature, meaning varies based on signing scheme.
     attr_accessor :r
 
-    # Component of an ECSDA signature.
+    # Component of a cryptographic signature, meaning varies based on signing scheme.
     attr_accessor :s
 
-    # Component of an ECSDA signature.
+    # Recovery ID for ECDSA signatures, \"00\" otherwise.
     attr_accessor :v
 
     # Attribute mapping from ruby-style variable name to JSON key.

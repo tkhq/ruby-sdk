@@ -18,6 +18,8 @@ module TurnkeyClient
     REQUIRES_CONSENSUS = 'OUTCOME_REQUIRES_CONSENSUS'.freeze
     REJECTED = 'OUTCOME_REJECTED'.freeze
     ERROR = 'OUTCOME_ERROR'.freeze
+    REQUIRES_AUTHENTICATORS = 'OUTCOME_REQUIRES_AUTHENTICATORS'.freeze
+    TIME_INACTIVE = 'OUTCOME_TIME_INACTIVE'.freeze
 
     # Builds the enum from string
     # @param [String] The enum value in the form of the string

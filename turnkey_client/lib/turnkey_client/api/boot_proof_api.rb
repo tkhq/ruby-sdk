@@ -15,8 +15,8 @@ module TurnkeyClient
     def initialize(api_client = ApiClient.default)
       @api_client = api_client
     end
-    # Get a specific boot proof
-    # Get the boot proof for a given ephemeral key.
+    # Get a specific Boot Proof
+    # Get the Boot Proof for a given ephemeral key.
     # @param body 
     # @param [Hash] opts the optional parameters
     # @return [BootProofResponse]
@@ -25,8 +25,8 @@ module TurnkeyClient
       data
     end
 
-    # Get a specific boot proof
-    # Get the boot proof for a given ephemeral key.
+    # Get a specific Boot Proof
+    # Get the Boot Proof for a given ephemeral key.
     # @param body 
     # @param [Hash] opts the optional parameters
     # @return [Array<(BootProofResponse, Integer, Hash)>] BootProofResponse data, response status code and response headers
@@ -73,8 +73,8 @@ module TurnkeyClient
       end
       return data, status_code, headers
     end
-    # Get the latest boot proof for an app
-    # Get the latest boot proof for a given enclave app name.
+    # Get the latest Boot Proof for an app
+    # Get the latest Boot Proof for a given enclave app name.
     # @param body 
     # @param [Hash] opts the optional parameters
     # @return [BootProofResponse]
@@ -83,8 +83,8 @@ module TurnkeyClient
       data
     end
 
-    # Get the latest boot proof for an app
-    # Get the latest boot proof for a given enclave app name.
+    # Get the latest Boot Proof for an app
+    # Get the latest Boot Proof for a given enclave app name.
     # @param body 
     # @param [Hash] opts the optional parameters
     # @return [Array<(BootProofResponse, Integer, Hash)>] BootProofResponse data, response status code and response headers

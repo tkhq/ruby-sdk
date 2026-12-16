@@ -26,6 +26,9 @@ module TurnkeyClient
     # Notes for a Policy.
     attr_accessor :notes
 
+    # The time expression that triggers the Effect
+    attr_accessor :time
+
     # Attribute mapping from ruby-style variable name to JSON key.
     def self.attribute_map
       {
@@ -33,7 +36,8 @@ module TurnkeyClient
         :'effect' => :'effect',
         :'condition' => :'condition',
         :'consensus' => :'consensus',
-        :'notes' => :'notes'
+        :'notes' => :'notes',
+        :'time' => :'time'
       }
     end
 
@@ -44,7 +48,8 @@ module TurnkeyClient
         :'effect' => :'Object',
         :'condition' => :'Object',
         :'consensus' => :'Object',
-        :'notes' => :'Object'
+        :'notes' => :'Object',
+        :'time' => :'Object'
       }
     end
 
@@ -53,6 +58,7 @@ module TurnkeyClient
       Set.new([
         :'condition',
         :'consensus',
+        :'time'
       ])
     end
   
@@ -89,6 +95,10 @@ module TurnkeyClient
 
       if attributes.key?(:'notes')
         self.notes = attributes[:'notes']
+      end
+
+      if attributes.key?(:'time')
+        self.time = attributes[:'time']
       end
     end
 
@@ -129,7 +139,8 @@ module TurnkeyClient
           effect == o.effect &&
           condition == o.condition &&
           consensus == o.consensus &&
-          notes == o.notes
+          notes == o.notes &&
+          time == o.time
     end
 
     # @see the `==` method
@@ -141,7 +152,7 @@ module TurnkeyClient
     # Calculates hash code according to all attributes.
     # @return [Integer] Hash code
     def hash
-      [policy_name, effect, condition, consensus, notes].hash
+      [policy_name, effect, condition, consensus, notes, time].hash
     end
 
     # Builds the object from hash

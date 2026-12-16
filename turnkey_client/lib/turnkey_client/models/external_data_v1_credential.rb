@@ -17,11 +17,15 @@ module TurnkeyClient
 
     attr_accessor :type
 
+    # The session profile associated with this credential, if any. This field is only applicable for credentials of type CREDENTIAL_TYPE_LOGIN.
+    attr_accessor :session_profile_id
+
     # Attribute mapping from ruby-style variable name to JSON key.
     def self.attribute_map
       {
         :'public_key' => :'publicKey',
-        :'type' => :'type'
+        :'type' => :'type',
+        :'session_profile_id' => :'sessionProfileId'
       }
     end
 
@@ -29,13 +33,15 @@ module TurnkeyClient
     def self.openapi_types
       {
         :'public_key' => :'Object',
-        :'type' => :'Object'
+        :'type' => :'Object',
+        :'session_profile_id' => :'Object'
       }
     end
 
     # List of attributes with nullable: true
     def self.openapi_nullable
       Set.new([
+        :'session_profile_id'
       ])
     end
   
@@ -60,6 +66,10 @@ module TurnkeyClient
 
       if attributes.key?(:'type')
         self.type = attributes[:'type']
+      end
+
+      if attributes.key?(:'session_profile_id')
+        self.session_profile_id = attributes[:'session_profile_id']
       end
     end
 
@@ -92,7 +102,8 @@ module TurnkeyClient
       return true if self.equal?(o)
       self.class == o.class &&
           public_key == o.public_key &&
-          type == o.type
+          type == o.type &&
+          session_profile_id == o.session_profile_id
     end
 
     # @see the `==` method
@@ -104,7 +115,7 @@ module TurnkeyClient
     # Calculates hash code according to all attributes.
     # @return [Integer] Hash code
     def hash
-      [public_key, type].hash
+      [public_key, type, session_profile_id].hash
     end
 
     # Builds the object from hash

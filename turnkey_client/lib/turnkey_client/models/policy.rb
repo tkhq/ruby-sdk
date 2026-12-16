@@ -33,6 +33,9 @@ module TurnkeyClient
     # A condition expression that evalutes to true or false.
     attr_accessor :condition
 
+    # A time expression that evalutes to true or false.
+    attr_accessor :time
+
     # Attribute mapping from ruby-style variable name to JSON key.
     def self.attribute_map
       {
@@ -43,7 +46,8 @@ module TurnkeyClient
         :'updated_at' => :'updatedAt',
         :'notes' => :'notes',
         :'consensus' => :'consensus',
-        :'condition' => :'condition'
+        :'condition' => :'condition',
+        :'time' => :'time'
       }
     end
 
@@ -57,7 +61,8 @@ module TurnkeyClient
         :'updated_at' => :'Object',
         :'notes' => :'Object',
         :'consensus' => :'Object',
-        :'condition' => :'Object'
+        :'condition' => :'Object',
+        :'time' => :'Object'
       }
     end
 
@@ -65,7 +70,8 @@ module TurnkeyClient
     def self.openapi_nullable
       Set.new([
         :'consensus',
-        :'condition'
+        :'condition',
+        :'time'
       ])
     end
   
@@ -114,6 +120,10 @@ module TurnkeyClient
 
       if attributes.key?(:'condition')
         self.condition = attributes[:'condition']
+      end
+
+      if attributes.key?(:'time')
+        self.time = attributes[:'time']
       end
     end
 
@@ -182,7 +192,8 @@ module TurnkeyClient
           updated_at == o.updated_at &&
           notes == o.notes &&
           consensus == o.consensus &&
-          condition == o.condition
+          condition == o.condition &&
+          time == o.time
     end
 
     # @see the `==` method
@@ -194,7 +205,7 @@ module TurnkeyClient
     # Calculates hash code according to all attributes.
     # @return [Integer] Hash code
     def hash
-      [policy_id, policy_name, effect, created_at, updated_at, notes, consensus, condition].hash
+      [policy_id, policy_name, effect, created_at, updated_at, notes, consensus, condition, time].hash
     end
 
     # Builds the object from hash

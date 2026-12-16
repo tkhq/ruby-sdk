@@ -73,6 +73,64 @@ module TurnkeyClient
       end
       return data, status_code, headers
     end
+    # Undelegate an EVM account
+    # Submit an EIP-7702 undelegation transaction.
+    # @param body 
+    # @param [Hash] opts the optional parameters
+    # @return [ActivityResponse]
+    def eth_undelegate7702(body, opts = {})
+      data, _status_code, _headers = eth_undelegate7702_with_http_info(body, opts)
+      data
+    end
+
+    # Undelegate an EVM account
+    # Submit an EIP-7702 undelegation transaction.
+    # @param body 
+    # @param [Hash] opts the optional parameters
+    # @return [Array<(ActivityResponse, Integer, Hash)>] ActivityResponse data, response status code and response headers
+    def eth_undelegate7702_with_http_info(body, opts = {})
+      if @api_client.config.debugging
+        @api_client.config.logger.debug 'Calling API: BroadcastingApi.eth_undelegate7702 ...'
+      end
+      # verify the required parameter 'body' is set
+      if @api_client.config.client_side_validation && body.nil?
+        fail ArgumentError, "Missing the required parameter 'body' when calling BroadcastingApi.eth_undelegate7702"
+      end
+      # resource path
+      local_var_path = '/public/v1/submit/eth_undelegate_7702'
+
+      # query parameters
+      query_params = opts[:query_params] || {}
+
+      # header parameters
+      header_params = opts[:header_params] || {}
+      # HTTP header 'Accept' (if needed)
+      header_params['Accept'] = @api_client.select_header_accept(['application/json'])
+      # HTTP header 'Content-Type'
+      header_params['Content-Type'] = @api_client.select_header_content_type(['application/json'])
+
+      # form parameters
+      form_params = opts[:form_params] || {}
+
+      # http body (model)
+      post_body = opts[:body] || @api_client.object_to_http_body(body) 
+
+      return_type = opts[:return_type] || 'ActivityResponse' 
+
+      auth_names = opts[:auth_names] || ['ApiKeyAuth', 'AuthenticatorAuth']
+      data, status_code, headers = @api_client.call_api(:POST, local_var_path,
+        :header_params => header_params,
+        :query_params => query_params,
+        :form_params => form_params,
+        :body => post_body,
+        :auth_names => auth_names,
+        :return_type => return_type)
+
+      if @api_client.config.debugging
+        @api_client.config.logger.debug "API called: BroadcastingApi#eth_undelegate7702\nData: #{data.inspect}\nStatus code: #{status_code}\nHeaders: #{headers}"
+      end
+      return data, status_code, headers
+    end
     # Get gas usage
     # Get gas usage and gas limits for either the parent organization or a sub-organization.
     # @param body 
@@ -190,7 +248,7 @@ module TurnkeyClient
       return data, status_code, headers
     end
     # Broadcast SVM transaction
-    # Submit a transaction intent describing an SVM transaction you would like to broadcast.
+    # Submit a transaction intent describing an SVM transaction you would like to broadcast. Supports single- and multi-signer intents via activity type versioning.
     # @param body 
     # @param [Hash] opts the optional parameters
     # @return [ActivityResponse]
@@ -200,7 +258,7 @@ module TurnkeyClient
     end
 
     # Broadcast SVM transaction
-    # Submit a transaction intent describing an SVM transaction you would like to broadcast.
+    # Submit a transaction intent describing an SVM transaction you would like to broadcast. Supports single- and multi-signer intents via activity type versioning.
     # @param body 
     # @param [Hash] opts the optional parameters
     # @return [Array<(ActivityResponse, Integer, Hash)>] ActivityResponse data, response status code and response headers

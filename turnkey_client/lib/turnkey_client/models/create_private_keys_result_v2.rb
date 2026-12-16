@@ -15,17 +15,22 @@ module TurnkeyClient
     # A list of Private Key IDs and addresses.
     attr_accessor :private_keys
 
+    # For keys created by an external signer, the encrypted private keys the signer returned, in the same order as private_keys, so the signer's operator can back them up. Empty for keys Turnkey creates.
+    attr_accessor :external_signer_encrypted_private_keys
+
     # Attribute mapping from ruby-style variable name to JSON key.
     def self.attribute_map
       {
-        :'private_keys' => :'privateKeys'
+        :'private_keys' => :'privateKeys',
+        :'external_signer_encrypted_private_keys' => :'externalSignerEncryptedPrivateKeys'
       }
     end
 
     # Attribute type mapping.
     def self.openapi_types
       {
-        :'private_keys' => :'Object'
+        :'private_keys' => :'Object',
+        :'external_signer_encrypted_private_keys' => :'Object'
       }
     end
 
@@ -55,6 +60,12 @@ module TurnkeyClient
           self.private_keys = value
         end
       end
+
+      if attributes.key?(:'external_signer_encrypted_private_keys')
+        if (value = attributes[:'external_signer_encrypted_private_keys']).is_a?(Array)
+          self.external_signer_encrypted_private_keys = value
+        end
+      end
     end
 
     # Show invalid properties with the reasons. Usually used together with valid?
@@ -80,7 +91,8 @@ module TurnkeyClient
     def ==(o)
       return true if self.equal?(o)
       self.class == o.class &&
-          private_keys == o.private_keys
+          private_keys == o.private_keys &&
+          external_signer_encrypted_private_keys == o.external_signer_encrypted_private_keys
     end
 
     # @see the `==` method
@@ -92,7 +104,7 @@ module TurnkeyClient
     # Calculates hash code according to all attributes.
     # @return [Integer] Hash code
     def hash
-      [private_keys].hash
+      [private_keys, external_signer_encrypted_private_keys].hash
     end
 
     # Builds the object from hash

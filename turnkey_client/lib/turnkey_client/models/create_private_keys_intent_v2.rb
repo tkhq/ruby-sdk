@@ -15,23 +15,35 @@ module TurnkeyClient
     # A list of Private Keys.
     attr_accessor :private_keys
 
+    # The public key of the external signer to use for creating the private keys. Only needed for external signer requests.
+    attr_accessor :external_signer_pubkey
+
+    # The object ID of the wrapping key the external signer will use when creating the private keys. Only needed for external signer requests.
+    attr_accessor :external_signer_wrapping_key_id
+
     # Attribute mapping from ruby-style variable name to JSON key.
     def self.attribute_map
       {
-        :'private_keys' => :'privateKeys'
+        :'private_keys' => :'privateKeys',
+        :'external_signer_pubkey' => :'externalSignerPubkey',
+        :'external_signer_wrapping_key_id' => :'externalSignerWrappingKeyId'
       }
     end
 
     # Attribute type mapping.
     def self.openapi_types
       {
-        :'private_keys' => :'Object'
+        :'private_keys' => :'Object',
+        :'external_signer_pubkey' => :'Object',
+        :'external_signer_wrapping_key_id' => :'Object'
       }
     end
 
     # List of attributes with nullable: true
     def self.openapi_nullable
       Set.new([
+        :'external_signer_pubkey',
+        :'external_signer_wrapping_key_id'
       ])
     end
   
@@ -54,6 +66,14 @@ module TurnkeyClient
         if (value = attributes[:'private_keys']).is_a?(Array)
           self.private_keys = value
         end
+      end
+
+      if attributes.key?(:'external_signer_pubkey')
+        self.external_signer_pubkey = attributes[:'external_signer_pubkey']
+      end
+
+      if attributes.key?(:'external_signer_wrapping_key_id')
+        self.external_signer_wrapping_key_id = attributes[:'external_signer_wrapping_key_id']
       end
     end
 
@@ -80,7 +100,9 @@ module TurnkeyClient
     def ==(o)
       return true if self.equal?(o)
       self.class == o.class &&
-          private_keys == o.private_keys
+          private_keys == o.private_keys &&
+          external_signer_pubkey == o.external_signer_pubkey &&
+          external_signer_wrapping_key_id == o.external_signer_wrapping_key_id
     end
 
     # @see the `==` method
@@ -92,7 +114,7 @@ module TurnkeyClient
     # Calculates hash code according to all attributes.
     # @return [Integer] Hash code
     def hash
-      [private_keys].hash
+      [private_keys, external_signer_pubkey, external_signer_wrapping_key_id].hash
     end
 
     # Builds the object from hash

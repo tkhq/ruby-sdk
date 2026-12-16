@@ -12,7 +12,7 @@ require 'date'
 
 module TurnkeyClient
   class GetOrganizationConfigsRequest
-    # Unique identifier for a given organization.
+    # Unique identifier for a given Organization.
     attr_accessor :organization_id
 
     # Attribute mapping from ruby-style variable name to JSON key.

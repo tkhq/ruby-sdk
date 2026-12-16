@@ -24,13 +24,25 @@ module TurnkeyClient
     # The required number of approvals for the manifest set
     attr_accessor :manifest_set_threshold
 
+    # The unique identifier for the TVC share set
+    attr_accessor :share_set_id
+
+    # The unique identifiers of the share set operators
+    attr_accessor :share_set_operator_ids
+
+    # The required number of approvals for the share set
+    attr_accessor :share_set_threshold
+
     # Attribute mapping from ruby-style variable name to JSON key.
     def self.attribute_map
       {
         :'app_id' => :'appId',
         :'manifest_set_id' => :'manifestSetId',
         :'manifest_set_operator_ids' => :'manifestSetOperatorIds',
-        :'manifest_set_threshold' => :'manifestSetThreshold'
+        :'manifest_set_threshold' => :'manifestSetThreshold',
+        :'share_set_id' => :'shareSetId',
+        :'share_set_operator_ids' => :'shareSetOperatorIds',
+        :'share_set_threshold' => :'shareSetThreshold'
       }
     end
 
@@ -40,7 +52,10 @@ module TurnkeyClient
         :'app_id' => :'Object',
         :'manifest_set_id' => :'Object',
         :'manifest_set_operator_ids' => :'Object',
-        :'manifest_set_threshold' => :'Object'
+        :'manifest_set_threshold' => :'Object',
+        :'share_set_id' => :'Object',
+        :'share_set_operator_ids' => :'Object',
+        :'share_set_threshold' => :'Object'
       }
     end
 
@@ -82,6 +97,20 @@ module TurnkeyClient
       if attributes.key?(:'manifest_set_threshold')
         self.manifest_set_threshold = attributes[:'manifest_set_threshold']
       end
+
+      if attributes.key?(:'share_set_id')
+        self.share_set_id = attributes[:'share_set_id']
+      end
+
+      if attributes.key?(:'share_set_operator_ids')
+        if (value = attributes[:'share_set_operator_ids']).is_a?(Array)
+          self.share_set_operator_ids = value
+        end
+      end
+
+      if attributes.key?(:'share_set_threshold')
+        self.share_set_threshold = attributes[:'share_set_threshold']
+      end
     end
 
     # Show invalid properties with the reasons. Usually used together with valid?
@@ -104,6 +133,18 @@ module TurnkeyClient
         invalid_properties.push('invalid value for "manifest_set_threshold", manifest_set_threshold cannot be nil.')
       end
 
+      if @share_set_id.nil?
+        invalid_properties.push('invalid value for "share_set_id", share_set_id cannot be nil.')
+      end
+
+      if @share_set_operator_ids.nil?
+        invalid_properties.push('invalid value for "share_set_operator_ids", share_set_operator_ids cannot be nil.')
+      end
+
+      if @share_set_threshold.nil?
+        invalid_properties.push('invalid value for "share_set_threshold", share_set_threshold cannot be nil.')
+      end
+
       invalid_properties
     end
 
@@ -114,6 +155,9 @@ module TurnkeyClient
       return false if @manifest_set_id.nil?
       return false if @manifest_set_operator_ids.nil?
       return false if @manifest_set_threshold.nil?
+      return false if @share_set_id.nil?
+      return false if @share_set_operator_ids.nil?
+      return false if @share_set_threshold.nil?
       true
     end
 
@@ -125,7 +169,10 @@ module TurnkeyClient
           app_id == o.app_id &&
           manifest_set_id == o.manifest_set_id &&
           manifest_set_operator_ids == o.manifest_set_operator_ids &&
-          manifest_set_threshold == o.manifest_set_threshold
+          manifest_set_threshold == o.manifest_set_threshold &&
+          share_set_id == o.share_set_id &&
+          share_set_operator_ids == o.share_set_operator_ids &&
+          share_set_threshold == o.share_set_threshold
     end
 
     # @see the `==` method
@@ -137,7 +184,7 @@ module TurnkeyClient
     # Calculates hash code according to all attributes.
     # @return [Integer] Hash code
     def hash
-      [app_id, manifest_set_id, manifest_set_operator_ids, manifest_set_threshold].hash
+      [app_id, manifest_set_id, manifest_set_operator_ids, manifest_set_threshold, share_set_id, share_set_operator_ids, share_set_threshold].hash
     end
 
     # Builds the object from hash

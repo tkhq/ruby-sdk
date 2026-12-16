@@ -12,40 +12,54 @@ require 'date'
 
 module TurnkeyClient
   class IpAllowlist
-    # Unique identifier for the organization this allowlist belongs to.
+    # Policy identifier.
+    attr_accessor :id
+
+    # Unique identifier for a given Organization.
     attr_accessor :organization_id
 
-    # List of IP allowlist rules with their metadata.
-    attr_accessor :rules
+    attr_accessor :allowlist_type
 
-    # Public key of the API key this allowlist applies to. Null means the allowlist applies to the entire organization.
+    # Set for an API key policy. Absent for an organization policy.
     attr_accessor :public_key
 
-    # Whether the IP allowlist is enabled. Only present for organization-level allowlists. Null for API key-level allowlists (presence of the allowlist implies enablement).
-    attr_accessor :enabled
+    # Whether the policy is enforced.
+    attr_accessor :enforced
 
-    # Behavior when an error occurs during IP allowlist evaluation. Valid values: ALLOW, DENY. Defaults to DENY.
-    attr_accessor :on_evaluation_error
+    # CIDRs for this policy.
+    attr_accessor :rules
+
+    # Creation timestamp as a millisecond epoch string.
+    attr_accessor :created_at
+
+    # Update timestamp as a millisecond epoch string.
+    attr_accessor :updated_at
 
     # Attribute mapping from ruby-style variable name to JSON key.
     def self.attribute_map
       {
+        :'id' => :'id',
         :'organization_id' => :'organizationId',
-        :'rules' => :'rules',
+        :'allowlist_type' => :'allowlistType',
         :'public_key' => :'publicKey',
-        :'enabled' => :'enabled',
-        :'on_evaluation_error' => :'onEvaluationError'
+        :'enforced' => :'enforced',
+        :'rules' => :'rules',
+        :'created_at' => :'createdAt',
+        :'updated_at' => :'updatedAt'
       }
     end
 
     # Attribute type mapping.
     def self.openapi_types
       {
+        :'id' => :'Object',
         :'organization_id' => :'Object',
-        :'rules' => :'Object',
+        :'allowlist_type' => :'Object',
         :'public_key' => :'Object',
-        :'enabled' => :'Object',
-        :'on_evaluation_error' => :'Object'
+        :'enforced' => :'Object',
+        :'rules' => :'Object',
+        :'created_at' => :'Object',
+        :'updated_at' => :'Object'
       }
     end
 
@@ -53,8 +67,6 @@ module TurnkeyClient
     def self.openapi_nullable
       Set.new([
         :'public_key',
-        :'enabled',
-        :'on_evaluation_error'
       ])
     end
   
@@ -73,8 +85,24 @@ module TurnkeyClient
         h[k.to_sym] = v
       }
 
+      if attributes.key?(:'id')
+        self.id = attributes[:'id']
+      end
+
       if attributes.key?(:'organization_id')
         self.organization_id = attributes[:'organization_id']
+      end
+
+      if attributes.key?(:'allowlist_type')
+        self.allowlist_type = attributes[:'allowlist_type']
+      end
+
+      if attributes.key?(:'public_key')
+        self.public_key = attributes[:'public_key']
+      end
+
+      if attributes.key?(:'enforced')
+        self.enforced = attributes[:'enforced']
       end
 
       if attributes.key?(:'rules')
@@ -83,16 +111,12 @@ module TurnkeyClient
         end
       end
 
-      if attributes.key?(:'public_key')
-        self.public_key = attributes[:'public_key']
+      if attributes.key?(:'created_at')
+        self.created_at = attributes[:'created_at']
       end
 
-      if attributes.key?(:'enabled')
-        self.enabled = attributes[:'enabled']
-      end
-
-      if attributes.key?(:'on_evaluation_error')
-        self.on_evaluation_error = attributes[:'on_evaluation_error']
+      if attributes.key?(:'updated_at')
+        self.updated_at = attributes[:'updated_at']
       end
     end
 
@@ -100,12 +124,32 @@ module TurnkeyClient
     # @return Array for valid properties with the reasons
     def list_invalid_properties
       invalid_properties = Array.new
+      if @id.nil?
+        invalid_properties.push('invalid value for "id", id cannot be nil.')
+      end
+
       if @organization_id.nil?
         invalid_properties.push('invalid value for "organization_id", organization_id cannot be nil.')
       end
 
+      if @allowlist_type.nil?
+        invalid_properties.push('invalid value for "allowlist_type", allowlist_type cannot be nil.')
+      end
+
+      if @enforced.nil?
+        invalid_properties.push('invalid value for "enforced", enforced cannot be nil.')
+      end
+
       if @rules.nil?
         invalid_properties.push('invalid value for "rules", rules cannot be nil.')
+      end
+
+      if @created_at.nil?
+        invalid_properties.push('invalid value for "created_at", created_at cannot be nil.')
+      end
+
+      if @updated_at.nil?
+        invalid_properties.push('invalid value for "updated_at", updated_at cannot be nil.')
       end
 
       invalid_properties
@@ -114,8 +158,13 @@ module TurnkeyClient
     # Check to see if the all the properties in the model are valid
     # @return true if the model is valid
     def valid?
+      return false if @id.nil?
       return false if @organization_id.nil?
+      return false if @allowlist_type.nil?
+      return false if @enforced.nil?
       return false if @rules.nil?
+      return false if @created_at.nil?
+      return false if @updated_at.nil?
       true
     end
 
@@ -124,11 +173,14 @@ module TurnkeyClient
     def ==(o)
       return true if self.equal?(o)
       self.class == o.class &&
+          id == o.id &&
           organization_id == o.organization_id &&
-          rules == o.rules &&
+          allowlist_type == o.allowlist_type &&
           public_key == o.public_key &&
-          enabled == o.enabled &&
-          on_evaluation_error == o.on_evaluation_error
+          enforced == o.enforced &&
+          rules == o.rules &&
+          created_at == o.created_at &&
+          updated_at == o.updated_at
     end
 
     # @see the `==` method
@@ -140,7 +192,7 @@ module TurnkeyClient
     # Calculates hash code according to all attributes.
     # @return [Integer] Hash code
     def hash
-      [organization_id, rules, public_key, enabled, on_evaluation_error].hash
+      [id, organization_id, allowlist_type, public_key, enforced, rules, created_at, updated_at].hash
     end
 
     # Builds the object from hash

@@ -17,6 +17,7 @@ module TurnkeyClient
     NFC = 'AUTHENTICATOR_TRANSPORT_NFC'.freeze
     USB = 'AUTHENTICATOR_TRANSPORT_USB'.freeze
     HYBRID = 'AUTHENTICATOR_TRANSPORT_HYBRID'.freeze
+    SMART_CARD = 'AUTHENTICATOR_TRANSPORT_SMART_CARD'.freeze
 
     # Builds the enum from string
     # @param [String] The enum value in the form of the string

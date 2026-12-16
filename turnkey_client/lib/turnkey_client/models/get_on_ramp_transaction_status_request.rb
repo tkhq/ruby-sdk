@@ -12,7 +12,7 @@ require 'date'
 
 module TurnkeyClient
   class GetOnRampTransactionStatusRequest
-    # Unique identifier for a given organization.
+    # Unique identifier for a given Organization.
     attr_accessor :organization_id
 
     # The unique identifier for the fiat on ramp transaction.

@@ -15,6 +15,7 @@ module TurnkeyClient
     P256 = 'API_KEY_CURVE_P256'.freeze
     SECP256_K1 = 'API_KEY_CURVE_SECP256K1'.freeze
     ED25519 = 'API_KEY_CURVE_ED25519'.freeze
+    ML_DSA_44 = 'API_KEY_CURVE_ML_DSA_44'.freeze
 
     # Builds the enum from string
     # @param [String] The enum value in the form of the string

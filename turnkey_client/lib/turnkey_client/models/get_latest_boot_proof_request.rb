@@ -15,7 +15,7 @@ module TurnkeyClient
     # Unique identifier for a given Organization.
     attr_accessor :organization_id
 
-    # Name of enclave app.
+    # Unique identifier (UUID) of the enclave app.
     attr_accessor :app_name
 
     # Attribute mapping from ruby-style variable name to JSON key.

@@ -25,6 +25,15 @@ module TurnkeyClient
 
     attr_accessor :updated_at
 
+    # Encryption public key for this TVC Operator.
+    attr_accessor :encrypt_public_key
+
+    # Signing public key for this TVC Operator.
+    attr_accessor :sign_public_key
+
+    # Source of the operator keys: EXTERNAL_KEY or ORG_WALLET_ACCOUNT. Absent for legacy operators whose source was not recorded.
+    attr_accessor :key_source
+
     # Attribute mapping from ruby-style variable name to JSON key.
     def self.attribute_map
       {
@@ -32,7 +41,10 @@ module TurnkeyClient
         :'name' => :'name',
         :'public_key' => :'publicKey',
         :'created_at' => :'createdAt',
-        :'updated_at' => :'updatedAt'
+        :'updated_at' => :'updatedAt',
+        :'encrypt_public_key' => :'encryptPublicKey',
+        :'sign_public_key' => :'signPublicKey',
+        :'key_source' => :'keySource'
       }
     end
 
@@ -43,13 +55,17 @@ module TurnkeyClient
         :'name' => :'Object',
         :'public_key' => :'Object',
         :'created_at' => :'Object',
-        :'updated_at' => :'Object'
+        :'updated_at' => :'Object',
+        :'encrypt_public_key' => :'Object',
+        :'sign_public_key' => :'Object',
+        :'key_source' => :'Object'
       }
     end
 
     # List of attributes with nullable: true
     def self.openapi_nullable
       Set.new([
+        :'key_source'
       ])
     end
   
@@ -87,6 +103,18 @@ module TurnkeyClient
       if attributes.key?(:'updated_at')
         self.updated_at = attributes[:'updated_at']
       end
+
+      if attributes.key?(:'encrypt_public_key')
+        self.encrypt_public_key = attributes[:'encrypt_public_key']
+      end
+
+      if attributes.key?(:'sign_public_key')
+        self.sign_public_key = attributes[:'sign_public_key']
+      end
+
+      if attributes.key?(:'key_source')
+        self.key_source = attributes[:'key_source']
+      end
     end
 
     # Show invalid properties with the reasons. Usually used together with valid?
@@ -113,6 +141,14 @@ module TurnkeyClient
         invalid_properties.push('invalid value for "updated_at", updated_at cannot be nil.')
       end
 
+      if @encrypt_public_key.nil?
+        invalid_properties.push('invalid value for "encrypt_public_key", encrypt_public_key cannot be nil.')
+      end
+
+      if @sign_public_key.nil?
+        invalid_properties.push('invalid value for "sign_public_key", sign_public_key cannot be nil.')
+      end
+
       invalid_properties
     end
 
@@ -124,6 +160,8 @@ module TurnkeyClient
       return false if @public_key.nil?
       return false if @created_at.nil?
       return false if @updated_at.nil?
+      return false if @encrypt_public_key.nil?
+      return false if @sign_public_key.nil?
       true
     end
 
@@ -136,7 +174,10 @@ module TurnkeyClient
           name == o.name &&
           public_key == o.public_key &&
           created_at == o.created_at &&
-          updated_at == o.updated_at
+          updated_at == o.updated_at &&
+          encrypt_public_key == o.encrypt_public_key &&
+          sign_public_key == o.sign_public_key &&
+          key_source == o.key_source
     end
 
     # @see the `==` method
@@ -148,7 +189,7 @@ module TurnkeyClient
     # Calculates hash code according to all attributes.
     # @return [Integer] Hash code
     def hash
-      [id, name, public_key, created_at, updated_at].hash
+      [id, name, public_key, created_at, updated_at, encrypt_public_key, sign_public_key, key_source].hash
     end
 
     # Builds the object from hash

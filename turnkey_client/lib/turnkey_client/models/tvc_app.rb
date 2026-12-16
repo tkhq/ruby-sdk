@@ -38,8 +38,20 @@ module TurnkeyClient
     # The deployment currently designated to receive traffic. Null if no deployment for this app is deployed.
     attr_accessor :live_deployment_id
 
-    # The public domain for ingress to this TVC App (in the format \"app-<ID>.turnkey.cloud\").
+    # The public domain for ingress to this TVC App (in the format \"app-<ID>.app.turnkey.cloud\"). May contain multiple comma-separated hostnames.
     attr_accessor :public_domain
+
+    # Whether this app permits debug-mode deployments. Set at app creation via CreateTvcAppIntent.enable_debug_mode_deployments and never updated thereafter. Debug-mode deployments expose logs and emit zero'd attestation PCRs, so remote attestation cannot succeed. The app's quorum key is therefore considered permanently insecure once enabled — a new app with a fresh quorum key must be created to return to a secure posture.
+    attr_accessor :enable_debug_mode_deployments
+
+    # region this TVC App is deployed in, e.g. us-east-1 or ap-southeast-1. Set at app creation.
+    attr_accessor :region
+
+    # Whether this TVC app has static egress IPs enabled. Set at app creation.
+    attr_accessor :enable_static_egress_ips
+
+    # All possible shared static egress addresses for this TVC app's environment and region, if app has static IP enabled.
+    attr_accessor :static_egress_ips
 
     # Attribute mapping from ruby-style variable name to JSON key.
     def self.attribute_map
@@ -54,7 +66,11 @@ module TurnkeyClient
         :'created_at' => :'createdAt',
         :'updated_at' => :'updatedAt',
         :'live_deployment_id' => :'liveDeploymentId',
-        :'public_domain' => :'publicDomain'
+        :'public_domain' => :'publicDomain',
+        :'enable_debug_mode_deployments' => :'enableDebugModeDeployments',
+        :'region' => :'region',
+        :'enable_static_egress_ips' => :'enableStaticEgressIps',
+        :'static_egress_ips' => :'staticEgressIps'
       }
     end
 
@@ -71,7 +87,11 @@ module TurnkeyClient
         :'created_at' => :'Object',
         :'updated_at' => :'Object',
         :'live_deployment_id' => :'Object',
-        :'public_domain' => :'Object'
+        :'public_domain' => :'Object',
+        :'enable_debug_mode_deployments' => :'Object',
+        :'region' => :'Object',
+        :'enable_static_egress_ips' => :'Object',
+        :'static_egress_ips' => :'Object'
       }
     end
 
@@ -140,6 +160,24 @@ module TurnkeyClient
       if attributes.key?(:'public_domain')
         self.public_domain = attributes[:'public_domain']
       end
+
+      if attributes.key?(:'enable_debug_mode_deployments')
+        self.enable_debug_mode_deployments = attributes[:'enable_debug_mode_deployments']
+      end
+
+      if attributes.key?(:'region')
+        self.region = attributes[:'region']
+      end
+
+      if attributes.key?(:'enable_static_egress_ips')
+        self.enable_static_egress_ips = attributes[:'enable_static_egress_ips']
+      end
+
+      if attributes.key?(:'static_egress_ips')
+        if (value = attributes[:'static_egress_ips']).is_a?(Array)
+          self.static_egress_ips = value
+        end
+      end
     end
 
     # Show invalid properties with the reasons. Usually used together with valid?
@@ -186,6 +224,22 @@ module TurnkeyClient
         invalid_properties.push('invalid value for "public_domain", public_domain cannot be nil.')
       end
 
+      if @enable_debug_mode_deployments.nil?
+        invalid_properties.push('invalid value for "enable_debug_mode_deployments", enable_debug_mode_deployments cannot be nil.')
+      end
+
+      if @region.nil?
+        invalid_properties.push('invalid value for "region", region cannot be nil.')
+      end
+
+      if @enable_static_egress_ips.nil?
+        invalid_properties.push('invalid value for "enable_static_egress_ips", enable_static_egress_ips cannot be nil.')
+      end
+
+      if @static_egress_ips.nil?
+        invalid_properties.push('invalid value for "static_egress_ips", static_egress_ips cannot be nil.')
+      end
+
       invalid_properties
     end
 
@@ -202,6 +256,10 @@ module TurnkeyClient
       return false if @created_at.nil?
       return false if @updated_at.nil?
       return false if @public_domain.nil?
+      return false if @enable_debug_mode_deployments.nil?
+      return false if @region.nil?
+      return false if @enable_static_egress_ips.nil?
+      return false if @static_egress_ips.nil?
       true
     end
 
@@ -220,7 +278,11 @@ module TurnkeyClient
           created_at == o.created_at &&
           updated_at == o.updated_at &&
           live_deployment_id == o.live_deployment_id &&
-          public_domain == o.public_domain
+          public_domain == o.public_domain &&
+          enable_debug_mode_deployments == o.enable_debug_mode_deployments &&
+          region == o.region &&
+          enable_static_egress_ips == o.enable_static_egress_ips &&
+          static_egress_ips == o.static_egress_ips
     end
 
     # @see the `==` method
@@ -232,7 +294,7 @@ module TurnkeyClient
     # Calculates hash code according to all attributes.
     # @return [Integer] Hash code
     def hash
-      [id, organization_id, name, quorum_public_key, manifest_set, share_set, enable_egress, created_at, updated_at, live_deployment_id, public_domain].hash
+      [id, organization_id, name, quorum_public_key, manifest_set, share_set, enable_egress, created_at, updated_at, live_deployment_id, public_domain, enable_debug_mode_deployments, region, enable_static_egress_ips, static_egress_ips].hash
     end
 
     # Builds the object from hash

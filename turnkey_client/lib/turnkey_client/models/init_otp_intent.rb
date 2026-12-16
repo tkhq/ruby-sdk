@@ -12,7 +12,7 @@ require 'date'
 
 module TurnkeyClient
   class InitOtpIntent
-    # Whether to send OTP via SMS or email. Possible values: OTP_TYPE_SMS, OTP_TYPE_EMAIL
+    # Whether to send OTP via SMS, email, or WhatsApp. Possible values: OTP_TYPE_SMS, OTP_TYPE_EMAIL, OTP_TYPE_WHATSAPP
     attr_accessor :otp_type
 
     # Email or phone number to send the OTP code to

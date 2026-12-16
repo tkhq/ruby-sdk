@@ -12,25 +12,19 @@ require 'date'
 
 module TurnkeyClient
   class FiatOnRampCredential
-    # Unique identifier for a given Fiat On-Ramp Credential.
-    attr_accessor :fiat_onramp_credential_id
+    # Unique identifier for a given fiat ramp credential.
+    attr_accessor :credential_id
 
     # Unique identifier for an Organization.
     attr_accessor :organization_id
 
-    attr_accessor :onramp_provider
+    attr_accessor :provider
 
-    # Project ID for the on-ramp provider. Some providers, like Coinbase, require this additional identifier.
-    attr_accessor :project_id
+    # Non-secret half of the provider credential. MoonPay: publishable key (pk_test_ or pk_live_). Coinbase: CDP API key ID.
+    attr_accessor :api_key
 
-    # Publishable API key for the on-ramp provider.
-    attr_accessor :publishable_api_key
-
-    # Secret API key for the on-ramp provider encrypted to our on-ramp encryption public key.
-    attr_accessor :encrypted_secret_api_key
-
-    # Private API key for the on-ramp provider encrypted to our on-ramp encryption public key. Some providers, like Coinbase, require this additional key.
-    attr_accessor :encrypted_private_api_key
+    # Secret half of the provider credential, encrypted to our on-ramp encryption public key. MoonPay: secret key (sk_test_ or sk_live_). Coinbase: Ed25519 private key.
+    attr_accessor :encrypted_secret
 
     # If the on-ramp credential is a sandbox credential.
     attr_accessor :sandbox_mode
@@ -42,13 +36,11 @@ module TurnkeyClient
     # Attribute mapping from ruby-style variable name to JSON key.
     def self.attribute_map
       {
-        :'fiat_onramp_credential_id' => :'fiatOnrampCredentialId',
+        :'credential_id' => :'credentialId',
         :'organization_id' => :'organizationId',
-        :'onramp_provider' => :'onrampProvider',
-        :'project_id' => :'projectId',
-        :'publishable_api_key' => :'publishableApiKey',
-        :'encrypted_secret_api_key' => :'encryptedSecretApiKey',
-        :'encrypted_private_api_key' => :'encryptedPrivateApiKey',
+        :'provider' => :'provider',
+        :'api_key' => :'apiKey',
+        :'encrypted_secret' => :'encryptedSecret',
         :'sandbox_mode' => :'sandboxMode',
         :'created_at' => :'createdAt',
         :'updated_at' => :'updatedAt'
@@ -58,13 +50,11 @@ module TurnkeyClient
     # Attribute type mapping.
     def self.openapi_types
       {
-        :'fiat_onramp_credential_id' => :'Object',
+        :'credential_id' => :'Object',
         :'organization_id' => :'Object',
-        :'onramp_provider' => :'Object',
-        :'project_id' => :'Object',
-        :'publishable_api_key' => :'Object',
-        :'encrypted_secret_api_key' => :'Object',
-        :'encrypted_private_api_key' => :'Object',
+        :'provider' => :'Object',
+        :'api_key' => :'Object',
+        :'encrypted_secret' => :'Object',
         :'sandbox_mode' => :'Object',
         :'created_at' => :'Object',
         :'updated_at' => :'Object'
@@ -74,8 +64,6 @@ module TurnkeyClient
     # List of attributes with nullable: true
     def self.openapi_nullable
       Set.new([
-        :'project_id',
-        :'encrypted_private_api_key',
       ])
     end
   
@@ -94,32 +82,24 @@ module TurnkeyClient
         h[k.to_sym] = v
       }
 
-      if attributes.key?(:'fiat_onramp_credential_id')
-        self.fiat_onramp_credential_id = attributes[:'fiat_onramp_credential_id']
+      if attributes.key?(:'credential_id')
+        self.credential_id = attributes[:'credential_id']
       end
 
       if attributes.key?(:'organization_id')
         self.organization_id = attributes[:'organization_id']
       end
 
-      if attributes.key?(:'onramp_provider')
-        self.onramp_provider = attributes[:'onramp_provider']
+      if attributes.key?(:'provider')
+        self.provider = attributes[:'provider']
       end
 
-      if attributes.key?(:'project_id')
-        self.project_id = attributes[:'project_id']
+      if attributes.key?(:'api_key')
+        self.api_key = attributes[:'api_key']
       end
 
-      if attributes.key?(:'publishable_api_key')
-        self.publishable_api_key = attributes[:'publishable_api_key']
-      end
-
-      if attributes.key?(:'encrypted_secret_api_key')
-        self.encrypted_secret_api_key = attributes[:'encrypted_secret_api_key']
-      end
-
-      if attributes.key?(:'encrypted_private_api_key')
-        self.encrypted_private_api_key = attributes[:'encrypted_private_api_key']
+      if attributes.key?(:'encrypted_secret')
+        self.encrypted_secret = attributes[:'encrypted_secret']
       end
 
       if attributes.key?(:'sandbox_mode')
@@ -139,24 +119,24 @@ module TurnkeyClient
     # @return Array for valid properties with the reasons
     def list_invalid_properties
       invalid_properties = Array.new
-      if @fiat_onramp_credential_id.nil?
-        invalid_properties.push('invalid value for "fiat_onramp_credential_id", fiat_onramp_credential_id cannot be nil.')
+      if @credential_id.nil?
+        invalid_properties.push('invalid value for "credential_id", credential_id cannot be nil.')
       end
 
       if @organization_id.nil?
         invalid_properties.push('invalid value for "organization_id", organization_id cannot be nil.')
       end
 
-      if @onramp_provider.nil?
-        invalid_properties.push('invalid value for "onramp_provider", onramp_provider cannot be nil.')
+      if @provider.nil?
+        invalid_properties.push('invalid value for "provider", provider cannot be nil.')
       end
 
-      if @publishable_api_key.nil?
-        invalid_properties.push('invalid value for "publishable_api_key", publishable_api_key cannot be nil.')
+      if @api_key.nil?
+        invalid_properties.push('invalid value for "api_key", api_key cannot be nil.')
       end
 
-      if @encrypted_secret_api_key.nil?
-        invalid_properties.push('invalid value for "encrypted_secret_api_key", encrypted_secret_api_key cannot be nil.')
+      if @encrypted_secret.nil?
+        invalid_properties.push('invalid value for "encrypted_secret", encrypted_secret cannot be nil.')
       end
 
       if @created_at.nil?
@@ -173,11 +153,11 @@ module TurnkeyClient
     # Check to see if the all the properties in the model are valid
     # @return true if the model is valid
     def valid?
-      return false if @fiat_onramp_credential_id.nil?
+      return false if @credential_id.nil?
       return false if @organization_id.nil?
-      return false if @onramp_provider.nil?
-      return false if @publishable_api_key.nil?
-      return false if @encrypted_secret_api_key.nil?
+      return false if @provider.nil?
+      return false if @api_key.nil?
+      return false if @encrypted_secret.nil?
       return false if @created_at.nil?
       return false if @updated_at.nil?
       true
@@ -188,13 +168,11 @@ module TurnkeyClient
     def ==(o)
       return true if self.equal?(o)
       self.class == o.class &&
-          fiat_onramp_credential_id == o.fiat_onramp_credential_id &&
+          credential_id == o.credential_id &&
           organization_id == o.organization_id &&
-          onramp_provider == o.onramp_provider &&
-          project_id == o.project_id &&
-          publishable_api_key == o.publishable_api_key &&
-          encrypted_secret_api_key == o.encrypted_secret_api_key &&
-          encrypted_private_api_key == o.encrypted_private_api_key &&
+          provider == o.provider &&
+          api_key == o.api_key &&
+          encrypted_secret == o.encrypted_secret &&
           sandbox_mode == o.sandbox_mode &&
           created_at == o.created_at &&
           updated_at == o.updated_at
@@ -209,7 +187,7 @@ module TurnkeyClient
     # Calculates hash code according to all attributes.
     # @return [Integer] Hash code
     def hash
-      [fiat_onramp_credential_id, organization_id, onramp_provider, project_id, publishable_api_key, encrypted_secret_api_key, encrypted_private_api_key, sandbox_mode, created_at, updated_at].hash
+      [credential_id, organization_id, provider, api_key, encrypted_secret, sandbox_mode, created_at, updated_at].hash
     end
 
     # Builds the object from hash

@@ -38,6 +38,9 @@ module TurnkeyClient
     # QOS manifest schema version.
     attr_accessor :qos_manifest_version
 
+    # Hex-encoded Signer quorum-key signature over the domain-separated AWS attestation document.
+    attr_accessor :quorum_key_attestation_signature_hex
+
     # Attribute mapping from ruby-style variable name to JSON key.
     def self.attribute_map
       {
@@ -49,7 +52,8 @@ module TurnkeyClient
         :'enclave_app' => :'enclaveApp',
         :'owner' => :'owner',
         :'created_at' => :'createdAt',
-        :'qos_manifest_version' => :'qosManifestVersion'
+        :'qos_manifest_version' => :'qosManifestVersion',
+        :'quorum_key_attestation_signature_hex' => :'quorumKeyAttestationSignatureHex'
       }
     end
 
@@ -64,14 +68,16 @@ module TurnkeyClient
         :'enclave_app' => :'Object',
         :'owner' => :'Object',
         :'created_at' => :'Object',
-        :'qos_manifest_version' => :'Object'
+        :'qos_manifest_version' => :'Object',
+        :'quorum_key_attestation_signature_hex' => :'Object'
       }
     end
 
     # List of attributes with nullable: true
     def self.openapi_nullable
       Set.new([
-        :'qos_manifest_version'
+        :'qos_manifest_version',
+        :'quorum_key_attestation_signature_hex'
       ])
     end
   
@@ -124,6 +130,10 @@ module TurnkeyClient
 
       if attributes.key?(:'qos_manifest_version')
         self.qos_manifest_version = attributes[:'qos_manifest_version']
+      end
+
+      if attributes.key?(:'quorum_key_attestation_signature_hex')
+        self.quorum_key_attestation_signature_hex = attributes[:'quorum_key_attestation_signature_hex']
       end
     end
 
@@ -193,7 +203,8 @@ module TurnkeyClient
           enclave_app == o.enclave_app &&
           owner == o.owner &&
           created_at == o.created_at &&
-          qos_manifest_version == o.qos_manifest_version
+          qos_manifest_version == o.qos_manifest_version &&
+          quorum_key_attestation_signature_hex == o.quorum_key_attestation_signature_hex
     end
 
     # @see the `==` method
@@ -205,7 +216,7 @@ module TurnkeyClient
     # Calculates hash code according to all attributes.
     # @return [Integer] Hash code
     def hash
-      [ephemeral_public_key_hex, aws_attestation_doc_b64, qos_manifest_b64, qos_manifest_envelope_b64, deployment_label, enclave_app, owner, created_at, qos_manifest_version].hash
+      [ephemeral_public_key_hex, aws_attestation_doc_b64, qos_manifest_b64, qos_manifest_envelope_b64, deployment_label, enclave_app, owner, created_at, qos_manifest_version, quorum_key_attestation_signature_hex].hash
     end
 
     # Builds the object from hash

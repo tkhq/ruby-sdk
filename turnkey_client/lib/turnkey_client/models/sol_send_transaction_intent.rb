@@ -12,7 +12,7 @@ require 'date'
 
 module TurnkeyClient
   class SolSendTransactionIntent
-    # Base64-encoded serialized unsigned Solana transaction
+    # Hex-encoded serialized unsigned Solana transaction in full wire format. Legacy/V0 transactions allow 1232 bytes. V1 allows 4096 bytes with up to 12 trailing 64-byte signature slots, including the paymaster for sponsored transactions. Fill unsigned slots with zeroes.
     attr_accessor :unsigned_transaction
 
     # A wallet or private key address to sign with. This does not support private key IDs.

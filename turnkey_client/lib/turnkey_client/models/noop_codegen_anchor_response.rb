@@ -16,11 +16,14 @@ module TurnkeyClient
 
     attr_accessor :token_usage
 
+    attr_accessor :verification_claims
+
     # Attribute mapping from ruby-style variable name to JSON key.
     def self.attribute_map
       {
         :'stamp' => :'stamp',
-        :'token_usage' => :'tokenUsage'
+        :'token_usage' => :'tokenUsage',
+        :'verification_claims' => :'verificationClaims'
       }
     end
 
@@ -28,7 +31,8 @@ module TurnkeyClient
     def self.openapi_types
       {
         :'stamp' => :'Object',
-        :'token_usage' => :'Object'
+        :'token_usage' => :'Object',
+        :'verification_claims' => :'Object'
       }
     end
 
@@ -60,6 +64,10 @@ module TurnkeyClient
       if attributes.key?(:'token_usage')
         self.token_usage = attributes[:'token_usage']
       end
+
+      if attributes.key?(:'verification_claims')
+        self.verification_claims = attributes[:'verification_claims']
+      end
     end
 
     # Show invalid properties with the reasons. Usually used together with valid?
@@ -86,7 +94,8 @@ module TurnkeyClient
       return true if self.equal?(o)
       self.class == o.class &&
           stamp == o.stamp &&
-          token_usage == o.token_usage
+          token_usage == o.token_usage &&
+          verification_claims == o.verification_claims
     end
 
     # @see the `==` method
@@ -98,7 +107,7 @@ module TurnkeyClient
     # Calculates hash code according to all attributes.
     # @return [Integer] Hash code
     def hash
-      [stamp, token_usage].hash
+      [stamp, token_usage, verification_claims].hash
     end
 
     # Builds the object from hash

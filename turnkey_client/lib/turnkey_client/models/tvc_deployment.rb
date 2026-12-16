@@ -42,6 +42,15 @@ module TurnkeyClient
     # Whether or not the user wants this deployment deleted from the cluster.
     attr_accessor :delete
 
+    # Whether this deployment is running in debug mode. Debug-mode deployments expose enclave logs and cannot be remotely attested.
+    attr_accessor :debug_mode
+
+    # The instance cpu count for this enclave.
+    attr_accessor :instance_size_cpus
+
+    # The instance memory size in GiB for this enclave.
+    attr_accessor :instance_size_ram
+
     # Attribute mapping from ruby-style variable name to JSON key.
     def self.attribute_map
       {
@@ -56,7 +65,10 @@ module TurnkeyClient
         :'pivot_container' => :'pivotContainer',
         :'created_at' => :'createdAt',
         :'updated_at' => :'updatedAt',
-        :'delete' => :'delete'
+        :'delete' => :'delete',
+        :'debug_mode' => :'debugMode',
+        :'instance_size_cpus' => :'instanceSizeCpus',
+        :'instance_size_ram' => :'instanceSizeRam'
       }
     end
 
@@ -74,7 +86,10 @@ module TurnkeyClient
         :'pivot_container' => :'Object',
         :'created_at' => :'Object',
         :'updated_at' => :'Object',
-        :'delete' => :'Object'
+        :'delete' => :'Object',
+        :'debug_mode' => :'Object',
+        :'instance_size_cpus' => :'Object',
+        :'instance_size_ram' => :'Object'
       }
     end
 
@@ -148,6 +163,18 @@ module TurnkeyClient
       if attributes.key?(:'delete')
         self.delete = attributes[:'delete']
       end
+
+      if attributes.key?(:'debug_mode')
+        self.debug_mode = attributes[:'debug_mode']
+      end
+
+      if attributes.key?(:'instance_size_cpus')
+        self.instance_size_cpus = attributes[:'instance_size_cpus']
+      end
+
+      if attributes.key?(:'instance_size_ram')
+        self.instance_size_ram = attributes[:'instance_size_ram']
+      end
     end
 
     # Show invalid properties with the reasons. Usually used together with valid?
@@ -202,6 +229,10 @@ module TurnkeyClient
         invalid_properties.push('invalid value for "delete", delete cannot be nil.')
       end
 
+      if @debug_mode.nil?
+        invalid_properties.push('invalid value for "debug_mode", debug_mode cannot be nil.')
+      end
+
       invalid_properties
     end
 
@@ -220,6 +251,7 @@ module TurnkeyClient
       return false if @created_at.nil?
       return false if @updated_at.nil?
       return false if @delete.nil?
+      return false if @debug_mode.nil?
       true
     end
 
@@ -239,7 +271,10 @@ module TurnkeyClient
           pivot_container == o.pivot_container &&
           created_at == o.created_at &&
           updated_at == o.updated_at &&
-          delete == o.delete
+          delete == o.delete &&
+          debug_mode == o.debug_mode &&
+          instance_size_cpus == o.instance_size_cpus &&
+          instance_size_ram == o.instance_size_ram
     end
 
     # @see the `==` method
@@ -251,7 +286,7 @@ module TurnkeyClient
     # Calculates hash code according to all attributes.
     # @return [Integer] Hash code
     def hash
-      [id, organization_id, app_id, manifest_set, share_set, manifest, manifest_approvals, qos_version, pivot_container, created_at, updated_at, delete].hash
+      [id, organization_id, app_id, manifest_set, share_set, manifest, manifest_approvals, qos_version, pivot_container, created_at, updated_at, delete, debug_mode, instance_size_cpus, instance_size_ram].hash
     end
 
     # Builds the object from hash

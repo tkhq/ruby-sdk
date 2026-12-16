@@ -47,6 +47,18 @@ module TurnkeyClient
     # Port to use for public ingress.
     attr_accessor :public_ingress_port
 
+    # Optional desired replica count for this deployment.
+    attr_accessor :replicas
+
+    # Optional desired instance cpu count.
+    attr_accessor :instance_size_cpus
+
+    # Optional desired instance memory size in GiB.
+    attr_accessor :instance_size_ram
+
+    # Optional client-generated QOS manifest.
+    attr_accessor :qos_manifest
+
     # Attribute mapping from ruby-style variable name to JSON key.
     def self.attribute_map
       {
@@ -61,7 +73,11 @@ module TurnkeyClient
         :'debug_mode' => :'debugMode',
         :'health_check_type' => :'healthCheckType',
         :'health_check_port' => :'healthCheckPort',
-        :'public_ingress_port' => :'publicIngressPort'
+        :'public_ingress_port' => :'publicIngressPort',
+        :'replicas' => :'replicas',
+        :'instance_size_cpus' => :'instanceSizeCpus',
+        :'instance_size_ram' => :'instanceSizeRam',
+        :'qos_manifest' => :'qosManifest'
       }
     end
 
@@ -79,7 +95,11 @@ module TurnkeyClient
         :'debug_mode' => :'Object',
         :'health_check_type' => :'Object',
         :'health_check_port' => :'Object',
-        :'public_ingress_port' => :'Object'
+        :'public_ingress_port' => :'Object',
+        :'replicas' => :'Object',
+        :'instance_size_cpus' => :'Object',
+        :'instance_size_ram' => :'Object',
+        :'qos_manifest' => :'Object'
       }
     end
 
@@ -89,6 +109,10 @@ module TurnkeyClient
         :'nonce',
         :'pivot_container_encrypted_pull_secret',
         :'debug_mode',
+        :'replicas',
+        :'instance_size_cpus',
+        :'instance_size_ram',
+        :'qos_manifest'
       ])
     end
   
@@ -155,6 +179,22 @@ module TurnkeyClient
 
       if attributes.key?(:'public_ingress_port')
         self.public_ingress_port = attributes[:'public_ingress_port']
+      end
+
+      if attributes.key?(:'replicas')
+        self.replicas = attributes[:'replicas']
+      end
+
+      if attributes.key?(:'instance_size_cpus')
+        self.instance_size_cpus = attributes[:'instance_size_cpus']
+      end
+
+      if attributes.key?(:'instance_size_ram')
+        self.instance_size_ram = attributes[:'instance_size_ram']
+      end
+
+      if attributes.key?(:'qos_manifest')
+        self.qos_manifest = attributes[:'qos_manifest']
       end
     end
 
@@ -232,7 +272,11 @@ module TurnkeyClient
           debug_mode == o.debug_mode &&
           health_check_type == o.health_check_type &&
           health_check_port == o.health_check_port &&
-          public_ingress_port == o.public_ingress_port
+          public_ingress_port == o.public_ingress_port &&
+          replicas == o.replicas &&
+          instance_size_cpus == o.instance_size_cpus &&
+          instance_size_ram == o.instance_size_ram &&
+          qos_manifest == o.qos_manifest
     end
 
     # @see the `==` method
@@ -244,7 +288,7 @@ module TurnkeyClient
     # Calculates hash code according to all attributes.
     # @return [Integer] Hash code
     def hash
-      [app_id, qos_version, pivot_container_image_url, pivot_path, pivot_args, expected_pivot_digest, nonce, pivot_container_encrypted_pull_secret, debug_mode, health_check_type, health_check_port, public_ingress_port].hash
+      [app_id, qos_version, pivot_container_image_url, pivot_path, pivot_args, expected_pivot_digest, nonce, pivot_container_encrypted_pull_secret, debug_mode, health_check_type, health_check_port, public_ingress_port, replicas, instance_size_cpus, instance_size_ram, qos_manifest].hash
     end
 
     # Builds the object from hash

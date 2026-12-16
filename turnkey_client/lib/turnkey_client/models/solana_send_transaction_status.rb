@@ -15,24 +15,28 @@ module TurnkeyClient
     # The Solana transaction signature, if available.
     attr_accessor :signature
 
+    attr_accessor :fee
+
     # Attribute mapping from ruby-style variable name to JSON key.
     def self.attribute_map
       {
-        :'signature' => :'signature'
+        :'signature' => :'signature',
+        :'fee' => :'fee'
       }
     end
 
     # Attribute type mapping.
     def self.openapi_types
       {
-        :'signature' => :'Object'
+        :'signature' => :'Object',
+        :'fee' => :'Object'
       }
     end
 
     # List of attributes with nullable: true
     def self.openapi_nullable
       Set.new([
-        :'signature'
+        :'signature',
       ])
     end
   
@@ -54,6 +58,10 @@ module TurnkeyClient
       if attributes.key?(:'signature')
         self.signature = attributes[:'signature']
       end
+
+      if attributes.key?(:'fee')
+        self.fee = attributes[:'fee']
+      end
     end
 
     # Show invalid properties with the reasons. Usually used together with valid?
@@ -74,7 +82,8 @@ module TurnkeyClient
     def ==(o)
       return true if self.equal?(o)
       self.class == o.class &&
-          signature == o.signature
+          signature == o.signature &&
+          fee == o.fee
     end
 
     # @see the `==` method
@@ -86,7 +95,7 @@ module TurnkeyClient
     # Calculates hash code according to all attributes.
     # @return [Integer] Hash code
     def hash
-      [signature].hash
+      [signature, fee].hash
     end
 
     # Builds the object from hash
