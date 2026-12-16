@@ -18,6 +18,7 @@ module TurnkeyClient
     FAILED = 'ACTIVITY_STATUS_FAILED'.freeze
     CONSENSUS_NEEDED = 'ACTIVITY_STATUS_CONSENSUS_NEEDED'.freeze
     REJECTED = 'ACTIVITY_STATUS_REJECTED'.freeze
+    AUTHENTICATORS_NEEDED = 'ACTIVITY_STATUS_AUTHENTICATORS_NEEDED'.freeze
 
     # Builds the enum from string
     # @param [String] The enum value in the form of the string

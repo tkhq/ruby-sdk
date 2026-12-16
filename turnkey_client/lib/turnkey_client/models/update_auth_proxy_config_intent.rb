@@ -60,6 +60,9 @@ module TurnkeyClient
     # Whitelisted OAuth client IDs for social account linking. When a user authenticates via a social provider with an email matching an existing account, the accounts will be linked if the client ID is in this list and the issuer is considered a trusted provider.
     attr_accessor :social_linking_client_ids
 
+    # Whether captcha verification is required on sign up & otp init.
+    attr_accessor :captcha_enabled
+
     # Attribute mapping from ruby-style variable name to JSON key.
     def self.attribute_map
       {
@@ -79,7 +82,8 @@ module TurnkeyClient
         :'otp_length' => :'otpLength',
         :'send_from_email_sender_name' => :'sendFromEmailSenderName',
         :'verification_token_required_for_get_account_pii' => :'verificationTokenRequiredForGetAccountPii',
-        :'social_linking_client_ids' => :'socialLinkingClientIds'
+        :'social_linking_client_ids' => :'socialLinkingClientIds',
+        :'captcha_enabled' => :'captchaEnabled'
       }
     end
 
@@ -102,7 +106,8 @@ module TurnkeyClient
         :'otp_length' => :'Object',
         :'send_from_email_sender_name' => :'Object',
         :'verification_token_required_for_get_account_pii' => :'Object',
-        :'social_linking_client_ids' => :'Object'
+        :'social_linking_client_ids' => :'Object',
+        :'captcha_enabled' => :'Object'
       }
     end
 
@@ -120,6 +125,7 @@ module TurnkeyClient
         :'otp_length',
         :'send_from_email_sender_name',
         :'verification_token_required_for_get_account_pii',
+        :'captcha_enabled'
       ])
     end
   
@@ -211,6 +217,10 @@ module TurnkeyClient
           self.social_linking_client_ids = value
         end
       end
+
+      if attributes.key?(:'captcha_enabled')
+        self.captcha_enabled = attributes[:'captcha_enabled']
+      end
     end
 
     # Show invalid properties with the reasons. Usually used together with valid?
@@ -247,7 +257,8 @@ module TurnkeyClient
           otp_length == o.otp_length &&
           send_from_email_sender_name == o.send_from_email_sender_name &&
           verification_token_required_for_get_account_pii == o.verification_token_required_for_get_account_pii &&
-          social_linking_client_ids == o.social_linking_client_ids
+          social_linking_client_ids == o.social_linking_client_ids &&
+          captcha_enabled == o.captcha_enabled
     end
 
     # @see the `==` method
@@ -259,7 +270,7 @@ module TurnkeyClient
     # Calculates hash code according to all attributes.
     # @return [Integer] Hash code
     def hash
-      [allowed_origins, allowed_auth_methods, send_from_email_address, reply_to_email_address, email_auth_template_id, otp_template_id, email_customization_params, sms_customization_params, wallet_kit_settings, otp_expiration_seconds, verification_token_expiration_seconds, session_expiration_seconds, otp_alphanumeric, otp_length, send_from_email_sender_name, verification_token_required_for_get_account_pii, social_linking_client_ids].hash
+      [allowed_origins, allowed_auth_methods, send_from_email_address, reply_to_email_address, email_auth_template_id, otp_template_id, email_customization_params, sms_customization_params, wallet_kit_settings, otp_expiration_seconds, verification_token_expiration_seconds, session_expiration_seconds, otp_alphanumeric, otp_length, send_from_email_sender_name, verification_token_required_for_get_account_pii, social_linking_client_ids, captcha_enabled].hash
     end
 
     # Builds the object from hash

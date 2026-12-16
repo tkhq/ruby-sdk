@@ -22,13 +22,17 @@ module TurnkeyClient
 
     attr_accessor :hash_function
 
+    # The public key of the external signer to use for signing the payloads. Only needed for external signer requests.
+    attr_accessor :external_signer_pubkey
+
     # Attribute mapping from ruby-style variable name to JSON key.
     def self.attribute_map
       {
         :'sign_with' => :'signWith',
         :'payloads' => :'payloads',
         :'encoding' => :'encoding',
-        :'hash_function' => :'hashFunction'
+        :'hash_function' => :'hashFunction',
+        :'external_signer_pubkey' => :'externalSignerPubkey'
       }
     end
 
@@ -38,13 +42,15 @@ module TurnkeyClient
         :'sign_with' => :'Object',
         :'payloads' => :'Object',
         :'encoding' => :'Object',
-        :'hash_function' => :'Object'
+        :'hash_function' => :'Object',
+        :'external_signer_pubkey' => :'Object'
       }
     end
 
     # List of attributes with nullable: true
     def self.openapi_nullable
       Set.new([
+        :'external_signer_pubkey'
       ])
     end
   
@@ -79,6 +85,10 @@ module TurnkeyClient
 
       if attributes.key?(:'hash_function')
         self.hash_function = attributes[:'hash_function']
+      end
+
+      if attributes.key?(:'external_signer_pubkey')
+        self.external_signer_pubkey = attributes[:'external_signer_pubkey']
       end
     end
 
@@ -123,7 +133,8 @@ module TurnkeyClient
           sign_with == o.sign_with &&
           payloads == o.payloads &&
           encoding == o.encoding &&
-          hash_function == o.hash_function
+          hash_function == o.hash_function &&
+          external_signer_pubkey == o.external_signer_pubkey
     end
 
     # @see the `==` method
@@ -135,7 +146,7 @@ module TurnkeyClient
     # Calculates hash code according to all attributes.
     # @return [Integer] Hash code
     def hash
-      [sign_with, payloads, encoding, hash_function].hash
+      [sign_with, payloads, encoding, hash_function, external_signer_pubkey].hash
     end
 
     # Builds the object from hash

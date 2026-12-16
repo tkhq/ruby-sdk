@@ -244,6 +244,110 @@ module TurnkeyClient
 
     attr_accessor :post_tvc_quorum_key_share_result
 
+    attr_accessor :eth_send_transaction_result_v2
+
+    attr_accessor :create_mfa_policy_result
+
+    attr_accessor :update_mfa_policy_result
+
+    attr_accessor :delete_mfa_policy_result
+
+    attr_accessor :create_session_profile_result
+
+    attr_accessor :earn_deploy_wrapper_result
+
+    attr_accessor :earn_deposit_result
+
+    attr_accessor :earn_withdraw_result
+
+    attr_accessor :execute_swap_result
+
+    attr_accessor :upsert_swap_config_result
+
+    attr_accessor :create_tvc_operator_result
+
+    attr_accessor :create_tvc_quorum_key_result
+
+    attr_accessor :re_encrypt_tvc_quorum_key_share_result
+
+    attr_accessor :init_import_secrets_result
+
+    attr_accessor :sol_send_transaction_result_v2
+
+    attr_accessor :claim_swap_fees_result
+
+    attr_accessor :earn_set_wrapper_state_result
+
+    attr_accessor :claim_earn_fees_result
+
+    attr_accessor :update_wallet_account_name_result
+
+    attr_accessor :eth_undelegate7702_result
+
+    attr_accessor :create_swap_quote_result
+
+    attr_accessor :import_secrets_result
+
+    attr_accessor :export_secrets_result
+
+    attr_accessor :create_usage_control_result
+
+    attr_accessor :delete_usage_controls_result
+
+    attr_accessor :update_payment_method_result
+
+    attr_accessor :delete_secrets_result
+
+    attr_accessor :earn_claim_rewards_result
+
+    attr_accessor :create_swap_quote_result_v2
+
+    attr_accessor :create_sub_organization_result_v9
+
+    attr_accessor :verify_wallet_authenticator_result
+
+    attr_accessor :upsert_swap_fee_sponsorship_limit_config_result
+
+    attr_accessor :upsert_swap_fixed_rate_limit_config_result
+
+    attr_accessor :create_fiat_on_ramp_session_result
+
+    attr_accessor :create_fiat_off_ramp_session_result
+
+    attr_accessor :create_wallet_authenticators_result
+
+    attr_accessor :delete_wallet_authenticators_result
+
+    attr_accessor :enable_sms_for_countries_result
+
+    attr_accessor :disable_sms_for_countries_result
+
+    attr_accessor :create_fiat_ramp_credential_result
+
+    attr_accessor :update_fiat_ramp_credential_result
+
+    attr_accessor :create_external_signer_result_v1
+
+    attr_accessor :delete_external_signer_result_v1
+
+    attr_accessor :mint_jwt_result
+
+    attr_accessor :add_notification_domains_result
+
+    attr_accessor :delete_notification_domains_result
+
+    attr_accessor :init_oauth2_authenticate_result
+
+    attr_accessor :create_ip_allowlists_result
+
+    attr_accessor :update_ip_allowlist_rules_result
+
+    attr_accessor :set_ip_allowlist_enforcement_result
+
+    attr_accessor :delete_ip_allowlists_result
+
+    attr_accessor :tron_send_transaction_result
+
     # Attribute mapping from ruby-style variable name to JSON key.
     def self.attribute_map
       {
@@ -362,7 +466,59 @@ module TurnkeyClient
         :'spark_prepare_transfer_result' => :'sparkPrepareTransferResult',
         :'spark_claim_transfer_result' => :'sparkClaimTransferResult',
         :'spark_prepare_lightning_receive_result' => :'sparkPrepareLightningReceiveResult',
-        :'post_tvc_quorum_key_share_result' => :'postTvcQuorumKeyShareResult'
+        :'post_tvc_quorum_key_share_result' => :'postTvcQuorumKeyShareResult',
+        :'eth_send_transaction_result_v2' => :'ethSendTransactionResultV2',
+        :'create_mfa_policy_result' => :'createMfaPolicyResult',
+        :'update_mfa_policy_result' => :'updateMfaPolicyResult',
+        :'delete_mfa_policy_result' => :'deleteMfaPolicyResult',
+        :'create_session_profile_result' => :'createSessionProfileResult',
+        :'earn_deploy_wrapper_result' => :'earnDeployWrapperResult',
+        :'earn_deposit_result' => :'earnDepositResult',
+        :'earn_withdraw_result' => :'earnWithdrawResult',
+        :'execute_swap_result' => :'executeSwapResult',
+        :'upsert_swap_config_result' => :'upsertSwapConfigResult',
+        :'create_tvc_operator_result' => :'createTvcOperatorResult',
+        :'create_tvc_quorum_key_result' => :'createTvcQuorumKeyResult',
+        :'re_encrypt_tvc_quorum_key_share_result' => :'reEncryptTvcQuorumKeyShareResult',
+        :'init_import_secrets_result' => :'initImportSecretsResult',
+        :'sol_send_transaction_result_v2' => :'solSendTransactionResultV2',
+        :'claim_swap_fees_result' => :'claimSwapFeesResult',
+        :'earn_set_wrapper_state_result' => :'earnSetWrapperStateResult',
+        :'claim_earn_fees_result' => :'claimEarnFeesResult',
+        :'update_wallet_account_name_result' => :'updateWalletAccountNameResult',
+        :'eth_undelegate7702_result' => :'ethUndelegate7702Result',
+        :'create_swap_quote_result' => :'createSwapQuoteResult',
+        :'import_secrets_result' => :'importSecretsResult',
+        :'export_secrets_result' => :'exportSecretsResult',
+        :'create_usage_control_result' => :'createUsageControlResult',
+        :'delete_usage_controls_result' => :'deleteUsageControlsResult',
+        :'update_payment_method_result' => :'updatePaymentMethodResult',
+        :'delete_secrets_result' => :'deleteSecretsResult',
+        :'earn_claim_rewards_result' => :'earnClaimRewardsResult',
+        :'create_swap_quote_result_v2' => :'createSwapQuoteResultV2',
+        :'create_sub_organization_result_v9' => :'createSubOrganizationResultV9',
+        :'verify_wallet_authenticator_result' => :'verifyWalletAuthenticatorResult',
+        :'upsert_swap_fee_sponsorship_limit_config_result' => :'upsertSwapFeeSponsorshipLimitConfigResult',
+        :'upsert_swap_fixed_rate_limit_config_result' => :'upsertSwapFixedRateLimitConfigResult',
+        :'create_fiat_on_ramp_session_result' => :'createFiatOnRampSessionResult',
+        :'create_fiat_off_ramp_session_result' => :'createFiatOffRampSessionResult',
+        :'create_wallet_authenticators_result' => :'createWalletAuthenticatorsResult',
+        :'delete_wallet_authenticators_result' => :'deleteWalletAuthenticatorsResult',
+        :'enable_sms_for_countries_result' => :'enableSmsForCountriesResult',
+        :'disable_sms_for_countries_result' => :'disableSmsForCountriesResult',
+        :'create_fiat_ramp_credential_result' => :'createFiatRampCredentialResult',
+        :'update_fiat_ramp_credential_result' => :'updateFiatRampCredentialResult',
+        :'create_external_signer_result_v1' => :'createExternalSignerResultV1',
+        :'delete_external_signer_result_v1' => :'deleteExternalSignerResultV1',
+        :'mint_jwt_result' => :'mintJwtResult',
+        :'add_notification_domains_result' => :'addNotificationDomainsResult',
+        :'delete_notification_domains_result' => :'deleteNotificationDomainsResult',
+        :'init_oauth2_authenticate_result' => :'initOauth2AuthenticateResult',
+        :'create_ip_allowlists_result' => :'createIpAllowlistsResult',
+        :'update_ip_allowlist_rules_result' => :'updateIpAllowlistRulesResult',
+        :'set_ip_allowlist_enforcement_result' => :'setIpAllowlistEnforcementResult',
+        :'delete_ip_allowlists_result' => :'deleteIpAllowlistsResult',
+        :'tron_send_transaction_result' => :'tronSendTransactionResult'
       }
     end
 
@@ -484,7 +640,59 @@ module TurnkeyClient
         :'spark_prepare_transfer_result' => :'Object',
         :'spark_claim_transfer_result' => :'Object',
         :'spark_prepare_lightning_receive_result' => :'Object',
-        :'post_tvc_quorum_key_share_result' => :'Object'
+        :'post_tvc_quorum_key_share_result' => :'Object',
+        :'eth_send_transaction_result_v2' => :'Object',
+        :'create_mfa_policy_result' => :'Object',
+        :'update_mfa_policy_result' => :'Object',
+        :'delete_mfa_policy_result' => :'Object',
+        :'create_session_profile_result' => :'Object',
+        :'earn_deploy_wrapper_result' => :'Object',
+        :'earn_deposit_result' => :'Object',
+        :'earn_withdraw_result' => :'Object',
+        :'execute_swap_result' => :'Object',
+        :'upsert_swap_config_result' => :'Object',
+        :'create_tvc_operator_result' => :'Object',
+        :'create_tvc_quorum_key_result' => :'Object',
+        :'re_encrypt_tvc_quorum_key_share_result' => :'Object',
+        :'init_import_secrets_result' => :'Object',
+        :'sol_send_transaction_result_v2' => :'Object',
+        :'claim_swap_fees_result' => :'Object',
+        :'earn_set_wrapper_state_result' => :'Object',
+        :'claim_earn_fees_result' => :'Object',
+        :'update_wallet_account_name_result' => :'Object',
+        :'eth_undelegate7702_result' => :'Object',
+        :'create_swap_quote_result' => :'Object',
+        :'import_secrets_result' => :'Object',
+        :'export_secrets_result' => :'Object',
+        :'create_usage_control_result' => :'Object',
+        :'delete_usage_controls_result' => :'Object',
+        :'update_payment_method_result' => :'Object',
+        :'delete_secrets_result' => :'Object',
+        :'earn_claim_rewards_result' => :'Object',
+        :'create_swap_quote_result_v2' => :'Object',
+        :'create_sub_organization_result_v9' => :'Object',
+        :'verify_wallet_authenticator_result' => :'Object',
+        :'upsert_swap_fee_sponsorship_limit_config_result' => :'Object',
+        :'upsert_swap_fixed_rate_limit_config_result' => :'Object',
+        :'create_fiat_on_ramp_session_result' => :'Object',
+        :'create_fiat_off_ramp_session_result' => :'Object',
+        :'create_wallet_authenticators_result' => :'Object',
+        :'delete_wallet_authenticators_result' => :'Object',
+        :'enable_sms_for_countries_result' => :'Object',
+        :'disable_sms_for_countries_result' => :'Object',
+        :'create_fiat_ramp_credential_result' => :'Object',
+        :'update_fiat_ramp_credential_result' => :'Object',
+        :'create_external_signer_result_v1' => :'Object',
+        :'delete_external_signer_result_v1' => :'Object',
+        :'mint_jwt_result' => :'Object',
+        :'add_notification_domains_result' => :'Object',
+        :'delete_notification_domains_result' => :'Object',
+        :'init_oauth2_authenticate_result' => :'Object',
+        :'create_ip_allowlists_result' => :'Object',
+        :'update_ip_allowlist_rules_result' => :'Object',
+        :'set_ip_allowlist_enforcement_result' => :'Object',
+        :'delete_ip_allowlists_result' => :'Object',
+        :'tron_send_transaction_result' => :'Object'
       }
     end
 
@@ -972,6 +1180,214 @@ module TurnkeyClient
       if attributes.key?(:'post_tvc_quorum_key_share_result')
         self.post_tvc_quorum_key_share_result = attributes[:'post_tvc_quorum_key_share_result']
       end
+
+      if attributes.key?(:'eth_send_transaction_result_v2')
+        self.eth_send_transaction_result_v2 = attributes[:'eth_send_transaction_result_v2']
+      end
+
+      if attributes.key?(:'create_mfa_policy_result')
+        self.create_mfa_policy_result = attributes[:'create_mfa_policy_result']
+      end
+
+      if attributes.key?(:'update_mfa_policy_result')
+        self.update_mfa_policy_result = attributes[:'update_mfa_policy_result']
+      end
+
+      if attributes.key?(:'delete_mfa_policy_result')
+        self.delete_mfa_policy_result = attributes[:'delete_mfa_policy_result']
+      end
+
+      if attributes.key?(:'create_session_profile_result')
+        self.create_session_profile_result = attributes[:'create_session_profile_result']
+      end
+
+      if attributes.key?(:'earn_deploy_wrapper_result')
+        self.earn_deploy_wrapper_result = attributes[:'earn_deploy_wrapper_result']
+      end
+
+      if attributes.key?(:'earn_deposit_result')
+        self.earn_deposit_result = attributes[:'earn_deposit_result']
+      end
+
+      if attributes.key?(:'earn_withdraw_result')
+        self.earn_withdraw_result = attributes[:'earn_withdraw_result']
+      end
+
+      if attributes.key?(:'execute_swap_result')
+        self.execute_swap_result = attributes[:'execute_swap_result']
+      end
+
+      if attributes.key?(:'upsert_swap_config_result')
+        self.upsert_swap_config_result = attributes[:'upsert_swap_config_result']
+      end
+
+      if attributes.key?(:'create_tvc_operator_result')
+        self.create_tvc_operator_result = attributes[:'create_tvc_operator_result']
+      end
+
+      if attributes.key?(:'create_tvc_quorum_key_result')
+        self.create_tvc_quorum_key_result = attributes[:'create_tvc_quorum_key_result']
+      end
+
+      if attributes.key?(:'re_encrypt_tvc_quorum_key_share_result')
+        self.re_encrypt_tvc_quorum_key_share_result = attributes[:'re_encrypt_tvc_quorum_key_share_result']
+      end
+
+      if attributes.key?(:'init_import_secrets_result')
+        self.init_import_secrets_result = attributes[:'init_import_secrets_result']
+      end
+
+      if attributes.key?(:'sol_send_transaction_result_v2')
+        self.sol_send_transaction_result_v2 = attributes[:'sol_send_transaction_result_v2']
+      end
+
+      if attributes.key?(:'claim_swap_fees_result')
+        self.claim_swap_fees_result = attributes[:'claim_swap_fees_result']
+      end
+
+      if attributes.key?(:'earn_set_wrapper_state_result')
+        self.earn_set_wrapper_state_result = attributes[:'earn_set_wrapper_state_result']
+      end
+
+      if attributes.key?(:'claim_earn_fees_result')
+        self.claim_earn_fees_result = attributes[:'claim_earn_fees_result']
+      end
+
+      if attributes.key?(:'update_wallet_account_name_result')
+        self.update_wallet_account_name_result = attributes[:'update_wallet_account_name_result']
+      end
+
+      if attributes.key?(:'eth_undelegate7702_result')
+        self.eth_undelegate7702_result = attributes[:'eth_undelegate7702_result']
+      end
+
+      if attributes.key?(:'create_swap_quote_result')
+        self.create_swap_quote_result = attributes[:'create_swap_quote_result']
+      end
+
+      if attributes.key?(:'import_secrets_result')
+        self.import_secrets_result = attributes[:'import_secrets_result']
+      end
+
+      if attributes.key?(:'export_secrets_result')
+        self.export_secrets_result = attributes[:'export_secrets_result']
+      end
+
+      if attributes.key?(:'create_usage_control_result')
+        self.create_usage_control_result = attributes[:'create_usage_control_result']
+      end
+
+      if attributes.key?(:'delete_usage_controls_result')
+        self.delete_usage_controls_result = attributes[:'delete_usage_controls_result']
+      end
+
+      if attributes.key?(:'update_payment_method_result')
+        self.update_payment_method_result = attributes[:'update_payment_method_result']
+      end
+
+      if attributes.key?(:'delete_secrets_result')
+        self.delete_secrets_result = attributes[:'delete_secrets_result']
+      end
+
+      if attributes.key?(:'earn_claim_rewards_result')
+        self.earn_claim_rewards_result = attributes[:'earn_claim_rewards_result']
+      end
+
+      if attributes.key?(:'create_swap_quote_result_v2')
+        self.create_swap_quote_result_v2 = attributes[:'create_swap_quote_result_v2']
+      end
+
+      if attributes.key?(:'create_sub_organization_result_v9')
+        self.create_sub_organization_result_v9 = attributes[:'create_sub_organization_result_v9']
+      end
+
+      if attributes.key?(:'verify_wallet_authenticator_result')
+        self.verify_wallet_authenticator_result = attributes[:'verify_wallet_authenticator_result']
+      end
+
+      if attributes.key?(:'upsert_swap_fee_sponsorship_limit_config_result')
+        self.upsert_swap_fee_sponsorship_limit_config_result = attributes[:'upsert_swap_fee_sponsorship_limit_config_result']
+      end
+
+      if attributes.key?(:'upsert_swap_fixed_rate_limit_config_result')
+        self.upsert_swap_fixed_rate_limit_config_result = attributes[:'upsert_swap_fixed_rate_limit_config_result']
+      end
+
+      if attributes.key?(:'create_fiat_on_ramp_session_result')
+        self.create_fiat_on_ramp_session_result = attributes[:'create_fiat_on_ramp_session_result']
+      end
+
+      if attributes.key?(:'create_fiat_off_ramp_session_result')
+        self.create_fiat_off_ramp_session_result = attributes[:'create_fiat_off_ramp_session_result']
+      end
+
+      if attributes.key?(:'create_wallet_authenticators_result')
+        self.create_wallet_authenticators_result = attributes[:'create_wallet_authenticators_result']
+      end
+
+      if attributes.key?(:'delete_wallet_authenticators_result')
+        self.delete_wallet_authenticators_result = attributes[:'delete_wallet_authenticators_result']
+      end
+
+      if attributes.key?(:'enable_sms_for_countries_result')
+        self.enable_sms_for_countries_result = attributes[:'enable_sms_for_countries_result']
+      end
+
+      if attributes.key?(:'disable_sms_for_countries_result')
+        self.disable_sms_for_countries_result = attributes[:'disable_sms_for_countries_result']
+      end
+
+      if attributes.key?(:'create_fiat_ramp_credential_result')
+        self.create_fiat_ramp_credential_result = attributes[:'create_fiat_ramp_credential_result']
+      end
+
+      if attributes.key?(:'update_fiat_ramp_credential_result')
+        self.update_fiat_ramp_credential_result = attributes[:'update_fiat_ramp_credential_result']
+      end
+
+      if attributes.key?(:'create_external_signer_result_v1')
+        self.create_external_signer_result_v1 = attributes[:'create_external_signer_result_v1']
+      end
+
+      if attributes.key?(:'delete_external_signer_result_v1')
+        self.delete_external_signer_result_v1 = attributes[:'delete_external_signer_result_v1']
+      end
+
+      if attributes.key?(:'mint_jwt_result')
+        self.mint_jwt_result = attributes[:'mint_jwt_result']
+      end
+
+      if attributes.key?(:'add_notification_domains_result')
+        self.add_notification_domains_result = attributes[:'add_notification_domains_result']
+      end
+
+      if attributes.key?(:'delete_notification_domains_result')
+        self.delete_notification_domains_result = attributes[:'delete_notification_domains_result']
+      end
+
+      if attributes.key?(:'init_oauth2_authenticate_result')
+        self.init_oauth2_authenticate_result = attributes[:'init_oauth2_authenticate_result']
+      end
+
+      if attributes.key?(:'create_ip_allowlists_result')
+        self.create_ip_allowlists_result = attributes[:'create_ip_allowlists_result']
+      end
+
+      if attributes.key?(:'update_ip_allowlist_rules_result')
+        self.update_ip_allowlist_rules_result = attributes[:'update_ip_allowlist_rules_result']
+      end
+
+      if attributes.key?(:'set_ip_allowlist_enforcement_result')
+        self.set_ip_allowlist_enforcement_result = attributes[:'set_ip_allowlist_enforcement_result']
+      end
+
+      if attributes.key?(:'delete_ip_allowlists_result')
+        self.delete_ip_allowlists_result = attributes[:'delete_ip_allowlists_result']
+      end
+
+      if attributes.key?(:'tron_send_transaction_result')
+        self.tron_send_transaction_result = attributes[:'tron_send_transaction_result']
+      end
     end
 
     # Show invalid properties with the reasons. Usually used together with valid?
@@ -1107,7 +1523,59 @@ module TurnkeyClient
           spark_prepare_transfer_result == o.spark_prepare_transfer_result &&
           spark_claim_transfer_result == o.spark_claim_transfer_result &&
           spark_prepare_lightning_receive_result == o.spark_prepare_lightning_receive_result &&
-          post_tvc_quorum_key_share_result == o.post_tvc_quorum_key_share_result
+          post_tvc_quorum_key_share_result == o.post_tvc_quorum_key_share_result &&
+          eth_send_transaction_result_v2 == o.eth_send_transaction_result_v2 &&
+          create_mfa_policy_result == o.create_mfa_policy_result &&
+          update_mfa_policy_result == o.update_mfa_policy_result &&
+          delete_mfa_policy_result == o.delete_mfa_policy_result &&
+          create_session_profile_result == o.create_session_profile_result &&
+          earn_deploy_wrapper_result == o.earn_deploy_wrapper_result &&
+          earn_deposit_result == o.earn_deposit_result &&
+          earn_withdraw_result == o.earn_withdraw_result &&
+          execute_swap_result == o.execute_swap_result &&
+          upsert_swap_config_result == o.upsert_swap_config_result &&
+          create_tvc_operator_result == o.create_tvc_operator_result &&
+          create_tvc_quorum_key_result == o.create_tvc_quorum_key_result &&
+          re_encrypt_tvc_quorum_key_share_result == o.re_encrypt_tvc_quorum_key_share_result &&
+          init_import_secrets_result == o.init_import_secrets_result &&
+          sol_send_transaction_result_v2 == o.sol_send_transaction_result_v2 &&
+          claim_swap_fees_result == o.claim_swap_fees_result &&
+          earn_set_wrapper_state_result == o.earn_set_wrapper_state_result &&
+          claim_earn_fees_result == o.claim_earn_fees_result &&
+          update_wallet_account_name_result == o.update_wallet_account_name_result &&
+          eth_undelegate7702_result == o.eth_undelegate7702_result &&
+          create_swap_quote_result == o.create_swap_quote_result &&
+          import_secrets_result == o.import_secrets_result &&
+          export_secrets_result == o.export_secrets_result &&
+          create_usage_control_result == o.create_usage_control_result &&
+          delete_usage_controls_result == o.delete_usage_controls_result &&
+          update_payment_method_result == o.update_payment_method_result &&
+          delete_secrets_result == o.delete_secrets_result &&
+          earn_claim_rewards_result == o.earn_claim_rewards_result &&
+          create_swap_quote_result_v2 == o.create_swap_quote_result_v2 &&
+          create_sub_organization_result_v9 == o.create_sub_organization_result_v9 &&
+          verify_wallet_authenticator_result == o.verify_wallet_authenticator_result &&
+          upsert_swap_fee_sponsorship_limit_config_result == o.upsert_swap_fee_sponsorship_limit_config_result &&
+          upsert_swap_fixed_rate_limit_config_result == o.upsert_swap_fixed_rate_limit_config_result &&
+          create_fiat_on_ramp_session_result == o.create_fiat_on_ramp_session_result &&
+          create_fiat_off_ramp_session_result == o.create_fiat_off_ramp_session_result &&
+          create_wallet_authenticators_result == o.create_wallet_authenticators_result &&
+          delete_wallet_authenticators_result == o.delete_wallet_authenticators_result &&
+          enable_sms_for_countries_result == o.enable_sms_for_countries_result &&
+          disable_sms_for_countries_result == o.disable_sms_for_countries_result &&
+          create_fiat_ramp_credential_result == o.create_fiat_ramp_credential_result &&
+          update_fiat_ramp_credential_result == o.update_fiat_ramp_credential_result &&
+          create_external_signer_result_v1 == o.create_external_signer_result_v1 &&
+          delete_external_signer_result_v1 == o.delete_external_signer_result_v1 &&
+          mint_jwt_result == o.mint_jwt_result &&
+          add_notification_domains_result == o.add_notification_domains_result &&
+          delete_notification_domains_result == o.delete_notification_domains_result &&
+          init_oauth2_authenticate_result == o.init_oauth2_authenticate_result &&
+          create_ip_allowlists_result == o.create_ip_allowlists_result &&
+          update_ip_allowlist_rules_result == o.update_ip_allowlist_rules_result &&
+          set_ip_allowlist_enforcement_result == o.set_ip_allowlist_enforcement_result &&
+          delete_ip_allowlists_result == o.delete_ip_allowlists_result &&
+          tron_send_transaction_result == o.tron_send_transaction_result
     end
 
     # @see the `==` method
@@ -1119,7 +1587,7 @@ module TurnkeyClient
     # Calculates hash code according to all attributes.
     # @return [Integer] Hash code
     def hash
-      [create_organization_result, create_authenticators_result, create_users_result, create_private_keys_result, create_invitations_result, accept_invitation_result, sign_raw_payload_result, create_policy_result, disable_private_key_result, delete_users_result, delete_authenticators_result, delete_invitation_result, delete_organization_result, delete_policy_result, create_user_tag_result, delete_user_tags_result, sign_transaction_result, delete_api_keys_result, create_api_keys_result, create_private_key_tag_result, delete_private_key_tags_result, set_payment_method_result, activate_billing_tier_result, delete_payment_method_result, create_api_only_users_result, update_root_quorum_result, update_user_tag_result, update_private_key_tag_result, create_sub_organization_result, update_allowed_origins_result, create_private_keys_result_v2, update_user_result, update_policy_result, create_sub_organization_result_v3, create_wallet_result, create_wallet_accounts_result, init_user_email_recovery_result, recover_user_result, set_organization_feature_result, remove_organization_feature_result, export_private_key_result, export_wallet_result, create_sub_organization_result_v4, email_auth_result, export_wallet_account_result, init_import_wallet_result, import_wallet_result, init_import_private_key_result, import_private_key_result, create_policies_result, sign_raw_payloads_result, create_read_only_session_result, create_oauth_providers_result, delete_oauth_providers_result, create_sub_organization_result_v5, oauth_result, create_read_write_session_result, create_sub_organization_result_v6, delete_private_keys_result, delete_wallets_result, create_read_write_session_result_v2, delete_sub_organization_result, init_otp_auth_result, otp_auth_result, create_sub_organization_result_v7, update_wallet_result, update_policy_result_v2, init_otp_auth_result_v2, init_otp_result, verify_otp_result, otp_login_result, stamp_login_result, oauth_login_result, update_user_name_result, update_user_email_result, update_user_phone_number_result, init_fiat_on_ramp_result, create_smart_contract_interface_result, delete_smart_contract_interface_result, enable_auth_proxy_result, disable_auth_proxy_result, update_auth_proxy_config_result, create_oauth2_credential_result, update_oauth2_credential_result, delete_oauth2_credential_result, oauth2_authenticate_result, delete_wallet_accounts_result, delete_policies_result, eth_send_raw_transaction_result, create_fiat_on_ramp_credential_result, update_fiat_on_ramp_credential_result, delete_fiat_on_ramp_credential_result, eth_send_transaction_result, upsert_gas_usage_config_result, create_tvc_app_result, create_tvc_deployment_result, create_tvc_manifest_approvals_result, sol_send_transaction_result, init_otp_result_v2, update_organization_name_result, create_sub_organization_result_v8, create_oauth_providers_result_v2, create_webhook_endpoint_result, update_webhook_endpoint_result, delete_webhook_endpoint_result, set_ip_allowlist_result, remove_ip_allowlist_result, update_tvc_app_live_deployment_result, delete_tvc_deployment_result, delete_tvc_app_and_deployments_result, restore_tvc_deployment_result, spark_sign_frost_result, spark_prepare_transfer_result, spark_claim_transfer_result, spark_prepare_lightning_receive_result, post_tvc_quorum_key_share_result].hash
+      [create_organization_result, create_authenticators_result, create_users_result, create_private_keys_result, create_invitations_result, accept_invitation_result, sign_raw_payload_result, create_policy_result, disable_private_key_result, delete_users_result, delete_authenticators_result, delete_invitation_result, delete_organization_result, delete_policy_result, create_user_tag_result, delete_user_tags_result, sign_transaction_result, delete_api_keys_result, create_api_keys_result, create_private_key_tag_result, delete_private_key_tags_result, set_payment_method_result, activate_billing_tier_result, delete_payment_method_result, create_api_only_users_result, update_root_quorum_result, update_user_tag_result, update_private_key_tag_result, create_sub_organization_result, update_allowed_origins_result, create_private_keys_result_v2, update_user_result, update_policy_result, create_sub_organization_result_v3, create_wallet_result, create_wallet_accounts_result, init_user_email_recovery_result, recover_user_result, set_organization_feature_result, remove_organization_feature_result, export_private_key_result, export_wallet_result, create_sub_organization_result_v4, email_auth_result, export_wallet_account_result, init_import_wallet_result, import_wallet_result, init_import_private_key_result, import_private_key_result, create_policies_result, sign_raw_payloads_result, create_read_only_session_result, create_oauth_providers_result, delete_oauth_providers_result, create_sub_organization_result_v5, oauth_result, create_read_write_session_result, create_sub_organization_result_v6, delete_private_keys_result, delete_wallets_result, create_read_write_session_result_v2, delete_sub_organization_result, init_otp_auth_result, otp_auth_result, create_sub_organization_result_v7, update_wallet_result, update_policy_result_v2, init_otp_auth_result_v2, init_otp_result, verify_otp_result, otp_login_result, stamp_login_result, oauth_login_result, update_user_name_result, update_user_email_result, update_user_phone_number_result, init_fiat_on_ramp_result, create_smart_contract_interface_result, delete_smart_contract_interface_result, enable_auth_proxy_result, disable_auth_proxy_result, update_auth_proxy_config_result, create_oauth2_credential_result, update_oauth2_credential_result, delete_oauth2_credential_result, oauth2_authenticate_result, delete_wallet_accounts_result, delete_policies_result, eth_send_raw_transaction_result, create_fiat_on_ramp_credential_result, update_fiat_on_ramp_credential_result, delete_fiat_on_ramp_credential_result, eth_send_transaction_result, upsert_gas_usage_config_result, create_tvc_app_result, create_tvc_deployment_result, create_tvc_manifest_approvals_result, sol_send_transaction_result, init_otp_result_v2, update_organization_name_result, create_sub_organization_result_v8, create_oauth_providers_result_v2, create_webhook_endpoint_result, update_webhook_endpoint_result, delete_webhook_endpoint_result, set_ip_allowlist_result, remove_ip_allowlist_result, update_tvc_app_live_deployment_result, delete_tvc_deployment_result, delete_tvc_app_and_deployments_result, restore_tvc_deployment_result, spark_sign_frost_result, spark_prepare_transfer_result, spark_claim_transfer_result, spark_prepare_lightning_receive_result, post_tvc_quorum_key_share_result, eth_send_transaction_result_v2, create_mfa_policy_result, update_mfa_policy_result, delete_mfa_policy_result, create_session_profile_result, earn_deploy_wrapper_result, earn_deposit_result, earn_withdraw_result, execute_swap_result, upsert_swap_config_result, create_tvc_operator_result, create_tvc_quorum_key_result, re_encrypt_tvc_quorum_key_share_result, init_import_secrets_result, sol_send_transaction_result_v2, claim_swap_fees_result, earn_set_wrapper_state_result, claim_earn_fees_result, update_wallet_account_name_result, eth_undelegate7702_result, create_swap_quote_result, import_secrets_result, export_secrets_result, create_usage_control_result, delete_usage_controls_result, update_payment_method_result, delete_secrets_result, earn_claim_rewards_result, create_swap_quote_result_v2, create_sub_organization_result_v9, verify_wallet_authenticator_result, upsert_swap_fee_sponsorship_limit_config_result, upsert_swap_fixed_rate_limit_config_result, create_fiat_on_ramp_session_result, create_fiat_off_ramp_session_result, create_wallet_authenticators_result, delete_wallet_authenticators_result, enable_sms_for_countries_result, disable_sms_for_countries_result, create_fiat_ramp_credential_result, update_fiat_ramp_credential_result, create_external_signer_result_v1, delete_external_signer_result_v1, mint_jwt_result, add_notification_domains_result, delete_notification_domains_result, init_oauth2_authenticate_result, create_ip_allowlists_result, update_ip_allowlist_rules_result, set_ip_allowlist_enforcement_result, delete_ip_allowlists_result, tron_send_transaction_result].hash
     end
 
     # Builds the object from hash

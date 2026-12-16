@@ -24,13 +24,17 @@ module TurnkeyClient
     # Invalidate all other previously generated Login API keys
     attr_accessor :invalidate_existing
 
+    # Optional session profile ID to specify which Session Profile to use for this login. If not provided, the default read/write session will be used.
+    attr_accessor :session_profile_id
+
     # Attribute mapping from ruby-style variable name to JSON key.
     def self.attribute_map
       {
         :'oidc_token' => :'oidcToken',
         :'public_key' => :'publicKey',
         :'expiration_seconds' => :'expirationSeconds',
-        :'invalidate_existing' => :'invalidateExisting'
+        :'invalidate_existing' => :'invalidateExisting',
+        :'session_profile_id' => :'sessionProfileId'
       }
     end
 
@@ -40,7 +44,8 @@ module TurnkeyClient
         :'oidc_token' => :'Object',
         :'public_key' => :'Object',
         :'expiration_seconds' => :'Object',
-        :'invalidate_existing' => :'Object'
+        :'invalidate_existing' => :'Object',
+        :'session_profile_id' => :'Object'
       }
     end
 
@@ -48,7 +53,8 @@ module TurnkeyClient
     def self.openapi_nullable
       Set.new([
         :'expiration_seconds',
-        :'invalidate_existing'
+        :'invalidate_existing',
+        :'session_profile_id'
       ])
     end
   
@@ -81,6 +87,10 @@ module TurnkeyClient
 
       if attributes.key?(:'invalidate_existing')
         self.invalidate_existing = attributes[:'invalidate_existing']
+      end
+
+      if attributes.key?(:'session_profile_id')
+        self.session_profile_id = attributes[:'session_profile_id']
       end
     end
 
@@ -115,7 +125,8 @@ module TurnkeyClient
           oidc_token == o.oidc_token &&
           public_key == o.public_key &&
           expiration_seconds == o.expiration_seconds &&
-          invalidate_existing == o.invalidate_existing
+          invalidate_existing == o.invalidate_existing &&
+          session_profile_id == o.session_profile_id
     end
 
     # @see the `==` method
@@ -127,7 +138,7 @@ module TurnkeyClient
     # Calculates hash code according to all attributes.
     # @return [Integer] Hash code
     def hash
-      [oidc_token, public_key, expiration_seconds, invalidate_existing].hash
+      [oidc_token, public_key, expiration_seconds, invalidate_existing, session_profile_id].hash
     end
 
     # Builds the object from hash

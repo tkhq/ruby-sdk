@@ -12,16 +12,19 @@ require 'date'
 
 module TurnkeyClient
   class GetIpAllowlistRequest
-    # Unique identifier for a given organization.
+    # Unique identifier for a given Organization.
     attr_accessor :organization_id
 
-    # If provided, return only the allowlist for this specific API key.
+    attr_accessor :allowlist_type
+
+    # Required for an API key policy. Absent for an organization policy.
     attr_accessor :public_key
 
     # Attribute mapping from ruby-style variable name to JSON key.
     def self.attribute_map
       {
         :'organization_id' => :'organizationId',
+        :'allowlist_type' => :'allowlistType',
         :'public_key' => :'publicKey'
       }
     end
@@ -30,6 +33,7 @@ module TurnkeyClient
     def self.openapi_types
       {
         :'organization_id' => :'Object',
+        :'allowlist_type' => :'Object',
         :'public_key' => :'Object'
       }
     end
@@ -60,6 +64,10 @@ module TurnkeyClient
         self.organization_id = attributes[:'organization_id']
       end
 
+      if attributes.key?(:'allowlist_type')
+        self.allowlist_type = attributes[:'allowlist_type']
+      end
+
       if attributes.key?(:'public_key')
         self.public_key = attributes[:'public_key']
       end
@@ -73,6 +81,10 @@ module TurnkeyClient
         invalid_properties.push('invalid value for "organization_id", organization_id cannot be nil.')
       end
 
+      if @allowlist_type.nil?
+        invalid_properties.push('invalid value for "allowlist_type", allowlist_type cannot be nil.')
+      end
+
       invalid_properties
     end
 
@@ -80,6 +92,7 @@ module TurnkeyClient
     # @return true if the model is valid
     def valid?
       return false if @organization_id.nil?
+      return false if @allowlist_type.nil?
       true
     end
 
@@ -89,6 +102,7 @@ module TurnkeyClient
       return true if self.equal?(o)
       self.class == o.class &&
           organization_id == o.organization_id &&
+          allowlist_type == o.allowlist_type &&
           public_key == o.public_key
     end
 
@@ -101,7 +115,7 @@ module TurnkeyClient
     # Calculates hash code according to all attributes.
     # @return [Integer] Hash code
     def hash
-      [organization_id, public_key].hash
+      [organization_id, allowlist_type, public_key].hash
     end
 
     # Builds the object from hash

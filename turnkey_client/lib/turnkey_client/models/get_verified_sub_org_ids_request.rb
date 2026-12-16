@@ -15,7 +15,7 @@ module TurnkeyClient
     # Unique identifier for the parent organization. This is used to find sub-organizations within it.
     attr_accessor :organization_id
 
-    # Specifies the type of filter to apply, i.e 'EMAIL', 'PHONE_NUMBER'.
+    # Specifies the type of filter to apply, i.e 'EMAIL', 'PHONE_NUMBER', 'OIDC_TOKEN', 'OAUTH_CLAIM', 'PUBLIC_KEY', or 'WALLET_AUTH_TOKEN'.
     attr_accessor :filter_type
 
     # The value of the filter to apply for the specified type. For example, a specific email or phone number string.

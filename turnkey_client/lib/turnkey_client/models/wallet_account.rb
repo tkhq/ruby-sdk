@@ -42,6 +42,12 @@ module TurnkeyClient
 
     attr_accessor :wallet_details
 
+    # Human-readable name for this Wallet Account, unique within the organization.
+    attr_accessor :name
+
+    # The CAIP-2 namespace shared by the chains supported by this account (for example, 'eip155' or 'solana').
+    attr_accessor :caip2_prefix
+
     # Attribute mapping from ruby-style variable name to JSON key.
     def self.attribute_map
       {
@@ -56,7 +62,9 @@ module TurnkeyClient
         :'created_at' => :'createdAt',
         :'updated_at' => :'updatedAt',
         :'public_key' => :'publicKey',
-        :'wallet_details' => :'walletDetails'
+        :'wallet_details' => :'walletDetails',
+        :'name' => :'name',
+        :'caip2_prefix' => :'caip2Prefix'
       }
     end
 
@@ -74,7 +82,9 @@ module TurnkeyClient
         :'created_at' => :'Object',
         :'updated_at' => :'Object',
         :'public_key' => :'Object',
-        :'wallet_details' => :'Object'
+        :'wallet_details' => :'Object',
+        :'name' => :'Object',
+        :'caip2_prefix' => :'Object'
       }
     end
 
@@ -82,6 +92,8 @@ module TurnkeyClient
     def self.openapi_nullable
       Set.new([
         :'public_key',
+        :'name',
+        :'caip2_prefix'
       ])
     end
   
@@ -146,6 +158,14 @@ module TurnkeyClient
 
       if attributes.key?(:'wallet_details')
         self.wallet_details = attributes[:'wallet_details']
+      end
+
+      if attributes.key?(:'name')
+        self.name = attributes[:'name']
+      end
+
+      if attributes.key?(:'caip2_prefix')
+        self.caip2_prefix = attributes[:'caip2_prefix']
       end
     end
 
@@ -228,7 +248,9 @@ module TurnkeyClient
           created_at == o.created_at &&
           updated_at == o.updated_at &&
           public_key == o.public_key &&
-          wallet_details == o.wallet_details
+          wallet_details == o.wallet_details &&
+          name == o.name &&
+          caip2_prefix == o.caip2_prefix
     end
 
     # @see the `==` method
@@ -240,7 +262,7 @@ module TurnkeyClient
     # Calculates hash code according to all attributes.
     # @return [Integer] Hash code
     def hash
-      [wallet_account_id, organization_id, wallet_id, curve, path_format, path, address_format, address, created_at, updated_at, public_key, wallet_details].hash
+      [wallet_account_id, organization_id, wallet_id, curve, path_format, path, address_format, address, created_at, updated_at, public_key, wallet_details, name, caip2_prefix].hash
     end
 
     # Builds the object from hash

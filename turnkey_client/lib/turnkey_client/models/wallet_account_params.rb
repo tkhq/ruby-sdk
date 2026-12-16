@@ -21,13 +21,17 @@ module TurnkeyClient
 
     attr_accessor :address_format
 
+    # Optional human-readable name for the account.
+    attr_accessor :name
+
     # Attribute mapping from ruby-style variable name to JSON key.
     def self.attribute_map
       {
         :'curve' => :'curve',
         :'path_format' => :'pathFormat',
         :'path' => :'path',
-        :'address_format' => :'addressFormat'
+        :'address_format' => :'addressFormat',
+        :'name' => :'name'
       }
     end
 
@@ -37,13 +41,15 @@ module TurnkeyClient
         :'curve' => :'Object',
         :'path_format' => :'Object',
         :'path' => :'Object',
-        :'address_format' => :'Object'
+        :'address_format' => :'Object',
+        :'name' => :'Object'
       }
     end
 
     # List of attributes with nullable: true
     def self.openapi_nullable
       Set.new([
+        :'name'
       ])
     end
   
@@ -76,6 +82,10 @@ module TurnkeyClient
 
       if attributes.key?(:'address_format')
         self.address_format = attributes[:'address_format']
+      end
+
+      if attributes.key?(:'name')
+        self.name = attributes[:'name']
       end
     end
 
@@ -120,7 +130,8 @@ module TurnkeyClient
           curve == o.curve &&
           path_format == o.path_format &&
           path == o.path &&
-          address_format == o.address_format
+          address_format == o.address_format &&
+          name == o.name
     end
 
     # @see the `==` method
@@ -132,7 +143,7 @@ module TurnkeyClient
     # Calculates hash code according to all attributes.
     # @return [Integer] Hash code
     def hash
-      [curve, path_format, path, address_format].hash
+      [curve, path_format, path, address_format, name].hash
     end
 
     # Builds the object from hash

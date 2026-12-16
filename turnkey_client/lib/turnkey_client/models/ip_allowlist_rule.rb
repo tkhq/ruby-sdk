@@ -12,13 +12,13 @@ require 'date'
 
 module TurnkeyClient
   class IpAllowlistRule
-    # CIDR block (e.g., '192.168.1.0/24').
+    # CIDR block.
     attr_accessor :cidr
 
-    # Optional human-readable label for this rule.
+    # Human-readable label for this CIDR.
     attr_accessor :label
 
-    # Creation timestamp as millisecond epoch string.
+    # Creation timestamp as a millisecond epoch string.
     attr_accessor :created_at
 
     # Attribute mapping from ruby-style variable name to JSON key.
@@ -42,7 +42,6 @@ module TurnkeyClient
     # List of attributes with nullable: true
     def self.openapi_nullable
       Set.new([
-        :'label',
       ])
     end
   
@@ -82,6 +81,14 @@ module TurnkeyClient
         invalid_properties.push('invalid value for "cidr", cidr cannot be nil.')
       end
 
+      if @label.nil?
+        invalid_properties.push('invalid value for "label", label cannot be nil.')
+      end
+
+      if @created_at.nil?
+        invalid_properties.push('invalid value for "created_at", created_at cannot be nil.')
+      end
+
       invalid_properties
     end
 
@@ -89,6 +96,8 @@ module TurnkeyClient
     # @return true if the model is valid
     def valid?
       return false if @cidr.nil?
+      return false if @label.nil?
+      return false if @created_at.nil?
       true
     end
 

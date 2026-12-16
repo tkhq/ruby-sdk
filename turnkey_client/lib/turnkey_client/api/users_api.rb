@@ -16,7 +16,7 @@ module TurnkeyClient
       @api_client = api_client
     end
     # Create users
-    # Create users in an existing organization.
+    # Create users in an existing organization. Each user must have at least one valid credential: an API key, an authenticator, an OAuth provider, or an email or phone number with a login method enabled on the organization (email, email OTP, or SMS).
     # @param body 
     # @param [Hash] opts the optional parameters
     # @return [ActivityResponse]
@@ -26,7 +26,7 @@ module TurnkeyClient
     end
 
     # Create users
-    # Create users in an existing organization.
+    # Create users in an existing organization. Each user must have at least one valid credential: an API key, an authenticator, an OAuth provider, or an email or phone number with a login method enabled on the organization (email, email OTP, or SMS).
     # @param body 
     # @param [Hash] opts the optional parameters
     # @return [Array<(ActivityResponse, Integer, Hash)>] ActivityResponse data, response status code and response headers

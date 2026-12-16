@@ -23,13 +23,16 @@ module TurnkeyClient
 
     attr_accessor :last_updated_time
 
+    attr_accessor :provisioning_state
+
     # Attribute mapping from ruby-style variable name to JSON key.
     def self.attribute_map
       {
         :'deployment_id' => :'deploymentId',
         :'ready_replicas' => :'readyReplicas',
         :'desired_replicas' => :'desiredReplicas',
-        :'last_updated_time' => :'lastUpdatedTime'
+        :'last_updated_time' => :'lastUpdatedTime',
+        :'provisioning_state' => :'provisioningState'
       }
     end
 
@@ -39,7 +42,8 @@ module TurnkeyClient
         :'deployment_id' => :'Object',
         :'ready_replicas' => :'Object',
         :'desired_replicas' => :'Object',
-        :'last_updated_time' => :'Object'
+        :'last_updated_time' => :'Object',
+        :'provisioning_state' => :'Object'
       }
     end
 
@@ -79,6 +83,10 @@ module TurnkeyClient
       if attributes.key?(:'last_updated_time')
         self.last_updated_time = attributes[:'last_updated_time']
       end
+
+      if attributes.key?(:'provisioning_state')
+        self.provisioning_state = attributes[:'provisioning_state']
+      end
     end
 
     # Show invalid properties with the reasons. Usually used together with valid?
@@ -101,6 +109,10 @@ module TurnkeyClient
         invalid_properties.push('invalid value for "last_updated_time", last_updated_time cannot be nil.')
       end
 
+      if @provisioning_state.nil?
+        invalid_properties.push('invalid value for "provisioning_state", provisioning_state cannot be nil.')
+      end
+
       invalid_properties
     end
 
@@ -111,6 +123,7 @@ module TurnkeyClient
       return false if @ready_replicas.nil?
       return false if @desired_replicas.nil?
       return false if @last_updated_time.nil?
+      return false if @provisioning_state.nil?
       true
     end
 
@@ -122,7 +135,8 @@ module TurnkeyClient
           deployment_id == o.deployment_id &&
           ready_replicas == o.ready_replicas &&
           desired_replicas == o.desired_replicas &&
-          last_updated_time == o.last_updated_time
+          last_updated_time == o.last_updated_time &&
+          provisioning_state == o.provisioning_state
     end
 
     # @see the `==` method
@@ -134,7 +148,7 @@ module TurnkeyClient
     # Calculates hash code according to all attributes.
     # @return [Integer] Hash code
     def hash
-      [deployment_id, ready_replicas, desired_replicas, last_updated_time].hash
+      [deployment_id, ready_replicas, desired_replicas, last_updated_time, provisioning_state].hash
     end
 
     # Builds the object from hash

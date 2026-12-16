@@ -15,8 +15,8 @@ module TurnkeyClient
     def initialize(api_client = ApiClient.default)
       @api_client = api_client
     end
-    # Create a TVC App
-    # Create a new TVC application
+    # Create a TVC app
+    # Create a new TVC application.
     # @param body 
     # @param [Hash] opts the optional parameters
     # @return [ActivityResponse]
@@ -25,8 +25,8 @@ module TurnkeyClient
       data
     end
 
-    # Create a TVC App
-    # Create a new TVC application
+    # Create a TVC app
+    # Create a new TVC application.
     # @param body 
     # @param [Hash] opts the optional parameters
     # @return [Array<(ActivityResponse, Integer, Hash)>] ActivityResponse data, response status code and response headers
@@ -73,8 +73,8 @@ module TurnkeyClient
       end
       return data, status_code, headers
     end
-    # Create a TVC Deployment
-    # Create a new TVC Deployment
+    # Create a TVC deployment
+    # Create a new TVC deployment.
     # @param body 
     # @param [Hash] opts the optional parameters
     # @return [ActivityResponse]
@@ -83,8 +83,8 @@ module TurnkeyClient
       data
     end
 
-    # Create a TVC Deployment
-    # Create a new TVC Deployment
+    # Create a TVC deployment
+    # Create a new TVC deployment.
     # @param body 
     # @param [Hash] opts the optional parameters
     # @return [Array<(ActivityResponse, Integer, Hash)>] ActivityResponse data, response status code and response headers
@@ -131,8 +131,8 @@ module TurnkeyClient
       end
       return data, status_code, headers
     end
-    # Create TVC Manifest Approvals
-    # Post one or more manifest approvals for a TVC Manifest
+    # Create TVC manifest approvals
+    # Post one or more manifest approvals for a TVC manifest.
     # @param body 
     # @param [Hash] opts the optional parameters
     # @return [ActivityResponse]
@@ -141,8 +141,8 @@ module TurnkeyClient
       data
     end
 
-    # Create TVC Manifest Approvals
-    # Post one or more manifest approvals for a TVC Manifest
+    # Create TVC manifest approvals
+    # Post one or more manifest approvals for a TVC manifest.
     # @param body 
     # @param [Hash] opts the optional parameters
     # @return [Array<(ActivityResponse, Integer, Hash)>] ActivityResponse data, response status code and response headers
@@ -189,8 +189,124 @@ module TurnkeyClient
       end
       return data, status_code, headers
     end
-    # Delete a TVC App and all of its deployments
-    # Delete a TVC App and all of its deployments
+    # Create TVC operator
+    # Create a TVC operator backed by uncompressed P-256 Turnkey wallet accounts.
+    # @param body 
+    # @param [Hash] opts the optional parameters
+    # @return [ActivityResponse]
+    def create_tvc_operator(body, opts = {})
+      data, _status_code, _headers = create_tvc_operator_with_http_info(body, opts)
+      data
+    end
+
+    # Create TVC operator
+    # Create a TVC operator backed by uncompressed P-256 Turnkey wallet accounts.
+    # @param body 
+    # @param [Hash] opts the optional parameters
+    # @return [Array<(ActivityResponse, Integer, Hash)>] ActivityResponse data, response status code and response headers
+    def create_tvc_operator_with_http_info(body, opts = {})
+      if @api_client.config.debugging
+        @api_client.config.logger.debug 'Calling API: TVCApi.create_tvc_operator ...'
+      end
+      # verify the required parameter 'body' is set
+      if @api_client.config.client_side_validation && body.nil?
+        fail ArgumentError, "Missing the required parameter 'body' when calling TVCApi.create_tvc_operator"
+      end
+      # resource path
+      local_var_path = '/public/v1/submit/create_tvc_operator'
+
+      # query parameters
+      query_params = opts[:query_params] || {}
+
+      # header parameters
+      header_params = opts[:header_params] || {}
+      # HTTP header 'Accept' (if needed)
+      header_params['Accept'] = @api_client.select_header_accept(['application/json'])
+      # HTTP header 'Content-Type'
+      header_params['Content-Type'] = @api_client.select_header_content_type(['application/json'])
+
+      # form parameters
+      form_params = opts[:form_params] || {}
+
+      # http body (model)
+      post_body = opts[:body] || @api_client.object_to_http_body(body) 
+
+      return_type = opts[:return_type] || 'ActivityResponse' 
+
+      auth_names = opts[:auth_names] || ['ApiKeyAuth', 'AuthenticatorAuth']
+      data, status_code, headers = @api_client.call_api(:POST, local_var_path,
+        :header_params => header_params,
+        :query_params => query_params,
+        :form_params => form_params,
+        :body => post_body,
+        :auth_names => auth_names,
+        :return_type => return_type)
+
+      if @api_client.config.debugging
+        @api_client.config.logger.debug "API called: TVCApi#create_tvc_operator\nData: #{data.inspect}\nStatus code: #{status_code}\nHeaders: #{headers}"
+      end
+      return data, status_code, headers
+    end
+    # Create TVC Quorum Key
+    # Create a hosted TVC Quorum Key and encrypted shares.
+    # @param body 
+    # @param [Hash] opts the optional parameters
+    # @return [ActivityResponse]
+    def create_tvc_quorum_key(body, opts = {})
+      data, _status_code, _headers = create_tvc_quorum_key_with_http_info(body, opts)
+      data
+    end
+
+    # Create TVC Quorum Key
+    # Create a hosted TVC Quorum Key and encrypted shares.
+    # @param body 
+    # @param [Hash] opts the optional parameters
+    # @return [Array<(ActivityResponse, Integer, Hash)>] ActivityResponse data, response status code and response headers
+    def create_tvc_quorum_key_with_http_info(body, opts = {})
+      if @api_client.config.debugging
+        @api_client.config.logger.debug 'Calling API: TVCApi.create_tvc_quorum_key ...'
+      end
+      # verify the required parameter 'body' is set
+      if @api_client.config.client_side_validation && body.nil?
+        fail ArgumentError, "Missing the required parameter 'body' when calling TVCApi.create_tvc_quorum_key"
+      end
+      # resource path
+      local_var_path = '/public/v1/submit/create_tvc_quorum_key'
+
+      # query parameters
+      query_params = opts[:query_params] || {}
+
+      # header parameters
+      header_params = opts[:header_params] || {}
+      # HTTP header 'Accept' (if needed)
+      header_params['Accept'] = @api_client.select_header_accept(['application/json'])
+      # HTTP header 'Content-Type'
+      header_params['Content-Type'] = @api_client.select_header_content_type(['application/json'])
+
+      # form parameters
+      form_params = opts[:form_params] || {}
+
+      # http body (model)
+      post_body = opts[:body] || @api_client.object_to_http_body(body) 
+
+      return_type = opts[:return_type] || 'ActivityResponse' 
+
+      auth_names = opts[:auth_names] || ['ApiKeyAuth', 'AuthenticatorAuth']
+      data, status_code, headers = @api_client.call_api(:POST, local_var_path,
+        :header_params => header_params,
+        :query_params => query_params,
+        :form_params => form_params,
+        :body => post_body,
+        :auth_names => auth_names,
+        :return_type => return_type)
+
+      if @api_client.config.debugging
+        @api_client.config.logger.debug "API called: TVCApi#create_tvc_quorum_key\nData: #{data.inspect}\nStatus code: #{status_code}\nHeaders: #{headers}"
+      end
+      return data, status_code, headers
+    end
+    # Delete a TVC app and all of its deployments
+    # Delete a TVC app and all of its deployments.
     # @param body 
     # @param [Hash] opts the optional parameters
     # @return [ActivityResponse]
@@ -199,8 +315,8 @@ module TurnkeyClient
       data
     end
 
-    # Delete a TVC App and all of its deployments
-    # Delete a TVC App and all of its deployments
+    # Delete a TVC app and all of its deployments
+    # Delete a TVC app and all of its deployments.
     # @param body 
     # @param [Hash] opts the optional parameters
     # @return [Array<(ActivityResponse, Integer, Hash)>] ActivityResponse data, response status code and response headers
@@ -247,8 +363,8 @@ module TurnkeyClient
       end
       return data, status_code, headers
     end
-    # Delete a TVC Deployment
-    # Delete a TVC Deployment
+    # Delete a TVC deployment
+    # Delete a TVC deployment.
     # @param body 
     # @param [Hash] opts the optional parameters
     # @return [ActivityResponse]
@@ -257,8 +373,8 @@ module TurnkeyClient
       data
     end
 
-    # Delete a TVC Deployment
-    # Delete a TVC Deployment
+    # Delete a TVC deployment
+    # Delete a TVC deployment.
     # @param body 
     # @param [Hash] opts the optional parameters
     # @return [Array<(ActivityResponse, Integer, Hash)>] ActivityResponse data, response status code and response headers
@@ -305,8 +421,8 @@ module TurnkeyClient
       end
       return data, status_code, headers
     end
-    # Get TVC App status
-    # Get live runtime status for a TVC App from the cluster.
+    # Get TVC app status
+    # Get live runtime status for a TVC app from the cluster.
     # @param body 
     # @param [Hash] opts the optional parameters
     # @return [GetAppStatusResponse]
@@ -315,8 +431,8 @@ module TurnkeyClient
       data
     end
 
-    # Get TVC App status
-    # Get live runtime status for a TVC App from the cluster.
+    # Get TVC app status
+    # Get live runtime status for a TVC app from the cluster.
     # @param body 
     # @param [Hash] opts the optional parameters
     # @return [Array<(GetAppStatusResponse, Integer, Hash)>] GetAppStatusResponse data, response status code and response headers
@@ -363,8 +479,8 @@ module TurnkeyClient
       end
       return data, status_code, headers
     end
-    # Get TVC App
-    # Get details about a single TVC App
+    # Get TVC app
+    # Get details about a single TVC app.
     # @param body 
     # @param [Hash] opts the optional parameters
     # @return [GetTvcAppResponse]
@@ -373,8 +489,8 @@ module TurnkeyClient
       data
     end
 
-    # Get TVC App
-    # Get details about a single TVC App
+    # Get TVC app
+    # Get details about a single TVC app.
     # @param body 
     # @param [Hash] opts the optional parameters
     # @return [Array<(GetTvcAppResponse, Integer, Hash)>] GetTvcAppResponse data, response status code and response headers
@@ -421,8 +537,8 @@ module TurnkeyClient
       end
       return data, status_code, headers
     end
-    # List TVC Deployments
-    # List all deployments for a given TVC App
+    # List TVC deployments
+    # List all deployments for a given TVC app.
     # @param body 
     # @param [Hash] opts the optional parameters
     # @return [GetTvcAppDeploymentsResponse]
@@ -431,8 +547,8 @@ module TurnkeyClient
       data
     end
 
-    # List TVC Deployments
-    # List all deployments for a given TVC App
+    # List TVC deployments
+    # List all deployments for a given TVC app.
     # @param body 
     # @param [Hash] opts the optional parameters
     # @return [Array<(GetTvcAppDeploymentsResponse, Integer, Hash)>] GetTvcAppDeploymentsResponse data, response status code and response headers
@@ -479,8 +595,8 @@ module TurnkeyClient
       end
       return data, status_code, headers
     end
-    # List TVC Apps
-    # List all TVC Apps within an organization.
+    # List TVC apps
+    # List all TVC apps within an organization.
     # @param body 
     # @param [Hash] opts the optional parameters
     # @return [GetTvcAppsResponse]
@@ -489,8 +605,8 @@ module TurnkeyClient
       data
     end
 
-    # List TVC Apps
-    # List all TVC Apps within an organization.
+    # List TVC apps
+    # List all TVC apps within an organization.
     # @param body 
     # @param [Hash] opts the optional parameters
     # @return [Array<(GetTvcAppsResponse, Integer, Hash)>] GetTvcAppsResponse data, response status code and response headers
@@ -537,8 +653,8 @@ module TurnkeyClient
       end
       return data, status_code, headers
     end
-    # Get TVC Deployment
-    # Get details about a single TVC Deployment
+    # Get TVC deployment
+    # Get details about a single TVC deployment.
     # @param body 
     # @param [Hash] opts the optional parameters
     # @return [GetTvcDeploymentResponse]
@@ -547,8 +663,8 @@ module TurnkeyClient
       data
     end
 
-    # Get TVC Deployment
-    # Get details about a single TVC Deployment
+    # Get TVC deployment
+    # Get details about a single TVC deployment.
     # @param body 
     # @param [Hash] opts the optional parameters
     # @return [Array<(GetTvcDeploymentResponse, Integer, Hash)>] GetTvcDeploymentResponse data, response status code and response headers
@@ -595,8 +711,472 @@ module TurnkeyClient
       end
       return data, status_code, headers
     end
-    # Restore a TVC Deployment
-    # Restore a deleted TVC Deployment
+    # Get TVC deployment debug logs
+    # Get a bounded window of application logs from a debug-mode TVC deployment. Returned lines are collected from every running replica and sorted by platform timestamp.
+    # @param body 
+    # @param [Hash] opts the optional parameters
+    # @return [GetTvcDeploymentDebugLogsResponse]
+    def get_tvc_deployment_debug_logs(body, opts = {})
+      data, _status_code, _headers = get_tvc_deployment_debug_logs_with_http_info(body, opts)
+      data
+    end
+
+    # Get TVC deployment debug logs
+    # Get a bounded window of application logs from a debug-mode TVC deployment. Returned lines are collected from every running replica and sorted by platform timestamp.
+    # @param body 
+    # @param [Hash] opts the optional parameters
+    # @return [Array<(GetTvcDeploymentDebugLogsResponse, Integer, Hash)>] GetTvcDeploymentDebugLogsResponse data, response status code and response headers
+    def get_tvc_deployment_debug_logs_with_http_info(body, opts = {})
+      if @api_client.config.debugging
+        @api_client.config.logger.debug 'Calling API: TVCApi.get_tvc_deployment_debug_logs ...'
+      end
+      # verify the required parameter 'body' is set
+      if @api_client.config.client_side_validation && body.nil?
+        fail ArgumentError, "Missing the required parameter 'body' when calling TVCApi.get_tvc_deployment_debug_logs"
+      end
+      # resource path
+      local_var_path = '/public/v1/query/get_tvc_deployment_debug_logs'
+
+      # query parameters
+      query_params = opts[:query_params] || {}
+
+      # header parameters
+      header_params = opts[:header_params] || {}
+      # HTTP header 'Accept' (if needed)
+      header_params['Accept'] = @api_client.select_header_accept(['application/json'])
+      # HTTP header 'Content-Type'
+      header_params['Content-Type'] = @api_client.select_header_content_type(['application/json'])
+
+      # form parameters
+      form_params = opts[:form_params] || {}
+
+      # http body (model)
+      post_body = opts[:body] || @api_client.object_to_http_body(body) 
+
+      return_type = opts[:return_type] || 'GetTvcDeploymentDebugLogsResponse' 
+
+      auth_names = opts[:auth_names] || ['ApiKeyAuth', 'AuthenticatorAuth']
+      data, status_code, headers = @api_client.call_api(:POST, local_var_path,
+        :header_params => header_params,
+        :query_params => query_params,
+        :form_params => form_params,
+        :body => post_body,
+        :auth_names => auth_names,
+        :return_type => return_type)
+
+      if @api_client.config.debugging
+        @api_client.config.logger.debug "API called: TVCApi#get_tvc_deployment_debug_logs\nData: #{data.inspect}\nStatus code: #{status_code}\nHeaders: #{headers}"
+      end
+      return data, status_code, headers
+    end
+    # Get TVC deployment's provisioning details
+    # Get the attestation document and manifest envelope of the provisioning enclave for a TVC deployment.
+    # @param body 
+    # @param [Hash] opts the optional parameters
+    # @return [GetTvcDeploymentProvisioningDetailsResponse]
+    def get_tvc_deployment_provisioning_details(body, opts = {})
+      data, _status_code, _headers = get_tvc_deployment_provisioning_details_with_http_info(body, opts)
+      data
+    end
+
+    # Get TVC deployment&#x27;s provisioning details
+    # Get the attestation document and manifest envelope of the provisioning enclave for a TVC deployment.
+    # @param body 
+    # @param [Hash] opts the optional parameters
+    # @return [Array<(GetTvcDeploymentProvisioningDetailsResponse, Integer, Hash)>] GetTvcDeploymentProvisioningDetailsResponse data, response status code and response headers
+    def get_tvc_deployment_provisioning_details_with_http_info(body, opts = {})
+      if @api_client.config.debugging
+        @api_client.config.logger.debug 'Calling API: TVCApi.get_tvc_deployment_provisioning_details ...'
+      end
+      # verify the required parameter 'body' is set
+      if @api_client.config.client_side_validation && body.nil?
+        fail ArgumentError, "Missing the required parameter 'body' when calling TVCApi.get_tvc_deployment_provisioning_details"
+      end
+      # resource path
+      local_var_path = '/public/v1/query/get_tvc_deployment_provisioning_details'
+
+      # query parameters
+      query_params = opts[:query_params] || {}
+
+      # header parameters
+      header_params = opts[:header_params] || {}
+      # HTTP header 'Accept' (if needed)
+      header_params['Accept'] = @api_client.select_header_accept(['application/json'])
+      # HTTP header 'Content-Type'
+      header_params['Content-Type'] = @api_client.select_header_content_type(['application/json'])
+
+      # form parameters
+      form_params = opts[:form_params] || {}
+
+      # http body (model)
+      post_body = opts[:body] || @api_client.object_to_http_body(body) 
+
+      return_type = opts[:return_type] || 'GetTvcDeploymentProvisioningDetailsResponse' 
+
+      auth_names = opts[:auth_names] || ['ApiKeyAuth', 'AuthenticatorAuth']
+      data, status_code, headers = @api_client.call_api(:POST, local_var_path,
+        :header_params => header_params,
+        :query_params => query_params,
+        :form_params => form_params,
+        :body => post_body,
+        :auth_names => auth_names,
+        :return_type => return_type)
+
+      if @api_client.config.debugging
+        @api_client.config.logger.debug "API called: TVCApi#get_tvc_deployment_provisioning_details\nData: #{data.inspect}\nStatus code: #{status_code}\nHeaders: #{headers}"
+      end
+      return data, status_code, headers
+    end
+    # Get TVC manifest generation info
+    # Get default values for creating a QOS manifest. Relevant for client manifest generation.
+    # @param body 
+    # @param [Hash] opts the optional parameters
+    # @return [GetTvcManifestGenerationInfoResponse]
+    def get_tvc_manifest_generation_info(body, opts = {})
+      data, _status_code, _headers = get_tvc_manifest_generation_info_with_http_info(body, opts)
+      data
+    end
+
+    # Get TVC manifest generation info
+    # Get default values for creating a QOS manifest. Relevant for client manifest generation.
+    # @param body 
+    # @param [Hash] opts the optional parameters
+    # @return [Array<(GetTvcManifestGenerationInfoResponse, Integer, Hash)>] GetTvcManifestGenerationInfoResponse data, response status code and response headers
+    def get_tvc_manifest_generation_info_with_http_info(body, opts = {})
+      if @api_client.config.debugging
+        @api_client.config.logger.debug 'Calling API: TVCApi.get_tvc_manifest_generation_info ...'
+      end
+      # verify the required parameter 'body' is set
+      if @api_client.config.client_side_validation && body.nil?
+        fail ArgumentError, "Missing the required parameter 'body' when calling TVCApi.get_tvc_manifest_generation_info"
+      end
+      # resource path
+      local_var_path = '/public/v1/query/get_tvc_manifest_generation_info'
+
+      # query parameters
+      query_params = opts[:query_params] || {}
+
+      # header parameters
+      header_params = opts[:header_params] || {}
+      # HTTP header 'Accept' (if needed)
+      header_params['Accept'] = @api_client.select_header_accept(['application/json'])
+      # HTTP header 'Content-Type'
+      header_params['Content-Type'] = @api_client.select_header_content_type(['application/json'])
+
+      # form parameters
+      form_params = opts[:form_params] || {}
+
+      # http body (model)
+      post_body = opts[:body] || @api_client.object_to_http_body(body) 
+
+      return_type = opts[:return_type] || 'GetTvcManifestGenerationInfoResponse' 
+
+      auth_names = opts[:auth_names] || ['ApiKeyAuth', 'AuthenticatorAuth']
+      data, status_code, headers = @api_client.call_api(:POST, local_var_path,
+        :header_params => header_params,
+        :query_params => query_params,
+        :form_params => form_params,
+        :body => post_body,
+        :auth_names => auth_names,
+        :return_type => return_type)
+
+      if @api_client.config.debugging
+        @api_client.config.logger.debug "API called: TVCApi#get_tvc_manifest_generation_info\nData: #{data.inspect}\nStatus code: #{status_code}\nHeaders: #{headers}"
+      end
+      return data, status_code, headers
+    end
+    # List TVC operators
+    # List all TVC operators within an organization, newest first.
+    # @param body 
+    # @param [Hash] opts the optional parameters
+    # @return [GetTvcOperatorsResponse]
+    def get_tvc_operators(body, opts = {})
+      data, _status_code, _headers = get_tvc_operators_with_http_info(body, opts)
+      data
+    end
+
+    # List TVC operators
+    # List all TVC operators within an organization, newest first.
+    # @param body 
+    # @param [Hash] opts the optional parameters
+    # @return [Array<(GetTvcOperatorsResponse, Integer, Hash)>] GetTvcOperatorsResponse data, response status code and response headers
+    def get_tvc_operators_with_http_info(body, opts = {})
+      if @api_client.config.debugging
+        @api_client.config.logger.debug 'Calling API: TVCApi.get_tvc_operators ...'
+      end
+      # verify the required parameter 'body' is set
+      if @api_client.config.client_side_validation && body.nil?
+        fail ArgumentError, "Missing the required parameter 'body' when calling TVCApi.get_tvc_operators"
+      end
+      # resource path
+      local_var_path = '/public/v1/query/list_tvc_operators'
+
+      # query parameters
+      query_params = opts[:query_params] || {}
+
+      # header parameters
+      header_params = opts[:header_params] || {}
+      # HTTP header 'Accept' (if needed)
+      header_params['Accept'] = @api_client.select_header_accept(['application/json'])
+      # HTTP header 'Content-Type'
+      header_params['Content-Type'] = @api_client.select_header_content_type(['application/json'])
+
+      # form parameters
+      form_params = opts[:form_params] || {}
+
+      # http body (model)
+      post_body = opts[:body] || @api_client.object_to_http_body(body) 
+
+      return_type = opts[:return_type] || 'GetTvcOperatorsResponse' 
+
+      auth_names = opts[:auth_names] || ['ApiKeyAuth', 'AuthenticatorAuth']
+      data, status_code, headers = @api_client.call_api(:POST, local_var_path,
+        :header_params => header_params,
+        :query_params => query_params,
+        :form_params => form_params,
+        :body => post_body,
+        :auth_names => auth_names,
+        :return_type => return_type)
+
+      if @api_client.config.debugging
+        @api_client.config.logger.debug "API called: TVCApi#get_tvc_operators\nData: #{data.inspect}\nStatus code: #{status_code}\nHeaders: #{headers}"
+      end
+      return data, status_code, headers
+    end
+    # Get TVC QOS versions
+    # List QOS versions supported for new TVC deployments and the latest recommended QOS version.
+    # @param body 
+    # @param [Hash] opts the optional parameters
+    # @return [GetTvcQosVersionsResponse]
+    def get_tvc_qos_versions(body, opts = {})
+      data, _status_code, _headers = get_tvc_qos_versions_with_http_info(body, opts)
+      data
+    end
+
+    # Get TVC QOS versions
+    # List QOS versions supported for new TVC deployments and the latest recommended QOS version.
+    # @param body 
+    # @param [Hash] opts the optional parameters
+    # @return [Array<(GetTvcQosVersionsResponse, Integer, Hash)>] GetTvcQosVersionsResponse data, response status code and response headers
+    def get_tvc_qos_versions_with_http_info(body, opts = {})
+      if @api_client.config.debugging
+        @api_client.config.logger.debug 'Calling API: TVCApi.get_tvc_qos_versions ...'
+      end
+      # verify the required parameter 'body' is set
+      if @api_client.config.client_side_validation && body.nil?
+        fail ArgumentError, "Missing the required parameter 'body' when calling TVCApi.get_tvc_qos_versions"
+      end
+      # resource path
+      local_var_path = '/public/v1/query/get_tvc_qos_versions'
+
+      # query parameters
+      query_params = opts[:query_params] || {}
+
+      # header parameters
+      header_params = opts[:header_params] || {}
+      # HTTP header 'Accept' (if needed)
+      header_params['Accept'] = @api_client.select_header_accept(['application/json'])
+      # HTTP header 'Content-Type'
+      header_params['Content-Type'] = @api_client.select_header_content_type(['application/json'])
+
+      # form parameters
+      form_params = opts[:form_params] || {}
+
+      # http body (model)
+      post_body = opts[:body] || @api_client.object_to_http_body(body) 
+
+      return_type = opts[:return_type] || 'GetTvcQosVersionsResponse' 
+
+      auth_names = opts[:auth_names] || ['ApiKeyAuth', 'AuthenticatorAuth']
+      data, status_code, headers = @api_client.call_api(:POST, local_var_path,
+        :header_params => header_params,
+        :query_params => query_params,
+        :form_params => form_params,
+        :body => post_body,
+        :auth_names => auth_names,
+        :return_type => return_type)
+
+      if @api_client.config.debugging
+        @api_client.config.logger.debug "API called: TVCApi#get_tvc_qos_versions\nData: #{data.inspect}\nStatus code: #{status_code}\nHeaders: #{headers}"
+      end
+      return data, status_code, headers
+    end
+    # List TVC Quorum Keys
+    # List all hosted TVC Quorum Keys within an organization, newest first.
+    # @param body 
+    # @param [Hash] opts the optional parameters
+    # @return [GetTvcQuorumKeysResponse]
+    def get_tvc_quorum_keys(body, opts = {})
+      data, _status_code, _headers = get_tvc_quorum_keys_with_http_info(body, opts)
+      data
+    end
+
+    # List TVC Quorum Keys
+    # List all hosted TVC Quorum Keys within an organization, newest first.
+    # @param body 
+    # @param [Hash] opts the optional parameters
+    # @return [Array<(GetTvcQuorumKeysResponse, Integer, Hash)>] GetTvcQuorumKeysResponse data, response status code and response headers
+    def get_tvc_quorum_keys_with_http_info(body, opts = {})
+      if @api_client.config.debugging
+        @api_client.config.logger.debug 'Calling API: TVCApi.get_tvc_quorum_keys ...'
+      end
+      # verify the required parameter 'body' is set
+      if @api_client.config.client_side_validation && body.nil?
+        fail ArgumentError, "Missing the required parameter 'body' when calling TVCApi.get_tvc_quorum_keys"
+      end
+      # resource path
+      local_var_path = '/public/v1/query/list_tvc_quorum_keys'
+
+      # query parameters
+      query_params = opts[:query_params] || {}
+
+      # header parameters
+      header_params = opts[:header_params] || {}
+      # HTTP header 'Accept' (if needed)
+      header_params['Accept'] = @api_client.select_header_accept(['application/json'])
+      # HTTP header 'Content-Type'
+      header_params['Content-Type'] = @api_client.select_header_content_type(['application/json'])
+
+      # form parameters
+      form_params = opts[:form_params] || {}
+
+      # http body (model)
+      post_body = opts[:body] || @api_client.object_to_http_body(body) 
+
+      return_type = opts[:return_type] || 'GetTvcQuorumKeysResponse' 
+
+      auth_names = opts[:auth_names] || ['ApiKeyAuth', 'AuthenticatorAuth']
+      data, status_code, headers = @api_client.call_api(:POST, local_var_path,
+        :header_params => header_params,
+        :query_params => query_params,
+        :form_params => form_params,
+        :body => post_body,
+        :auth_names => auth_names,
+        :return_type => return_type)
+
+      if @api_client.config.debugging
+        @api_client.config.logger.debug "API called: TVCApi#get_tvc_quorum_keys\nData: #{data.inspect}\nStatus code: #{status_code}\nHeaders: #{headers}"
+      end
+      return data, status_code, headers
+    end
+    # Post TVC Quorum Key share
+    # Post re-encrypted Quorum Key share for a TVC deployment.
+    # @param body 
+    # @param [Hash] opts the optional parameters
+    # @return [ActivityResponse]
+    def post_tvc_quorum_key_share(body, opts = {})
+      data, _status_code, _headers = post_tvc_quorum_key_share_with_http_info(body, opts)
+      data
+    end
+
+    # Post TVC Quorum Key share
+    # Post re-encrypted Quorum Key share for a TVC deployment.
+    # @param body 
+    # @param [Hash] opts the optional parameters
+    # @return [Array<(ActivityResponse, Integer, Hash)>] ActivityResponse data, response status code and response headers
+    def post_tvc_quorum_key_share_with_http_info(body, opts = {})
+      if @api_client.config.debugging
+        @api_client.config.logger.debug 'Calling API: TVCApi.post_tvc_quorum_key_share ...'
+      end
+      # verify the required parameter 'body' is set
+      if @api_client.config.client_side_validation && body.nil?
+        fail ArgumentError, "Missing the required parameter 'body' when calling TVCApi.post_tvc_quorum_key_share"
+      end
+      # resource path
+      local_var_path = '/public/v1/submit/post_tvc_quorum_key_share'
+
+      # query parameters
+      query_params = opts[:query_params] || {}
+
+      # header parameters
+      header_params = opts[:header_params] || {}
+      # HTTP header 'Accept' (if needed)
+      header_params['Accept'] = @api_client.select_header_accept(['application/json'])
+      # HTTP header 'Content-Type'
+      header_params['Content-Type'] = @api_client.select_header_content_type(['application/json'])
+
+      # form parameters
+      form_params = opts[:form_params] || {}
+
+      # http body (model)
+      post_body = opts[:body] || @api_client.object_to_http_body(body) 
+
+      return_type = opts[:return_type] || 'ActivityResponse' 
+
+      auth_names = opts[:auth_names] || ['ApiKeyAuth', 'AuthenticatorAuth']
+      data, status_code, headers = @api_client.call_api(:POST, local_var_path,
+        :header_params => header_params,
+        :query_params => query_params,
+        :form_params => form_params,
+        :body => post_body,
+        :auth_names => auth_names,
+        :return_type => return_type)
+
+      if @api_client.config.debugging
+        @api_client.config.logger.debug "API called: TVCApi#post_tvc_quorum_key_share\nData: #{data.inspect}\nStatus code: #{status_code}\nHeaders: #{headers}"
+      end
+      return data, status_code, headers
+    end
+    # Re-encrypt TVC Quorum Key share
+    # Re-encrypt a hosted TVC Quorum Key share for a deployment.
+    # @param body 
+    # @param [Hash] opts the optional parameters
+    # @return [ActivityResponse]
+    def re_encrypt_tvc_quorum_key_share(body, opts = {})
+      data, _status_code, _headers = re_encrypt_tvc_quorum_key_share_with_http_info(body, opts)
+      data
+    end
+
+    # Re-encrypt TVC Quorum Key share
+    # Re-encrypt a hosted TVC Quorum Key share for a deployment.
+    # @param body 
+    # @param [Hash] opts the optional parameters
+    # @return [Array<(ActivityResponse, Integer, Hash)>] ActivityResponse data, response status code and response headers
+    def re_encrypt_tvc_quorum_key_share_with_http_info(body, opts = {})
+      if @api_client.config.debugging
+        @api_client.config.logger.debug 'Calling API: TVCApi.re_encrypt_tvc_quorum_key_share ...'
+      end
+      # verify the required parameter 'body' is set
+      if @api_client.config.client_side_validation && body.nil?
+        fail ArgumentError, "Missing the required parameter 'body' when calling TVCApi.re_encrypt_tvc_quorum_key_share"
+      end
+      # resource path
+      local_var_path = '/public/v1/submit/re_encrypt_tvc_quorum_key_share'
+
+      # query parameters
+      query_params = opts[:query_params] || {}
+
+      # header parameters
+      header_params = opts[:header_params] || {}
+      # HTTP header 'Accept' (if needed)
+      header_params['Accept'] = @api_client.select_header_accept(['application/json'])
+      # HTTP header 'Content-Type'
+      header_params['Content-Type'] = @api_client.select_header_content_type(['application/json'])
+
+      # form parameters
+      form_params = opts[:form_params] || {}
+
+      # http body (model)
+      post_body = opts[:body] || @api_client.object_to_http_body(body) 
+
+      return_type = opts[:return_type] || 'ActivityResponse' 
+
+      auth_names = opts[:auth_names] || ['ApiKeyAuth', 'AuthenticatorAuth']
+      data, status_code, headers = @api_client.call_api(:POST, local_var_path,
+        :header_params => header_params,
+        :query_params => query_params,
+        :form_params => form_params,
+        :body => post_body,
+        :auth_names => auth_names,
+        :return_type => return_type)
+
+      if @api_client.config.debugging
+        @api_client.config.logger.debug "API called: TVCApi#re_encrypt_tvc_quorum_key_share\nData: #{data.inspect}\nStatus code: #{status_code}\nHeaders: #{headers}"
+      end
+      return data, status_code, headers
+    end
+    # Restore a TVC deployment
+    # Restore a deleted TVC deployment.
     # @param body 
     # @param [Hash] opts the optional parameters
     # @return [ActivityResponse]
@@ -605,8 +1185,8 @@ module TurnkeyClient
       data
     end
 
-    # Restore a TVC Deployment
-    # Restore a deleted TVC Deployment
+    # Restore a TVC deployment
+    # Restore a deleted TVC deployment.
     # @param body 
     # @param [Hash] opts the optional parameters
     # @return [Array<(ActivityResponse, Integer, Hash)>] ActivityResponse data, response status code and response headers
@@ -653,8 +1233,8 @@ module TurnkeyClient
       end
       return data, status_code, headers
     end
-    # Set TVC App live deployment
-    # Set the live deployment for a TVC App
+    # Set TVC app live deployment
+    # Set the live deployment for a TVC app.
     # @param body 
     # @param [Hash] opts the optional parameters
     # @return [ActivityResponse]
@@ -663,8 +1243,8 @@ module TurnkeyClient
       data
     end
 
-    # Set TVC App live deployment
-    # Set the live deployment for a TVC App
+    # Set TVC app live deployment
+    # Set the live deployment for a TVC app.
     # @param body 
     # @param [Hash] opts the optional parameters
     # @return [Array<(ActivityResponse, Integer, Hash)>] ActivityResponse data, response status code and response headers
@@ -711,8 +1291,8 @@ module TurnkeyClient
       end
       return data, status_code, headers
     end
-    # Validate Container Image for TVC
-    # Validate a container image URL and pull secret for TVC deployment
+    # Validate container image for TVC
+    # Validate a container image URL and pull secret for TVC deployment.
     # @param body 
     # @param [Hash] opts the optional parameters
     # @return [ValidateTvcImageResponse]
@@ -721,8 +1301,8 @@ module TurnkeyClient
       data
     end
 
-    # Validate Container Image for TVC
-    # Validate a container image URL and pull secret for TVC deployment
+    # Validate container image for TVC
+    # Validate a container image URL and pull secret for TVC deployment.
     # @param body 
     # @param [Hash] opts the optional parameters
     # @return [Array<(ValidateTvcImageResponse, Integer, Hash)>] ValidateTvcImageResponse data, response status code and response headers

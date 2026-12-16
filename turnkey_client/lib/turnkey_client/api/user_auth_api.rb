@@ -15,8 +15,8 @@ module TurnkeyClient
     def initialize(api_client = ApiClient.default)
       @api_client = api_client
     end
-    # Create an OAuth 2.0 Credential
-    # Enable authentication for end users with an OAuth 2.0 provider
+    # Create an OAuth 2.0 credential
+    # Enable authentication for end users with an OAuth 2.0 provider.
     # @param body 
     # @param [Hash] opts the optional parameters
     # @return [ActivityResponse]
@@ -25,8 +25,8 @@ module TurnkeyClient
       data
     end
 
-    # Create an OAuth 2.0 Credential
-    # Enable authentication for end users with an OAuth 2.0 provider
+    # Create an OAuth 2.0 credential
+    # Enable authentication for end users with an OAuth 2.0 provider.
     # @param body 
     # @param [Hash] opts the optional parameters
     # @return [Array<(ActivityResponse, Integer, Hash)>] ActivityResponse data, response status code and response headers
@@ -73,7 +73,7 @@ module TurnkeyClient
       end
       return data, status_code, headers
     end
-    # Create Oauth providers
+    # Create OAuth providers
     # Create Oauth providers for a specified user.
     # @param body 
     # @param [Hash] opts the optional parameters
@@ -83,7 +83,7 @@ module TurnkeyClient
       data
     end
 
-    # Create Oauth providers
+    # Create OAuth providers
     # Create Oauth providers for a specified user.
     # @param body 
     # @param [Hash] opts the optional parameters
@@ -131,8 +131,8 @@ module TurnkeyClient
       end
       return data, status_code, headers
     end
-    # Delete an OAuth 2.0 Credential
-    # Disable authentication for end users with an OAuth 2.0 provider
+    # Delete an OAuth 2.0 credential
+    # Disable authentication for end users with an OAuth 2.0 provider.
     # @param body 
     # @param [Hash] opts the optional parameters
     # @return [ActivityResponse]
@@ -141,8 +141,8 @@ module TurnkeyClient
       data
     end
 
-    # Delete an OAuth 2.0 Credential
-    # Disable authentication for end users with an OAuth 2.0 provider
+    # Delete an OAuth 2.0 credential
+    # Disable authentication for end users with an OAuth 2.0 provider.
     # @param body 
     # @param [Hash] opts the optional parameters
     # @return [Array<(ActivityResponse, Integer, Hash)>] ActivityResponse data, response status code and response headers
@@ -189,7 +189,7 @@ module TurnkeyClient
       end
       return data, status_code, headers
     end
-    # Delete Oauth providers
+    # Delete OAuth providers
     # Remove Oauth providers for a specified user.
     # @param body 
     # @param [Hash] opts the optional parameters
@@ -199,7 +199,7 @@ module TurnkeyClient
       data
     end
 
-    # Delete Oauth providers
+    # Delete OAuth providers
     # Remove Oauth providers for a specified user.
     # @param body 
     # @param [Hash] opts the optional parameters
@@ -305,7 +305,65 @@ module TurnkeyClient
       end
       return data, status_code, headers
     end
-    # Get Oauth providers
+    # Get OAuth 2.0 credential
+    # Get details about an OAuth 2.0 credential.
+    # @param body 
+    # @param [Hash] opts the optional parameters
+    # @return [GetOauth2CredentialResponse]
+    def get_oauth2_credential(body, opts = {})
+      data, _status_code, _headers = get_oauth2_credential_with_http_info(body, opts)
+      data
+    end
+
+    # Get OAuth 2.0 credential
+    # Get details about an OAuth 2.0 credential.
+    # @param body 
+    # @param [Hash] opts the optional parameters
+    # @return [Array<(GetOauth2CredentialResponse, Integer, Hash)>] GetOauth2CredentialResponse data, response status code and response headers
+    def get_oauth2_credential_with_http_info(body, opts = {})
+      if @api_client.config.debugging
+        @api_client.config.logger.debug 'Calling API: UserAuthApi.get_oauth2_credential ...'
+      end
+      # verify the required parameter 'body' is set
+      if @api_client.config.client_side_validation && body.nil?
+        fail ArgumentError, "Missing the required parameter 'body' when calling UserAuthApi.get_oauth2_credential"
+      end
+      # resource path
+      local_var_path = '/public/v1/query/get_oauth2_credential'
+
+      # query parameters
+      query_params = opts[:query_params] || {}
+
+      # header parameters
+      header_params = opts[:header_params] || {}
+      # HTTP header 'Accept' (if needed)
+      header_params['Accept'] = @api_client.select_header_accept(['application/json'])
+      # HTTP header 'Content-Type'
+      header_params['Content-Type'] = @api_client.select_header_content_type(['application/json'])
+
+      # form parameters
+      form_params = opts[:form_params] || {}
+
+      # http body (model)
+      post_body = opts[:body] || @api_client.object_to_http_body(body) 
+
+      return_type = opts[:return_type] || 'GetOauth2CredentialResponse' 
+
+      auth_names = opts[:auth_names] || ['ApiKeyAuth', 'AuthenticatorAuth']
+      data, status_code, headers = @api_client.call_api(:POST, local_var_path,
+        :header_params => header_params,
+        :query_params => query_params,
+        :form_params => form_params,
+        :body => post_body,
+        :auth_names => auth_names,
+        :return_type => return_type)
+
+      if @api_client.config.debugging
+        @api_client.config.logger.debug "API called: UserAuthApi#get_oauth2_credential\nData: #{data.inspect}\nStatus code: #{status_code}\nHeaders: #{headers}"
+      end
+      return data, status_code, headers
+    end
+    # Get OAuth providers
     # Get details about Oauth providers for a user.
     # @param body 
     # @param [Hash] opts the optional parameters
@@ -315,7 +373,7 @@ module TurnkeyClient
       data
     end
 
-    # Get Oauth providers
+    # Get OAuth providers
     # Get details about Oauth providers for a user.
     # @param body 
     # @param [Hash] opts the optional parameters
@@ -360,6 +418,64 @@ module TurnkeyClient
 
       if @api_client.config.debugging
         @api_client.config.logger.debug "API called: UserAuthApi#get_oauth_providers\nData: #{data.inspect}\nStatus code: #{status_code}\nHeaders: #{headers}"
+      end
+      return data, status_code, headers
+    end
+    # Initialize OAuth 2.0 authentication
+    # Create an encryption target for confidential OAuth 2.0 authentication inputs.
+    # @param body 
+    # @param [Hash] opts the optional parameters
+    # @return [ActivityResponse]
+    def init_oauth2_authenticate(body, opts = {})
+      data, _status_code, _headers = init_oauth2_authenticate_with_http_info(body, opts)
+      data
+    end
+
+    # Initialize OAuth 2.0 authentication
+    # Create an encryption target for confidential OAuth 2.0 authentication inputs.
+    # @param body 
+    # @param [Hash] opts the optional parameters
+    # @return [Array<(ActivityResponse, Integer, Hash)>] ActivityResponse data, response status code and response headers
+    def init_oauth2_authenticate_with_http_info(body, opts = {})
+      if @api_client.config.debugging
+        @api_client.config.logger.debug 'Calling API: UserAuthApi.init_oauth2_authenticate ...'
+      end
+      # verify the required parameter 'body' is set
+      if @api_client.config.client_side_validation && body.nil?
+        fail ArgumentError, "Missing the required parameter 'body' when calling UserAuthApi.init_oauth2_authenticate"
+      end
+      # resource path
+      local_var_path = '/public/v1/submit/init_oauth2_authenticate'
+
+      # query parameters
+      query_params = opts[:query_params] || {}
+
+      # header parameters
+      header_params = opts[:header_params] || {}
+      # HTTP header 'Accept' (if needed)
+      header_params['Accept'] = @api_client.select_header_accept(['application/json'])
+      # HTTP header 'Content-Type'
+      header_params['Content-Type'] = @api_client.select_header_content_type(['application/json'])
+
+      # form parameters
+      form_params = opts[:form_params] || {}
+
+      # http body (model)
+      post_body = opts[:body] || @api_client.object_to_http_body(body) 
+
+      return_type = opts[:return_type] || 'ActivityResponse' 
+
+      auth_names = opts[:auth_names] || ['ApiKeyAuth', 'AuthenticatorAuth']
+      data, status_code, headers = @api_client.call_api(:POST, local_var_path,
+        :header_params => header_params,
+        :query_params => query_params,
+        :form_params => form_params,
+        :body => post_body,
+        :auth_names => auth_names,
+        :return_type => return_type)
+
+      if @api_client.config.debugging
+        @api_client.config.logger.debug "API called: UserAuthApi#init_oauth2_authenticate\nData: #{data.inspect}\nStatus code: #{status_code}\nHeaders: #{headers}"
       end
       return data, status_code, headers
     end
@@ -421,7 +537,7 @@ module TurnkeyClient
       end
       return data, status_code, headers
     end
-    # List OAuth 2.0 Credentials
+    # List OAuth 2.0 credentials
     # List all OAuth 2.0 credentials within an organization.
     # @param body 
     # @param [Hash] opts the optional parameters
@@ -431,7 +547,7 @@ module TurnkeyClient
       data
     end
 
-    # List OAuth 2.0 Credentials
+    # List OAuth 2.0 credentials
     # List all OAuth 2.0 credentials within an organization.
     # @param body 
     # @param [Hash] opts the optional parameters
@@ -479,7 +595,7 @@ module TurnkeyClient
       end
       return data, status_code, headers
     end
-    # Oauth
+    # OAuth
     # Authenticate a user with an OIDC token (Oauth).
     # @param body 
     # @param [Hash] opts the optional parameters
@@ -489,7 +605,7 @@ module TurnkeyClient
       data
     end
 
-    # Oauth
+    # OAuth
     # Authenticate a user with an OIDC token (Oauth).
     # @param body 
     # @param [Hash] opts the optional parameters
@@ -538,7 +654,7 @@ module TurnkeyClient
       return data, status_code, headers
     end
     # OAuth 2.0 authentication
-    # Authenticate a user with an OAuth 2.0 provider and receive an OIDC token to use with the LoginWithOAuth or CreateSubOrganization activities
+    # Authenticate a user with an OAuth 2.0 provider and receive an OIDC token to use with the LoginWithOAuth or CreateSubOrganization activities.
     # @param body 
     # @param [Hash] opts the optional parameters
     # @return [ActivityResponse]
@@ -548,7 +664,7 @@ module TurnkeyClient
     end
 
     # OAuth 2.0 authentication
-    # Authenticate a user with an OAuth 2.0 provider and receive an OIDC token to use with the LoginWithOAuth or CreateSubOrganization activities
+    # Authenticate a user with an OAuth 2.0 provider and receive an OIDC token to use with the LoginWithOAuth or CreateSubOrganization activities.
     # @param body 
     # @param [Hash] opts the optional parameters
     # @return [Array<(ActivityResponse, Integer, Hash)>] ActivityResponse data, response status code and response headers
@@ -653,8 +769,8 @@ module TurnkeyClient
       end
       return data, status_code, headers
     end
-    # Update an OAuth 2.0 Credential
-    # Update an OAuth 2.0 provider credential
+    # Update an OAuth 2.0 credential
+    # Update an OAuth 2.0 provider credential.
     # @param body 
     # @param [Hash] opts the optional parameters
     # @return [ActivityResponse]
@@ -663,8 +779,8 @@ module TurnkeyClient
       data
     end
 
-    # Update an OAuth 2.0 Credential
-    # Update an OAuth 2.0 provider credential
+    # Update an OAuth 2.0 credential
+    # Update an OAuth 2.0 provider credential.
     # @param body 
     # @param [Hash] opts the optional parameters
     # @return [Array<(ActivityResponse, Integer, Hash)>] ActivityResponse data, response status code and response headers

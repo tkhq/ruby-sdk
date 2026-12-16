@@ -26,6 +26,9 @@ module TurnkeyClient
 
     attr_accessor :client_signature
 
+    # Optional session profile ID to specify which Session Profile to use for this login. If not provided, the default read/write session will be used.
+    attr_accessor :session_profile_id
+
     # Attribute mapping from ruby-style variable name to JSON key.
     def self.attribute_map
       {
@@ -33,7 +36,8 @@ module TurnkeyClient
         :'public_key' => :'publicKey',
         :'expiration_seconds' => :'expirationSeconds',
         :'invalidate_existing' => :'invalidateExisting',
-        :'client_signature' => :'clientSignature'
+        :'client_signature' => :'clientSignature',
+        :'session_profile_id' => :'sessionProfileId'
       }
     end
 
@@ -44,7 +48,8 @@ module TurnkeyClient
         :'public_key' => :'Object',
         :'expiration_seconds' => :'Object',
         :'invalidate_existing' => :'Object',
-        :'client_signature' => :'Object'
+        :'client_signature' => :'Object',
+        :'session_profile_id' => :'Object'
       }
     end
 
@@ -53,6 +58,7 @@ module TurnkeyClient
       Set.new([
         :'expiration_seconds',
         :'invalidate_existing',
+        :'session_profile_id'
       ])
     end
   
@@ -90,6 +96,10 @@ module TurnkeyClient
       if attributes.key?(:'client_signature')
         self.client_signature = attributes[:'client_signature']
       end
+
+      if attributes.key?(:'session_profile_id')
+        self.session_profile_id = attributes[:'session_profile_id']
+      end
     end
 
     # Show invalid properties with the reasons. Usually used together with valid?
@@ -124,7 +134,8 @@ module TurnkeyClient
           public_key == o.public_key &&
           expiration_seconds == o.expiration_seconds &&
           invalidate_existing == o.invalidate_existing &&
-          client_signature == o.client_signature
+          client_signature == o.client_signature &&
+          session_profile_id == o.session_profile_id
     end
 
     # @see the `==` method
@@ -136,7 +147,7 @@ module TurnkeyClient
     # Calculates hash code according to all attributes.
     # @return [Integer] Hash code
     def hash
-      [verification_token, public_key, expiration_seconds, invalidate_existing, client_signature].hash
+      [verification_token, public_key, expiration_seconds, invalidate_existing, client_signature, session_profile_id].hash
     end
 
     # Builds the object from hash

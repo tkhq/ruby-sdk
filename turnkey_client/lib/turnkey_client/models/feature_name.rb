@@ -21,6 +21,10 @@ module TurnkeyClient
     OTP_EMAIL_AUTH = 'FEATURE_NAME_OTP_EMAIL_AUTH'.freeze
     AUTH_PROXY = 'FEATURE_NAME_AUTH_PROXY'.freeze
     SOLANA_RENT_PREFUND_ENABLED = 'FEATURE_NAME_SOLANA_RENT_PREFUND_ENABLED'.freeze
+    SWAP_CONFIG = 'FEATURE_NAME_SWAP_CONFIG'.freeze
+    EARN_CONFIG = 'FEATURE_NAME_EARN_CONFIG'.freeze
+    SWAP_FEE_SPONSORSHIP = 'FEATURE_NAME_SWAP_FEE_SPONSORSHIP'.freeze
+    SWAP_FIXED_RATE = 'FEATURE_NAME_SWAP_FIXED_RATE'.freeze
 
     # Builds the enum from string
     # @param [String] The enum value in the form of the string

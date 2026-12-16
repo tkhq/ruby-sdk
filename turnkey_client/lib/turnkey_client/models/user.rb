@@ -40,6 +40,12 @@ module TurnkeyClient
 
     attr_accessor :updated_at
 
+    # A list of MFA Policies that define multi-factor authentication requirements for this user.
+    attr_accessor :mfa_policies
+
+    # A list of wallet authenticators (externally-owned Ethereum or Solana accounts used to authenticate). If not needed, this should be an empty array.
+    attr_accessor :wallet_authenticators
+
     # Attribute mapping from ruby-style variable name to JSON key.
     def self.attribute_map
       {
@@ -52,7 +58,9 @@ module TurnkeyClient
         :'user_tags' => :'userTags',
         :'oauth_providers' => :'oauthProviders',
         :'created_at' => :'createdAt',
-        :'updated_at' => :'updatedAt'
+        :'updated_at' => :'updatedAt',
+        :'mfa_policies' => :'mfaPolicies',
+        :'wallet_authenticators' => :'walletAuthenticators'
       }
     end
 
@@ -68,7 +76,9 @@ module TurnkeyClient
         :'user_tags' => :'Object',
         :'oauth_providers' => :'Object',
         :'created_at' => :'Object',
-        :'updated_at' => :'Object'
+        :'updated_at' => :'Object',
+        :'mfa_policies' => :'Object',
+        :'wallet_authenticators' => :'Object'
       }
     end
 
@@ -142,6 +152,18 @@ module TurnkeyClient
       if attributes.key?(:'updated_at')
         self.updated_at = attributes[:'updated_at']
       end
+
+      if attributes.key?(:'mfa_policies')
+        if (value = attributes[:'mfa_policies']).is_a?(Array)
+          self.mfa_policies = value
+        end
+      end
+
+      if attributes.key?(:'wallet_authenticators')
+        if (value = attributes[:'wallet_authenticators']).is_a?(Array)
+          self.wallet_authenticators = value
+        end
+      end
     end
 
     # Show invalid properties with the reasons. Usually used together with valid?
@@ -180,6 +202,14 @@ module TurnkeyClient
         invalid_properties.push('invalid value for "updated_at", updated_at cannot be nil.')
       end
 
+      if @mfa_policies.nil?
+        invalid_properties.push('invalid value for "mfa_policies", mfa_policies cannot be nil.')
+      end
+
+      if @wallet_authenticators.nil?
+        invalid_properties.push('invalid value for "wallet_authenticators", wallet_authenticators cannot be nil.')
+      end
+
       invalid_properties
     end
 
@@ -194,6 +224,8 @@ module TurnkeyClient
       return false if @oauth_providers.nil?
       return false if @created_at.nil?
       return false if @updated_at.nil?
+      return false if @mfa_policies.nil?
+      return false if @wallet_authenticators.nil?
       true
     end
 
@@ -211,7 +243,9 @@ module TurnkeyClient
           user_tags == o.user_tags &&
           oauth_providers == o.oauth_providers &&
           created_at == o.created_at &&
-          updated_at == o.updated_at
+          updated_at == o.updated_at &&
+          mfa_policies == o.mfa_policies &&
+          wallet_authenticators == o.wallet_authenticators
     end
 
     # @see the `==` method
@@ -223,7 +257,7 @@ module TurnkeyClient
     # Calculates hash code according to all attributes.
     # @return [Integer] Hash code
     def hash
-      [user_id, user_name, user_email, user_phone_number, authenticators, api_keys, user_tags, oauth_providers, created_at, updated_at].hash
+      [user_id, user_name, user_email, user_phone_number, authenticators, api_keys, user_tags, oauth_providers, created_at, updated_at, mfa_policies, wallet_authenticators].hash
     end
 
     # Builds the object from hash

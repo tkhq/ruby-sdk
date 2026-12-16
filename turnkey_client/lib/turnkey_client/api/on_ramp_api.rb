@@ -15,8 +15,66 @@ module TurnkeyClient
     def initialize(api_client = ApiClient.default)
       @api_client = api_client
     end
-    # Create a Fiat On Ramp Credential
-    # Create a fiat on ramp provider credential
+    # Create Fiat Off Ramp Session
+    # Open a fiat off-ramp session for a saved quote.
+    # @param body 
+    # @param [Hash] opts the optional parameters
+    # @return [ActivityResponse]
+    def create_fiat_off_ramp_session(body, opts = {})
+      data, _status_code, _headers = create_fiat_off_ramp_session_with_http_info(body, opts)
+      data
+    end
+
+    # Create Fiat Off Ramp Session
+    # Open a fiat off-ramp session for a saved quote.
+    # @param body 
+    # @param [Hash] opts the optional parameters
+    # @return [Array<(ActivityResponse, Integer, Hash)>] ActivityResponse data, response status code and response headers
+    def create_fiat_off_ramp_session_with_http_info(body, opts = {})
+      if @api_client.config.debugging
+        @api_client.config.logger.debug 'Calling API: OnRampApi.create_fiat_off_ramp_session ...'
+      end
+      # verify the required parameter 'body' is set
+      if @api_client.config.client_side_validation && body.nil?
+        fail ArgumentError, "Missing the required parameter 'body' when calling OnRampApi.create_fiat_off_ramp_session"
+      end
+      # resource path
+      local_var_path = '/public/v1/submit/create_fiat_off_ramp_session'
+
+      # query parameters
+      query_params = opts[:query_params] || {}
+
+      # header parameters
+      header_params = opts[:header_params] || {}
+      # HTTP header 'Accept' (if needed)
+      header_params['Accept'] = @api_client.select_header_accept(['application/json'])
+      # HTTP header 'Content-Type'
+      header_params['Content-Type'] = @api_client.select_header_content_type(['application/json'])
+
+      # form parameters
+      form_params = opts[:form_params] || {}
+
+      # http body (model)
+      post_body = opts[:body] || @api_client.object_to_http_body(body) 
+
+      return_type = opts[:return_type] || 'ActivityResponse' 
+
+      auth_names = opts[:auth_names] || ['ApiKeyAuth', 'AuthenticatorAuth']
+      data, status_code, headers = @api_client.call_api(:POST, local_var_path,
+        :header_params => header_params,
+        :query_params => query_params,
+        :form_params => form_params,
+        :body => post_body,
+        :auth_names => auth_names,
+        :return_type => return_type)
+
+      if @api_client.config.debugging
+        @api_client.config.logger.debug "API called: OnRampApi#create_fiat_off_ramp_session\nData: #{data.inspect}\nStatus code: #{status_code}\nHeaders: #{headers}"
+      end
+      return data, status_code, headers
+    end
+    # Create a Fiat On Ramp credential
+    # Deprecated: use CreateFiatRampCredential.
     # @param body 
     # @param [Hash] opts the optional parameters
     # @return [ActivityResponse]
@@ -25,8 +83,8 @@ module TurnkeyClient
       data
     end
 
-    # Create a Fiat On Ramp Credential
-    # Create a fiat on ramp provider credential
+    # Create a Fiat On Ramp credential
+    # Deprecated: use CreateFiatRampCredential.
     # @param body 
     # @param [Hash] opts the optional parameters
     # @return [Array<(ActivityResponse, Integer, Hash)>] ActivityResponse data, response status code and response headers
@@ -73,8 +131,124 @@ module TurnkeyClient
       end
       return data, status_code, headers
     end
-    # Delete a Fiat On Ramp Credential
-    # Delete a fiat on ramp provider credential
+    # Create Fiat On Ramp Session
+    # Open a fiat on-ramp session for a saved quote.
+    # @param body 
+    # @param [Hash] opts the optional parameters
+    # @return [ActivityResponse]
+    def create_fiat_on_ramp_session(body, opts = {})
+      data, _status_code, _headers = create_fiat_on_ramp_session_with_http_info(body, opts)
+      data
+    end
+
+    # Create Fiat On Ramp Session
+    # Open a fiat on-ramp session for a saved quote.
+    # @param body 
+    # @param [Hash] opts the optional parameters
+    # @return [Array<(ActivityResponse, Integer, Hash)>] ActivityResponse data, response status code and response headers
+    def create_fiat_on_ramp_session_with_http_info(body, opts = {})
+      if @api_client.config.debugging
+        @api_client.config.logger.debug 'Calling API: OnRampApi.create_fiat_on_ramp_session ...'
+      end
+      # verify the required parameter 'body' is set
+      if @api_client.config.client_side_validation && body.nil?
+        fail ArgumentError, "Missing the required parameter 'body' when calling OnRampApi.create_fiat_on_ramp_session"
+      end
+      # resource path
+      local_var_path = '/public/v1/submit/create_fiat_on_ramp_session'
+
+      # query parameters
+      query_params = opts[:query_params] || {}
+
+      # header parameters
+      header_params = opts[:header_params] || {}
+      # HTTP header 'Accept' (if needed)
+      header_params['Accept'] = @api_client.select_header_accept(['application/json'])
+      # HTTP header 'Content-Type'
+      header_params['Content-Type'] = @api_client.select_header_content_type(['application/json'])
+
+      # form parameters
+      form_params = opts[:form_params] || {}
+
+      # http body (model)
+      post_body = opts[:body] || @api_client.object_to_http_body(body) 
+
+      return_type = opts[:return_type] || 'ActivityResponse' 
+
+      auth_names = opts[:auth_names] || ['ApiKeyAuth', 'AuthenticatorAuth']
+      data, status_code, headers = @api_client.call_api(:POST, local_var_path,
+        :header_params => header_params,
+        :query_params => query_params,
+        :form_params => form_params,
+        :body => post_body,
+        :auth_names => auth_names,
+        :return_type => return_type)
+
+      if @api_client.config.debugging
+        @api_client.config.logger.debug "API called: OnRampApi#create_fiat_on_ramp_session\nData: #{data.inspect}\nStatus code: #{status_code}\nHeaders: #{headers}"
+      end
+      return data, status_code, headers
+    end
+    # Create a Fiat Ramp credential
+    # Create a fiat ramp provider credential.
+    # @param body 
+    # @param [Hash] opts the optional parameters
+    # @return [ActivityResponse]
+    def create_fiat_ramp_credential(body, opts = {})
+      data, _status_code, _headers = create_fiat_ramp_credential_with_http_info(body, opts)
+      data
+    end
+
+    # Create a Fiat Ramp credential
+    # Create a fiat ramp provider credential.
+    # @param body 
+    # @param [Hash] opts the optional parameters
+    # @return [Array<(ActivityResponse, Integer, Hash)>] ActivityResponse data, response status code and response headers
+    def create_fiat_ramp_credential_with_http_info(body, opts = {})
+      if @api_client.config.debugging
+        @api_client.config.logger.debug 'Calling API: OnRampApi.create_fiat_ramp_credential ...'
+      end
+      # verify the required parameter 'body' is set
+      if @api_client.config.client_side_validation && body.nil?
+        fail ArgumentError, "Missing the required parameter 'body' when calling OnRampApi.create_fiat_ramp_credential"
+      end
+      # resource path
+      local_var_path = '/public/v1/submit/create_fiat_ramp_credential'
+
+      # query parameters
+      query_params = opts[:query_params] || {}
+
+      # header parameters
+      header_params = opts[:header_params] || {}
+      # HTTP header 'Accept' (if needed)
+      header_params['Accept'] = @api_client.select_header_accept(['application/json'])
+      # HTTP header 'Content-Type'
+      header_params['Content-Type'] = @api_client.select_header_content_type(['application/json'])
+
+      # form parameters
+      form_params = opts[:form_params] || {}
+
+      # http body (model)
+      post_body = opts[:body] || @api_client.object_to_http_body(body) 
+
+      return_type = opts[:return_type] || 'ActivityResponse' 
+
+      auth_names = opts[:auth_names] || ['ApiKeyAuth', 'AuthenticatorAuth']
+      data, status_code, headers = @api_client.call_api(:POST, local_var_path,
+        :header_params => header_params,
+        :query_params => query_params,
+        :form_params => form_params,
+        :body => post_body,
+        :auth_names => auth_names,
+        :return_type => return_type)
+
+      if @api_client.config.debugging
+        @api_client.config.logger.debug "API called: OnRampApi#create_fiat_ramp_credential\nData: #{data.inspect}\nStatus code: #{status_code}\nHeaders: #{headers}"
+      end
+      return data, status_code, headers
+    end
+    # Delete a Fiat On Ramp credential
+    # Delete a fiat on ramp provider credential.
     # @param body 
     # @param [Hash] opts the optional parameters
     # @return [ActivityResponse]
@@ -83,8 +257,8 @@ module TurnkeyClient
       data
     end
 
-    # Delete a Fiat On Ramp Credential
-    # Delete a fiat on ramp provider credential
+    # Delete a Fiat On Ramp credential
+    # Delete a fiat on ramp provider credential.
     # @param body 
     # @param [Hash] opts the optional parameters
     # @return [Array<(ActivityResponse, Integer, Hash)>] ActivityResponse data, response status code and response headers
@@ -128,6 +302,122 @@ module TurnkeyClient
 
       if @api_client.config.debugging
         @api_client.config.logger.debug "API called: OnRampApi#delete_fiat_on_ramp_credential\nData: #{data.inspect}\nStatus code: #{status_code}\nHeaders: #{headers}"
+      end
+      return data, status_code, headers
+    end
+    # List Fiat Off Ramp quotes
+    # Quote enabled fiat off-ramp providers for a sell. Returns one quote per payment method the provider can offer for this route. Providers and methods that cannot serve the route are omitted.
+    # @param body 
+    # @param [Hash] opts the optional parameters
+    # @return [GetFiatOffRampQuotesResponse]
+    def get_fiat_off_ramp_quotes(body, opts = {})
+      data, _status_code, _headers = get_fiat_off_ramp_quotes_with_http_info(body, opts)
+      data
+    end
+
+    # List Fiat Off Ramp quotes
+    # Quote enabled fiat off-ramp providers for a sell. Returns one quote per payment method the provider can offer for this route. Providers and methods that cannot serve the route are omitted.
+    # @param body 
+    # @param [Hash] opts the optional parameters
+    # @return [Array<(GetFiatOffRampQuotesResponse, Integer, Hash)>] GetFiatOffRampQuotesResponse data, response status code and response headers
+    def get_fiat_off_ramp_quotes_with_http_info(body, opts = {})
+      if @api_client.config.debugging
+        @api_client.config.logger.debug 'Calling API: OnRampApi.get_fiat_off_ramp_quotes ...'
+      end
+      # verify the required parameter 'body' is set
+      if @api_client.config.client_side_validation && body.nil?
+        fail ArgumentError, "Missing the required parameter 'body' when calling OnRampApi.get_fiat_off_ramp_quotes"
+      end
+      # resource path
+      local_var_path = '/public/v1/query/list_fiat_off_ramp_quotes'
+
+      # query parameters
+      query_params = opts[:query_params] || {}
+
+      # header parameters
+      header_params = opts[:header_params] || {}
+      # HTTP header 'Accept' (if needed)
+      header_params['Accept'] = @api_client.select_header_accept(['application/json'])
+      # HTTP header 'Content-Type'
+      header_params['Content-Type'] = @api_client.select_header_content_type(['application/json'])
+
+      # form parameters
+      form_params = opts[:form_params] || {}
+
+      # http body (model)
+      post_body = opts[:body] || @api_client.object_to_http_body(body) 
+
+      return_type = opts[:return_type] || 'GetFiatOffRampQuotesResponse' 
+
+      auth_names = opts[:auth_names] || ['ApiKeyAuth', 'AuthenticatorAuth']
+      data, status_code, headers = @api_client.call_api(:POST, local_var_path,
+        :header_params => header_params,
+        :query_params => query_params,
+        :form_params => form_params,
+        :body => post_body,
+        :auth_names => auth_names,
+        :return_type => return_type)
+
+      if @api_client.config.debugging
+        @api_client.config.logger.debug "API called: OnRampApi#get_fiat_off_ramp_quotes\nData: #{data.inspect}\nStatus code: #{status_code}\nHeaders: #{headers}"
+      end
+      return data, status_code, headers
+    end
+    # List Fiat On Ramp quotes
+    # Quote enabled fiat on-ramp providers for a buy. Returns one quote per payment method the provider can offer for this route. Providers and methods that cannot serve the route are omitted.
+    # @param body 
+    # @param [Hash] opts the optional parameters
+    # @return [GetFiatOnRampQuotesResponse]
+    def get_fiat_on_ramp_quotes(body, opts = {})
+      data, _status_code, _headers = get_fiat_on_ramp_quotes_with_http_info(body, opts)
+      data
+    end
+
+    # List Fiat On Ramp quotes
+    # Quote enabled fiat on-ramp providers for a buy. Returns one quote per payment method the provider can offer for this route. Providers and methods that cannot serve the route are omitted.
+    # @param body 
+    # @param [Hash] opts the optional parameters
+    # @return [Array<(GetFiatOnRampQuotesResponse, Integer, Hash)>] GetFiatOnRampQuotesResponse data, response status code and response headers
+    def get_fiat_on_ramp_quotes_with_http_info(body, opts = {})
+      if @api_client.config.debugging
+        @api_client.config.logger.debug 'Calling API: OnRampApi.get_fiat_on_ramp_quotes ...'
+      end
+      # verify the required parameter 'body' is set
+      if @api_client.config.client_side_validation && body.nil?
+        fail ArgumentError, "Missing the required parameter 'body' when calling OnRampApi.get_fiat_on_ramp_quotes"
+      end
+      # resource path
+      local_var_path = '/public/v1/query/list_fiat_on_ramp_quotes'
+
+      # query parameters
+      query_params = opts[:query_params] || {}
+
+      # header parameters
+      header_params = opts[:header_params] || {}
+      # HTTP header 'Accept' (if needed)
+      header_params['Accept'] = @api_client.select_header_accept(['application/json'])
+      # HTTP header 'Content-Type'
+      header_params['Content-Type'] = @api_client.select_header_content_type(['application/json'])
+
+      # form parameters
+      form_params = opts[:form_params] || {}
+
+      # http body (model)
+      post_body = opts[:body] || @api_client.object_to_http_body(body) 
+
+      return_type = opts[:return_type] || 'GetFiatOnRampQuotesResponse' 
+
+      auth_names = opts[:auth_names] || ['ApiKeyAuth', 'AuthenticatorAuth']
+      data, status_code, headers = @api_client.call_api(:POST, local_var_path,
+        :header_params => header_params,
+        :query_params => query_params,
+        :form_params => form_params,
+        :body => post_body,
+        :auth_names => auth_names,
+        :return_type => return_type)
+
+      if @api_client.config.debugging
+        @api_client.config.logger.debug "API called: OnRampApi#get_fiat_on_ramp_quotes\nData: #{data.inspect}\nStatus code: #{status_code}\nHeaders: #{headers}"
       end
       return data, status_code, headers
     end
@@ -189,8 +479,8 @@ module TurnkeyClient
       end
       return data, status_code, headers
     end
-    # Init fiat on ramp
-    # Initiate a fiat on ramp flow.
+    # Init Fiat On Ramp
+    # Deprecated: use CreateFiatOnRampSession with a quote from GetFiatOnRampQuotes.
     # @param body 
     # @param [Hash] opts the optional parameters
     # @return [ActivityResponse]
@@ -199,8 +489,8 @@ module TurnkeyClient
       data
     end
 
-    # Init fiat on ramp
-    # Initiate a fiat on ramp flow.
+    # Init Fiat On Ramp
+    # Deprecated: use CreateFiatOnRampSession with a quote from GetFiatOnRampQuotes.
     # @param body 
     # @param [Hash] opts the optional parameters
     # @return [Array<(ActivityResponse, Integer, Hash)>] ActivityResponse data, response status code and response headers
@@ -247,7 +537,7 @@ module TurnkeyClient
       end
       return data, status_code, headers
     end
-    # List Fiat On Ramp Credentials
+    # List Fiat On Ramp credentials
     # List all fiat on ramp provider credentials within an organization.
     # @param body 
     # @param [Hash] opts the optional parameters
@@ -257,7 +547,7 @@ module TurnkeyClient
       data
     end
 
-    # List Fiat On Ramp Credentials
+    # List Fiat On Ramp credentials
     # List all fiat on ramp provider credentials within an organization.
     # @param body 
     # @param [Hash] opts the optional parameters
@@ -305,8 +595,8 @@ module TurnkeyClient
       end
       return data, status_code, headers
     end
-    # Update a Fiat On Ramp Credential
-    # Update a fiat on ramp provider credential
+    # Update a Fiat On Ramp credential
+    # Deprecated: use UpdateFiatRampCredential.
     # @param body 
     # @param [Hash] opts the optional parameters
     # @return [ActivityResponse]
@@ -315,8 +605,8 @@ module TurnkeyClient
       data
     end
 
-    # Update a Fiat On Ramp Credential
-    # Update a fiat on ramp provider credential
+    # Update a Fiat On Ramp credential
+    # Deprecated: use UpdateFiatRampCredential.
     # @param body 
     # @param [Hash] opts the optional parameters
     # @return [Array<(ActivityResponse, Integer, Hash)>] ActivityResponse data, response status code and response headers
@@ -360,6 +650,64 @@ module TurnkeyClient
 
       if @api_client.config.debugging
         @api_client.config.logger.debug "API called: OnRampApi#update_fiat_on_ramp_credential\nData: #{data.inspect}\nStatus code: #{status_code}\nHeaders: #{headers}"
+      end
+      return data, status_code, headers
+    end
+    # Update a Fiat Ramp credential
+    # Update a fiat ramp provider credential.
+    # @param body 
+    # @param [Hash] opts the optional parameters
+    # @return [ActivityResponse]
+    def update_fiat_ramp_credential(body, opts = {})
+      data, _status_code, _headers = update_fiat_ramp_credential_with_http_info(body, opts)
+      data
+    end
+
+    # Update a Fiat Ramp credential
+    # Update a fiat ramp provider credential.
+    # @param body 
+    # @param [Hash] opts the optional parameters
+    # @return [Array<(ActivityResponse, Integer, Hash)>] ActivityResponse data, response status code and response headers
+    def update_fiat_ramp_credential_with_http_info(body, opts = {})
+      if @api_client.config.debugging
+        @api_client.config.logger.debug 'Calling API: OnRampApi.update_fiat_ramp_credential ...'
+      end
+      # verify the required parameter 'body' is set
+      if @api_client.config.client_side_validation && body.nil?
+        fail ArgumentError, "Missing the required parameter 'body' when calling OnRampApi.update_fiat_ramp_credential"
+      end
+      # resource path
+      local_var_path = '/public/v1/submit/update_fiat_ramp_credential'
+
+      # query parameters
+      query_params = opts[:query_params] || {}
+
+      # header parameters
+      header_params = opts[:header_params] || {}
+      # HTTP header 'Accept' (if needed)
+      header_params['Accept'] = @api_client.select_header_accept(['application/json'])
+      # HTTP header 'Content-Type'
+      header_params['Content-Type'] = @api_client.select_header_content_type(['application/json'])
+
+      # form parameters
+      form_params = opts[:form_params] || {}
+
+      # http body (model)
+      post_body = opts[:body] || @api_client.object_to_http_body(body) 
+
+      return_type = opts[:return_type] || 'ActivityResponse' 
+
+      auth_names = opts[:auth_names] || ['ApiKeyAuth', 'AuthenticatorAuth']
+      data, status_code, headers = @api_client.call_api(:POST, local_var_path,
+        :header_params => header_params,
+        :query_params => query_params,
+        :form_params => form_params,
+        :body => post_body,
+        :auth_names => auth_names,
+        :return_type => return_type)
+
+      if @api_client.config.debugging
+        @api_client.config.logger.debug "API called: OnRampApi#update_fiat_ramp_credential\nData: #{data.inspect}\nStatus code: #{status_code}\nHeaders: #{headers}"
       end
       return data, status_code, headers
     end

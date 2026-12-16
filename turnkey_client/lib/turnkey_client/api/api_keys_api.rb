@@ -74,7 +74,7 @@ module TurnkeyClient
       return data, status_code, headers
     end
     # Delete API keys
-    # Remove api keys from a user.
+    # Remove API keys from a user.
     # @param body 
     # @param [Hash] opts the optional parameters
     # @return [ActivityResponse]
@@ -84,7 +84,7 @@ module TurnkeyClient
     end
 
     # Delete API keys
-    # Remove api keys from a user.
+    # Remove API keys from a user.
     # @param body 
     # @param [Hash] opts the optional parameters
     # @return [Array<(ActivityResponse, Integer, Hash)>] ActivityResponse data, response status code and response headers

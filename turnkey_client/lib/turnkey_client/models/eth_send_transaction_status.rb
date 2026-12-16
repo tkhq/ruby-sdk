@@ -15,24 +15,28 @@ module TurnkeyClient
     # The Ethereum transaction hash, if available.
     attr_accessor :tx_hash
 
+    attr_accessor :fee
+
     # Attribute mapping from ruby-style variable name to JSON key.
     def self.attribute_map
       {
-        :'tx_hash' => :'txHash'
+        :'tx_hash' => :'txHash',
+        :'fee' => :'fee'
       }
     end
 
     # Attribute type mapping.
     def self.openapi_types
       {
-        :'tx_hash' => :'Object'
+        :'tx_hash' => :'Object',
+        :'fee' => :'Object'
       }
     end
 
     # List of attributes with nullable: true
     def self.openapi_nullable
       Set.new([
-        :'tx_hash'
+        :'tx_hash',
       ])
     end
   
@@ -54,6 +58,10 @@ module TurnkeyClient
       if attributes.key?(:'tx_hash')
         self.tx_hash = attributes[:'tx_hash']
       end
+
+      if attributes.key?(:'fee')
+        self.fee = attributes[:'fee']
+      end
     end
 
     # Show invalid properties with the reasons. Usually used together with valid?
@@ -74,7 +82,8 @@ module TurnkeyClient
     def ==(o)
       return true if self.equal?(o)
       self.class == o.class &&
-          tx_hash == o.tx_hash
+          tx_hash == o.tx_hash &&
+          fee == o.fee
     end
 
     # @see the `==` method
@@ -86,7 +95,7 @@ module TurnkeyClient
     # Calculates hash code according to all attributes.
     # @return [Integer] Hash code
     def hash
-      [tx_hash].hash
+      [tx_hash, fee].hash
     end
 
     # Builds the object from hash

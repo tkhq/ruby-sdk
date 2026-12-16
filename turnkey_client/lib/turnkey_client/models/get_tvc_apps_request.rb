@@ -12,26 +12,32 @@ require 'date'
 
 module TurnkeyClient
   class GetTvcAppsRequest
-    # Unique identifier for a given organization.
+    # Unique identifier for a given Organization.
     attr_accessor :organization_id
+
+    # Filter TVC Apps by whether they have a live deployment. If omitted, all TVC Apps are returned.
+    attr_accessor :is_live
 
     # Attribute mapping from ruby-style variable name to JSON key.
     def self.attribute_map
       {
-        :'organization_id' => :'organizationId'
+        :'organization_id' => :'organizationId',
+        :'is_live' => :'isLive'
       }
     end
 
     # Attribute type mapping.
     def self.openapi_types
       {
-        :'organization_id' => :'Object'
+        :'organization_id' => :'Object',
+        :'is_live' => :'Object'
       }
     end
 
     # List of attributes with nullable: true
     def self.openapi_nullable
       Set.new([
+        :'is_live'
       ])
     end
   
@@ -52,6 +58,10 @@ module TurnkeyClient
 
       if attributes.key?(:'organization_id')
         self.organization_id = attributes[:'organization_id']
+      end
+
+      if attributes.key?(:'is_live')
+        self.is_live = attributes[:'is_live']
       end
     end
 
@@ -78,7 +88,8 @@ module TurnkeyClient
     def ==(o)
       return true if self.equal?(o)
       self.class == o.class &&
-          organization_id == o.organization_id
+          organization_id == o.organization_id &&
+          is_live == o.is_live
     end
 
     # @see the `==` method
@@ -90,7 +101,7 @@ module TurnkeyClient
     # Calculates hash code according to all attributes.
     # @return [Integer] Hash code
     def hash
-      [organization_id].hash
+      [organization_id, is_live].hash
     end
 
     # Builds the object from hash

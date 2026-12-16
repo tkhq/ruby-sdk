@@ -72,10 +72,6 @@ module TurnkeyClient
         invalid_properties.push('invalid value for "name", name cannot be nil.')
       end
 
-      if @value.nil?
-        invalid_properties.push('invalid value for "value", value cannot be nil.')
-      end
-
       invalid_properties
     end
 
@@ -83,7 +79,6 @@ module TurnkeyClient
     # @return true if the model is valid
     def valid?
       return false if @name.nil?
-      return false if @value.nil?
       true
     end
 

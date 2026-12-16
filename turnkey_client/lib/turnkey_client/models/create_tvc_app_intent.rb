@@ -31,6 +31,15 @@ module TurnkeyClient
     # Enables network egress for this TVC app. Default if not provided: false.
     attr_accessor :enable_egress
 
+    # When true, this app may create deployments in debug-mode. Debug-mode deployments expose logs and emit zero'd attestation PCRs, so remote attestation cannot succeed. Cannot be changed after app creation. Setting this true means the app's quorum key is considered permanently insecure, and a new app with a fresh quorum key must be created. Default if not provided: false.
+    attr_accessor :enable_debug_mode_deployments
+
+    # AWS region in which to place this TVC application. Allowed values: us-east-1, ap-southeast-1. Default if not provided: us-east-1.
+    attr_accessor :region
+
+    # Enables static egress IPs for this TVC app. Requires enableEgress to be true. Set at app creation. Default if not provided: false.
+    attr_accessor :enable_static_egress_ips
+
     # Attribute mapping from ruby-style variable name to JSON key.
     def self.attribute_map
       {
@@ -40,7 +49,10 @@ module TurnkeyClient
         :'manifest_set_params' => :'manifestSetParams',
         :'share_set_id' => :'shareSetId',
         :'share_set_params' => :'shareSetParams',
-        :'enable_egress' => :'enableEgress'
+        :'enable_egress' => :'enableEgress',
+        :'enable_debug_mode_deployments' => :'enableDebugModeDeployments',
+        :'region' => :'region',
+        :'enable_static_egress_ips' => :'enableStaticEgressIps'
       }
     end
 
@@ -53,7 +65,10 @@ module TurnkeyClient
         :'manifest_set_params' => :'Object',
         :'share_set_id' => :'Object',
         :'share_set_params' => :'Object',
-        :'enable_egress' => :'Object'
+        :'enable_egress' => :'Object',
+        :'enable_debug_mode_deployments' => :'Object',
+        :'region' => :'Object',
+        :'enable_static_egress_ips' => :'Object'
       }
     end
 
@@ -62,7 +77,10 @@ module TurnkeyClient
       Set.new([
         :'manifest_set_id',
         :'share_set_id',
-        :'enable_egress'
+        :'enable_egress',
+        :'enable_debug_mode_deployments',
+        :'region',
+        :'enable_static_egress_ips'
       ])
     end
   
@@ -108,6 +126,18 @@ module TurnkeyClient
       if attributes.key?(:'enable_egress')
         self.enable_egress = attributes[:'enable_egress']
       end
+
+      if attributes.key?(:'enable_debug_mode_deployments')
+        self.enable_debug_mode_deployments = attributes[:'enable_debug_mode_deployments']
+      end
+
+      if attributes.key?(:'region')
+        self.region = attributes[:'region']
+      end
+
+      if attributes.key?(:'enable_static_egress_ips')
+        self.enable_static_egress_ips = attributes[:'enable_static_egress_ips']
+      end
     end
 
     # Show invalid properties with the reasons. Usually used together with valid?
@@ -144,7 +174,10 @@ module TurnkeyClient
           manifest_set_params == o.manifest_set_params &&
           share_set_id == o.share_set_id &&
           share_set_params == o.share_set_params &&
-          enable_egress == o.enable_egress
+          enable_egress == o.enable_egress &&
+          enable_debug_mode_deployments == o.enable_debug_mode_deployments &&
+          region == o.region &&
+          enable_static_egress_ips == o.enable_static_egress_ips
     end
 
     # @see the `==` method
@@ -156,7 +189,7 @@ module TurnkeyClient
     # Calculates hash code according to all attributes.
     # @return [Integer] Hash code
     def hash
-      [name, quorum_public_key, manifest_set_id, manifest_set_params, share_set_id, share_set_params, enable_egress].hash
+      [name, quorum_public_key, manifest_set_id, manifest_set_params, share_set_id, share_set_params, enable_egress, enable_debug_mode_deployments, region, enable_static_egress_ips].hash
     end
 
     # Builds the object from hash

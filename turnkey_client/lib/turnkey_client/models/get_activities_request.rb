@@ -12,7 +12,7 @@ require 'date'
 
 module TurnkeyClient
   class GetActivitiesRequest
-    # Unique identifier for a given organization.
+    # Unique identifier for a given Organization.
     attr_accessor :organization_id
 
     # Array of activity statuses filtering which activities will be listed in the response.

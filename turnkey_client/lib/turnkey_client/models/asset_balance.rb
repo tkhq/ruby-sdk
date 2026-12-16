@@ -29,6 +29,9 @@ module TurnkeyClient
     # The asset name
     attr_accessor :name
 
+    # Solana token program address that owns this mint, inferred from getTokenAccountsByOwner. TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA for classic SPL Token, TokenzQdBNbLqP5VEhdkAS6EPFLC1PHnBqCXEpPxuEb for Token-2022. Empty for native SOL and non-Solana assets.
+    attr_accessor :token_program
+
     # Attribute mapping from ruby-style variable name to JSON key.
     def self.attribute_map
       {
@@ -37,7 +40,8 @@ module TurnkeyClient
         :'balance' => :'balance',
         :'decimals' => :'decimals',
         :'display' => :'display',
-        :'name' => :'name'
+        :'name' => :'name',
+        :'token_program' => :'tokenProgram'
       }
     end
 
@@ -49,7 +53,8 @@ module TurnkeyClient
         :'balance' => :'Object',
         :'decimals' => :'Object',
         :'display' => :'Object',
-        :'name' => :'Object'
+        :'name' => :'Object',
+        :'token_program' => :'Object'
       }
     end
 
@@ -97,6 +102,10 @@ module TurnkeyClient
       if attributes.key?(:'name')
         self.name = attributes[:'name']
       end
+
+      if attributes.key?(:'token_program')
+        self.token_program = attributes[:'token_program']
+      end
     end
 
     # Show invalid properties with the reasons. Usually used together with valid?
@@ -122,7 +131,8 @@ module TurnkeyClient
           balance == o.balance &&
           decimals == o.decimals &&
           display == o.display &&
-          name == o.name
+          name == o.name &&
+          token_program == o.token_program
     end
 
     # @see the `==` method
@@ -134,7 +144,7 @@ module TurnkeyClient
     # Calculates hash code according to all attributes.
     # @return [Integer] Hash code
     def hash
-      [caip19, symbol, balance, decimals, display, name].hash
+      [caip19, symbol, balance, decimals, display, name, token_program].hash
     end
 
     # Builds the object from hash

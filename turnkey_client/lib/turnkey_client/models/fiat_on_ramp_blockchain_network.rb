@@ -12,7 +12,6 @@ require 'date'
 
 module TurnkeyClient
   class FiatOnRampBlockchainNetwork
-    BITCOIN = 'FIAT_ON_RAMP_BLOCKCHAIN_NETWORK_BITCOIN'.freeze
     ETHEREUM = 'FIAT_ON_RAMP_BLOCKCHAIN_NETWORK_ETHEREUM'.freeze
     SOLANA = 'FIAT_ON_RAMP_BLOCKCHAIN_NETWORK_SOLANA'.freeze
     BASE = 'FIAT_ON_RAMP_BLOCKCHAIN_NETWORK_BASE'.freeze

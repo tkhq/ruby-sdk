@@ -20,12 +20,16 @@ module TurnkeyClient
 
     attr_accessor :type
 
+    # The public key of the external signer to use for signing this transaction. Only needed for external signer requests.
+    attr_accessor :external_signer_pubkey
+
     # Attribute mapping from ruby-style variable name to JSON key.
     def self.attribute_map
       {
         :'sign_with' => :'signWith',
         :'unsigned_transaction' => :'unsignedTransaction',
-        :'type' => :'type'
+        :'type' => :'type',
+        :'external_signer_pubkey' => :'externalSignerPubkey'
       }
     end
 
@@ -34,13 +38,15 @@ module TurnkeyClient
       {
         :'sign_with' => :'Object',
         :'unsigned_transaction' => :'Object',
-        :'type' => :'Object'
+        :'type' => :'Object',
+        :'external_signer_pubkey' => :'Object'
       }
     end
 
     # List of attributes with nullable: true
     def self.openapi_nullable
       Set.new([
+        :'external_signer_pubkey'
       ])
     end
   
@@ -69,6 +75,10 @@ module TurnkeyClient
 
       if attributes.key?(:'type')
         self.type = attributes[:'type']
+      end
+
+      if attributes.key?(:'external_signer_pubkey')
+        self.external_signer_pubkey = attributes[:'external_signer_pubkey']
       end
     end
 
@@ -107,7 +117,8 @@ module TurnkeyClient
       self.class == o.class &&
           sign_with == o.sign_with &&
           unsigned_transaction == o.unsigned_transaction &&
-          type == o.type
+          type == o.type &&
+          external_signer_pubkey == o.external_signer_pubkey
     end
 
     # @see the `==` method
@@ -119,7 +130,7 @@ module TurnkeyClient
     # Calculates hash code according to all attributes.
     # @return [Integer] Hash code
     def hash
-      [sign_with, unsigned_transaction, type].hash
+      [sign_with, unsigned_transaction, type, external_signer_pubkey].hash
     end
 
     # Builds the object from hash

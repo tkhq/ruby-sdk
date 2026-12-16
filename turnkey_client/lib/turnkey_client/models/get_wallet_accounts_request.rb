@@ -12,7 +12,7 @@ require 'date'
 
 module TurnkeyClient
   class GetWalletAccountsRequest
-    # Unique identifier for a given organization.
+    # Unique identifier for a given Organization.
     attr_accessor :organization_id
 
     # Unique identifier for a given wallet. If not provided, all accounts for the organization will be returned.

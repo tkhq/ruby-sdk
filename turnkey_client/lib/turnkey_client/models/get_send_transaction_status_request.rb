@@ -12,7 +12,7 @@ require 'date'
 
 module TurnkeyClient
   class GetSendTransactionStatusRequest
-    # Unique identifier for a given organization.
+    # Unique identifier for a given Organization.
     attr_accessor :organization_id
 
     # The unique identifier of a send transaction request.

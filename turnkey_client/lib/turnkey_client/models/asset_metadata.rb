@@ -27,6 +27,12 @@ module TurnkeyClient
     # The asset name
     attr_accessor :name
 
+    # Whether this asset is on Turnkey's stablecoin list (used for stablepair swap fee pricing).
+    attr_accessor :stable
+
+    # Earn yield providers with vaults denominated in this asset. Empty when the asset is not supported by Earn.
+    attr_accessor :earn_providers
+
     # Attribute mapping from ruby-style variable name to JSON key.
     def self.attribute_map
       {
@@ -34,7 +40,9 @@ module TurnkeyClient
         :'symbol' => :'symbol',
         :'decimals' => :'decimals',
         :'logo_url' => :'logoUrl',
-        :'name' => :'name'
+        :'name' => :'name',
+        :'stable' => :'stable',
+        :'earn_providers' => :'earnProviders'
       }
     end
 
@@ -45,7 +53,9 @@ module TurnkeyClient
         :'symbol' => :'Object',
         :'decimals' => :'Object',
         :'logo_url' => :'Object',
-        :'name' => :'Object'
+        :'name' => :'Object',
+        :'stable' => :'Object',
+        :'earn_providers' => :'Object'
       }
     end
 
@@ -89,6 +99,16 @@ module TurnkeyClient
       if attributes.key?(:'name')
         self.name = attributes[:'name']
       end
+
+      if attributes.key?(:'stable')
+        self.stable = attributes[:'stable']
+      end
+
+      if attributes.key?(:'earn_providers')
+        if (value = attributes[:'earn_providers']).is_a?(Array)
+          self.earn_providers = value
+        end
+      end
     end
 
     # Show invalid properties with the reasons. Usually used together with valid?
@@ -113,7 +133,9 @@ module TurnkeyClient
           symbol == o.symbol &&
           decimals == o.decimals &&
           logo_url == o.logo_url &&
-          name == o.name
+          name == o.name &&
+          stable == o.stable &&
+          earn_providers == o.earn_providers
     end
 
     # @see the `==` method
@@ -125,7 +147,7 @@ module TurnkeyClient
     # Calculates hash code according to all attributes.
     # @return [Integer] Hash code
     def hash
-      [caip19, symbol, decimals, logo_url, name].hash
+      [caip19, symbol, decimals, logo_url, name, stable, earn_providers].hash
     end
 
     # Builds the object from hash

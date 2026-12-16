@@ -29,6 +29,9 @@ module TurnkeyClient
     # Accompanying notes for a Policy (optional).
     attr_accessor :policy_notes
 
+    # The time expression that triggers the Effect (optional).
+    attr_accessor :time
+
     # Attribute mapping from ruby-style variable name to JSON key.
     def self.attribute_map
       {
@@ -37,7 +40,8 @@ module TurnkeyClient
         :'policy_effect' => :'policyEffect',
         :'policy_condition' => :'policyCondition',
         :'policy_consensus' => :'policyConsensus',
-        :'policy_notes' => :'policyNotes'
+        :'policy_notes' => :'policyNotes',
+        :'time' => :'time'
       }
     end
 
@@ -49,7 +53,8 @@ module TurnkeyClient
         :'policy_effect' => :'Object',
         :'policy_condition' => :'Object',
         :'policy_consensus' => :'Object',
-        :'policy_notes' => :'Object'
+        :'policy_notes' => :'Object',
+        :'time' => :'Object'
       }
     end
 
@@ -59,7 +64,8 @@ module TurnkeyClient
         :'policy_name',
         :'policy_condition',
         :'policy_consensus',
-        :'policy_notes'
+        :'policy_notes',
+        :'time'
       ])
     end
   
@@ -101,6 +107,10 @@ module TurnkeyClient
       if attributes.key?(:'policy_notes')
         self.policy_notes = attributes[:'policy_notes']
       end
+
+      if attributes.key?(:'time')
+        self.time = attributes[:'time']
+      end
     end
 
     # Show invalid properties with the reasons. Usually used together with valid?
@@ -131,7 +141,8 @@ module TurnkeyClient
           policy_effect == o.policy_effect &&
           policy_condition == o.policy_condition &&
           policy_consensus == o.policy_consensus &&
-          policy_notes == o.policy_notes
+          policy_notes == o.policy_notes &&
+          time == o.time
     end
 
     # @see the `==` method
@@ -143,7 +154,7 @@ module TurnkeyClient
     # Calculates hash code according to all attributes.
     # @return [Integer] Hash code
     def hash
-      [policy_id, policy_name, policy_effect, policy_condition, policy_consensus, policy_notes].hash
+      [policy_id, policy_name, policy_effect, policy_condition, policy_consensus, policy_notes, time].hash
     end
 
     # Builds the object from hash

@@ -288,6 +288,122 @@ module TurnkeyClient
 
     attr_accessor :post_tvc_quorum_key_share_intent
 
+    attr_accessor :eth_send_transaction_intent_v2
+
+    attr_accessor :create_mfa_policy_intent
+
+    attr_accessor :update_mfa_policy_intent
+
+    attr_accessor :delete_mfa_policy_intent
+
+    attr_accessor :create_session_profile_intent
+
+    attr_accessor :earn_deploy_wrapper_intent
+
+    attr_accessor :earn_deposit_intent
+
+    attr_accessor :earn_withdraw_intent
+
+    attr_accessor :execute_swap_intent
+
+    attr_accessor :upsert_swap_config_intent
+
+    attr_accessor :create_tvc_operator_intent
+
+    attr_accessor :create_tvc_quorum_key_intent
+
+    attr_accessor :re_encrypt_tvc_quorum_key_share_intent
+
+    attr_accessor :init_import_secrets_intent
+
+    attr_accessor :sol_send_transaction_intent_v2
+
+    attr_accessor :claim_swap_fees_intent
+
+    attr_accessor :earn_set_wrapper_state_intent
+
+    attr_accessor :claim_earn_fees_intent
+
+    attr_accessor :update_wallet_account_name_intent
+
+    attr_accessor :eth_undelegate7702_intent
+
+    attr_accessor :execute_swap_intent_v2
+
+    attr_accessor :create_swap_quote_intent
+
+    attr_accessor :import_secrets_intent
+
+    attr_accessor :export_secrets_intent
+
+    attr_accessor :create_usage_control_intent
+
+    attr_accessor :delete_usage_controls_intent
+
+    attr_accessor :update_payment_method_intent
+
+    attr_accessor :create_swap_quote_intent_v2
+
+    attr_accessor :execute_swap_intent_v3
+
+    attr_accessor :delete_secrets_intent
+
+    attr_accessor :earn_claim_rewards_intent
+
+    attr_accessor :create_swap_quote_intent_v3
+
+    attr_accessor :create_sub_organization_intent_v9
+
+    attr_accessor :verify_wallet_authenticator_intent
+
+    attr_accessor :upsert_swap_fee_sponsorship_limit_config_intent
+
+    attr_accessor :upsert_swap_fixed_rate_limit_config_intent
+
+    attr_accessor :create_fiat_on_ramp_session_intent
+
+    attr_accessor :create_fiat_off_ramp_session_intent
+
+    attr_accessor :execute_swap_intent_v4
+
+    attr_accessor :create_wallet_authenticators_intent
+
+    attr_accessor :delete_wallet_authenticators_intent
+
+    attr_accessor :enable_sms_for_countries_intent
+
+    attr_accessor :disable_sms_for_countries_intent
+
+    attr_accessor :create_fiat_ramp_credential_intent
+
+    attr_accessor :update_fiat_ramp_credential_intent
+
+    attr_accessor :create_external_signer_intent_v1
+
+    attr_accessor :delete_external_signer_intent_v1
+
+    attr_accessor :mint_jwt_intent
+
+    attr_accessor :add_notification_domains_intent
+
+    attr_accessor :delete_notification_domains_intent
+
+    attr_accessor :init_oauth2_authenticate_intent
+
+    attr_accessor :oauth2_authenticate_intent_v2
+
+    attr_accessor :create_ip_allowlists_intent
+
+    attr_accessor :update_ip_allowlist_rules_intent
+
+    attr_accessor :set_ip_allowlist_enforcement_intent
+
+    attr_accessor :delete_ip_allowlists_intent
+
+    attr_accessor :verify_otp_intent_v3
+
+    attr_accessor :tron_send_transaction_intent
+
     # Attribute mapping from ruby-style variable name to JSON key.
     def self.attribute_map
       {
@@ -428,7 +544,65 @@ module TurnkeyClient
         :'spark_prepare_transfer_intent' => :'sparkPrepareTransferIntent',
         :'spark_claim_transfer_intent' => :'sparkClaimTransferIntent',
         :'spark_prepare_lightning_receive_intent' => :'sparkPrepareLightningReceiveIntent',
-        :'post_tvc_quorum_key_share_intent' => :'postTvcQuorumKeyShareIntent'
+        :'post_tvc_quorum_key_share_intent' => :'postTvcQuorumKeyShareIntent',
+        :'eth_send_transaction_intent_v2' => :'ethSendTransactionIntentV2',
+        :'create_mfa_policy_intent' => :'createMfaPolicyIntent',
+        :'update_mfa_policy_intent' => :'updateMfaPolicyIntent',
+        :'delete_mfa_policy_intent' => :'deleteMfaPolicyIntent',
+        :'create_session_profile_intent' => :'createSessionProfileIntent',
+        :'earn_deploy_wrapper_intent' => :'earnDeployWrapperIntent',
+        :'earn_deposit_intent' => :'earnDepositIntent',
+        :'earn_withdraw_intent' => :'earnWithdrawIntent',
+        :'execute_swap_intent' => :'executeSwapIntent',
+        :'upsert_swap_config_intent' => :'upsertSwapConfigIntent',
+        :'create_tvc_operator_intent' => :'createTvcOperatorIntent',
+        :'create_tvc_quorum_key_intent' => :'createTvcQuorumKeyIntent',
+        :'re_encrypt_tvc_quorum_key_share_intent' => :'reEncryptTvcQuorumKeyShareIntent',
+        :'init_import_secrets_intent' => :'initImportSecretsIntent',
+        :'sol_send_transaction_intent_v2' => :'solSendTransactionIntentV2',
+        :'claim_swap_fees_intent' => :'claimSwapFeesIntent',
+        :'earn_set_wrapper_state_intent' => :'earnSetWrapperStateIntent',
+        :'claim_earn_fees_intent' => :'claimEarnFeesIntent',
+        :'update_wallet_account_name_intent' => :'updateWalletAccountNameIntent',
+        :'eth_undelegate7702_intent' => :'ethUndelegate7702Intent',
+        :'execute_swap_intent_v2' => :'executeSwapIntentV2',
+        :'create_swap_quote_intent' => :'createSwapQuoteIntent',
+        :'import_secrets_intent' => :'importSecretsIntent',
+        :'export_secrets_intent' => :'exportSecretsIntent',
+        :'create_usage_control_intent' => :'createUsageControlIntent',
+        :'delete_usage_controls_intent' => :'deleteUsageControlsIntent',
+        :'update_payment_method_intent' => :'updatePaymentMethodIntent',
+        :'create_swap_quote_intent_v2' => :'createSwapQuoteIntentV2',
+        :'execute_swap_intent_v3' => :'executeSwapIntentV3',
+        :'delete_secrets_intent' => :'deleteSecretsIntent',
+        :'earn_claim_rewards_intent' => :'earnClaimRewardsIntent',
+        :'create_swap_quote_intent_v3' => :'createSwapQuoteIntentV3',
+        :'create_sub_organization_intent_v9' => :'createSubOrganizationIntentV9',
+        :'verify_wallet_authenticator_intent' => :'verifyWalletAuthenticatorIntent',
+        :'upsert_swap_fee_sponsorship_limit_config_intent' => :'upsertSwapFeeSponsorshipLimitConfigIntent',
+        :'upsert_swap_fixed_rate_limit_config_intent' => :'upsertSwapFixedRateLimitConfigIntent',
+        :'create_fiat_on_ramp_session_intent' => :'createFiatOnRampSessionIntent',
+        :'create_fiat_off_ramp_session_intent' => :'createFiatOffRampSessionIntent',
+        :'execute_swap_intent_v4' => :'executeSwapIntentV4',
+        :'create_wallet_authenticators_intent' => :'createWalletAuthenticatorsIntent',
+        :'delete_wallet_authenticators_intent' => :'deleteWalletAuthenticatorsIntent',
+        :'enable_sms_for_countries_intent' => :'enableSmsForCountriesIntent',
+        :'disable_sms_for_countries_intent' => :'disableSmsForCountriesIntent',
+        :'create_fiat_ramp_credential_intent' => :'createFiatRampCredentialIntent',
+        :'update_fiat_ramp_credential_intent' => :'updateFiatRampCredentialIntent',
+        :'create_external_signer_intent_v1' => :'createExternalSignerIntentV1',
+        :'delete_external_signer_intent_v1' => :'deleteExternalSignerIntentV1',
+        :'mint_jwt_intent' => :'mintJwtIntent',
+        :'add_notification_domains_intent' => :'addNotificationDomainsIntent',
+        :'delete_notification_domains_intent' => :'deleteNotificationDomainsIntent',
+        :'init_oauth2_authenticate_intent' => :'initOauth2AuthenticateIntent',
+        :'oauth2_authenticate_intent_v2' => :'oauth2AuthenticateIntentV2',
+        :'create_ip_allowlists_intent' => :'createIpAllowlistsIntent',
+        :'update_ip_allowlist_rules_intent' => :'updateIpAllowlistRulesIntent',
+        :'set_ip_allowlist_enforcement_intent' => :'setIpAllowlistEnforcementIntent',
+        :'delete_ip_allowlists_intent' => :'deleteIpAllowlistsIntent',
+        :'verify_otp_intent_v3' => :'verifyOtpIntentV3',
+        :'tron_send_transaction_intent' => :'tronSendTransactionIntent'
       }
     end
 
@@ -572,7 +746,65 @@ module TurnkeyClient
         :'spark_prepare_transfer_intent' => :'Object',
         :'spark_claim_transfer_intent' => :'Object',
         :'spark_prepare_lightning_receive_intent' => :'Object',
-        :'post_tvc_quorum_key_share_intent' => :'Object'
+        :'post_tvc_quorum_key_share_intent' => :'Object',
+        :'eth_send_transaction_intent_v2' => :'Object',
+        :'create_mfa_policy_intent' => :'Object',
+        :'update_mfa_policy_intent' => :'Object',
+        :'delete_mfa_policy_intent' => :'Object',
+        :'create_session_profile_intent' => :'Object',
+        :'earn_deploy_wrapper_intent' => :'Object',
+        :'earn_deposit_intent' => :'Object',
+        :'earn_withdraw_intent' => :'Object',
+        :'execute_swap_intent' => :'Object',
+        :'upsert_swap_config_intent' => :'Object',
+        :'create_tvc_operator_intent' => :'Object',
+        :'create_tvc_quorum_key_intent' => :'Object',
+        :'re_encrypt_tvc_quorum_key_share_intent' => :'Object',
+        :'init_import_secrets_intent' => :'Object',
+        :'sol_send_transaction_intent_v2' => :'Object',
+        :'claim_swap_fees_intent' => :'Object',
+        :'earn_set_wrapper_state_intent' => :'Object',
+        :'claim_earn_fees_intent' => :'Object',
+        :'update_wallet_account_name_intent' => :'Object',
+        :'eth_undelegate7702_intent' => :'Object',
+        :'execute_swap_intent_v2' => :'Object',
+        :'create_swap_quote_intent' => :'Object',
+        :'import_secrets_intent' => :'Object',
+        :'export_secrets_intent' => :'Object',
+        :'create_usage_control_intent' => :'Object',
+        :'delete_usage_controls_intent' => :'Object',
+        :'update_payment_method_intent' => :'Object',
+        :'create_swap_quote_intent_v2' => :'Object',
+        :'execute_swap_intent_v3' => :'Object',
+        :'delete_secrets_intent' => :'Object',
+        :'earn_claim_rewards_intent' => :'Object',
+        :'create_swap_quote_intent_v3' => :'Object',
+        :'create_sub_organization_intent_v9' => :'Object',
+        :'verify_wallet_authenticator_intent' => :'Object',
+        :'upsert_swap_fee_sponsorship_limit_config_intent' => :'Object',
+        :'upsert_swap_fixed_rate_limit_config_intent' => :'Object',
+        :'create_fiat_on_ramp_session_intent' => :'Object',
+        :'create_fiat_off_ramp_session_intent' => :'Object',
+        :'execute_swap_intent_v4' => :'Object',
+        :'create_wallet_authenticators_intent' => :'Object',
+        :'delete_wallet_authenticators_intent' => :'Object',
+        :'enable_sms_for_countries_intent' => :'Object',
+        :'disable_sms_for_countries_intent' => :'Object',
+        :'create_fiat_ramp_credential_intent' => :'Object',
+        :'update_fiat_ramp_credential_intent' => :'Object',
+        :'create_external_signer_intent_v1' => :'Object',
+        :'delete_external_signer_intent_v1' => :'Object',
+        :'mint_jwt_intent' => :'Object',
+        :'add_notification_domains_intent' => :'Object',
+        :'delete_notification_domains_intent' => :'Object',
+        :'init_oauth2_authenticate_intent' => :'Object',
+        :'oauth2_authenticate_intent_v2' => :'Object',
+        :'create_ip_allowlists_intent' => :'Object',
+        :'update_ip_allowlist_rules_intent' => :'Object',
+        :'set_ip_allowlist_enforcement_intent' => :'Object',
+        :'delete_ip_allowlists_intent' => :'Object',
+        :'verify_otp_intent_v3' => :'Object',
+        :'tron_send_transaction_intent' => :'Object'
       }
     end
 
@@ -1148,6 +1380,238 @@ module TurnkeyClient
       if attributes.key?(:'post_tvc_quorum_key_share_intent')
         self.post_tvc_quorum_key_share_intent = attributes[:'post_tvc_quorum_key_share_intent']
       end
+
+      if attributes.key?(:'eth_send_transaction_intent_v2')
+        self.eth_send_transaction_intent_v2 = attributes[:'eth_send_transaction_intent_v2']
+      end
+
+      if attributes.key?(:'create_mfa_policy_intent')
+        self.create_mfa_policy_intent = attributes[:'create_mfa_policy_intent']
+      end
+
+      if attributes.key?(:'update_mfa_policy_intent')
+        self.update_mfa_policy_intent = attributes[:'update_mfa_policy_intent']
+      end
+
+      if attributes.key?(:'delete_mfa_policy_intent')
+        self.delete_mfa_policy_intent = attributes[:'delete_mfa_policy_intent']
+      end
+
+      if attributes.key?(:'create_session_profile_intent')
+        self.create_session_profile_intent = attributes[:'create_session_profile_intent']
+      end
+
+      if attributes.key?(:'earn_deploy_wrapper_intent')
+        self.earn_deploy_wrapper_intent = attributes[:'earn_deploy_wrapper_intent']
+      end
+
+      if attributes.key?(:'earn_deposit_intent')
+        self.earn_deposit_intent = attributes[:'earn_deposit_intent']
+      end
+
+      if attributes.key?(:'earn_withdraw_intent')
+        self.earn_withdraw_intent = attributes[:'earn_withdraw_intent']
+      end
+
+      if attributes.key?(:'execute_swap_intent')
+        self.execute_swap_intent = attributes[:'execute_swap_intent']
+      end
+
+      if attributes.key?(:'upsert_swap_config_intent')
+        self.upsert_swap_config_intent = attributes[:'upsert_swap_config_intent']
+      end
+
+      if attributes.key?(:'create_tvc_operator_intent')
+        self.create_tvc_operator_intent = attributes[:'create_tvc_operator_intent']
+      end
+
+      if attributes.key?(:'create_tvc_quorum_key_intent')
+        self.create_tvc_quorum_key_intent = attributes[:'create_tvc_quorum_key_intent']
+      end
+
+      if attributes.key?(:'re_encrypt_tvc_quorum_key_share_intent')
+        self.re_encrypt_tvc_quorum_key_share_intent = attributes[:'re_encrypt_tvc_quorum_key_share_intent']
+      end
+
+      if attributes.key?(:'init_import_secrets_intent')
+        self.init_import_secrets_intent = attributes[:'init_import_secrets_intent']
+      end
+
+      if attributes.key?(:'sol_send_transaction_intent_v2')
+        self.sol_send_transaction_intent_v2 = attributes[:'sol_send_transaction_intent_v2']
+      end
+
+      if attributes.key?(:'claim_swap_fees_intent')
+        self.claim_swap_fees_intent = attributes[:'claim_swap_fees_intent']
+      end
+
+      if attributes.key?(:'earn_set_wrapper_state_intent')
+        self.earn_set_wrapper_state_intent = attributes[:'earn_set_wrapper_state_intent']
+      end
+
+      if attributes.key?(:'claim_earn_fees_intent')
+        self.claim_earn_fees_intent = attributes[:'claim_earn_fees_intent']
+      end
+
+      if attributes.key?(:'update_wallet_account_name_intent')
+        self.update_wallet_account_name_intent = attributes[:'update_wallet_account_name_intent']
+      end
+
+      if attributes.key?(:'eth_undelegate7702_intent')
+        self.eth_undelegate7702_intent = attributes[:'eth_undelegate7702_intent']
+      end
+
+      if attributes.key?(:'execute_swap_intent_v2')
+        self.execute_swap_intent_v2 = attributes[:'execute_swap_intent_v2']
+      end
+
+      if attributes.key?(:'create_swap_quote_intent')
+        self.create_swap_quote_intent = attributes[:'create_swap_quote_intent']
+      end
+
+      if attributes.key?(:'import_secrets_intent')
+        self.import_secrets_intent = attributes[:'import_secrets_intent']
+      end
+
+      if attributes.key?(:'export_secrets_intent')
+        self.export_secrets_intent = attributes[:'export_secrets_intent']
+      end
+
+      if attributes.key?(:'create_usage_control_intent')
+        self.create_usage_control_intent = attributes[:'create_usage_control_intent']
+      end
+
+      if attributes.key?(:'delete_usage_controls_intent')
+        self.delete_usage_controls_intent = attributes[:'delete_usage_controls_intent']
+      end
+
+      if attributes.key?(:'update_payment_method_intent')
+        self.update_payment_method_intent = attributes[:'update_payment_method_intent']
+      end
+
+      if attributes.key?(:'create_swap_quote_intent_v2')
+        self.create_swap_quote_intent_v2 = attributes[:'create_swap_quote_intent_v2']
+      end
+
+      if attributes.key?(:'execute_swap_intent_v3')
+        self.execute_swap_intent_v3 = attributes[:'execute_swap_intent_v3']
+      end
+
+      if attributes.key?(:'delete_secrets_intent')
+        self.delete_secrets_intent = attributes[:'delete_secrets_intent']
+      end
+
+      if attributes.key?(:'earn_claim_rewards_intent')
+        self.earn_claim_rewards_intent = attributes[:'earn_claim_rewards_intent']
+      end
+
+      if attributes.key?(:'create_swap_quote_intent_v3')
+        self.create_swap_quote_intent_v3 = attributes[:'create_swap_quote_intent_v3']
+      end
+
+      if attributes.key?(:'create_sub_organization_intent_v9')
+        self.create_sub_organization_intent_v9 = attributes[:'create_sub_organization_intent_v9']
+      end
+
+      if attributes.key?(:'verify_wallet_authenticator_intent')
+        self.verify_wallet_authenticator_intent = attributes[:'verify_wallet_authenticator_intent']
+      end
+
+      if attributes.key?(:'upsert_swap_fee_sponsorship_limit_config_intent')
+        self.upsert_swap_fee_sponsorship_limit_config_intent = attributes[:'upsert_swap_fee_sponsorship_limit_config_intent']
+      end
+
+      if attributes.key?(:'upsert_swap_fixed_rate_limit_config_intent')
+        self.upsert_swap_fixed_rate_limit_config_intent = attributes[:'upsert_swap_fixed_rate_limit_config_intent']
+      end
+
+      if attributes.key?(:'create_fiat_on_ramp_session_intent')
+        self.create_fiat_on_ramp_session_intent = attributes[:'create_fiat_on_ramp_session_intent']
+      end
+
+      if attributes.key?(:'create_fiat_off_ramp_session_intent')
+        self.create_fiat_off_ramp_session_intent = attributes[:'create_fiat_off_ramp_session_intent']
+      end
+
+      if attributes.key?(:'execute_swap_intent_v4')
+        self.execute_swap_intent_v4 = attributes[:'execute_swap_intent_v4']
+      end
+
+      if attributes.key?(:'create_wallet_authenticators_intent')
+        self.create_wallet_authenticators_intent = attributes[:'create_wallet_authenticators_intent']
+      end
+
+      if attributes.key?(:'delete_wallet_authenticators_intent')
+        self.delete_wallet_authenticators_intent = attributes[:'delete_wallet_authenticators_intent']
+      end
+
+      if attributes.key?(:'enable_sms_for_countries_intent')
+        self.enable_sms_for_countries_intent = attributes[:'enable_sms_for_countries_intent']
+      end
+
+      if attributes.key?(:'disable_sms_for_countries_intent')
+        self.disable_sms_for_countries_intent = attributes[:'disable_sms_for_countries_intent']
+      end
+
+      if attributes.key?(:'create_fiat_ramp_credential_intent')
+        self.create_fiat_ramp_credential_intent = attributes[:'create_fiat_ramp_credential_intent']
+      end
+
+      if attributes.key?(:'update_fiat_ramp_credential_intent')
+        self.update_fiat_ramp_credential_intent = attributes[:'update_fiat_ramp_credential_intent']
+      end
+
+      if attributes.key?(:'create_external_signer_intent_v1')
+        self.create_external_signer_intent_v1 = attributes[:'create_external_signer_intent_v1']
+      end
+
+      if attributes.key?(:'delete_external_signer_intent_v1')
+        self.delete_external_signer_intent_v1 = attributes[:'delete_external_signer_intent_v1']
+      end
+
+      if attributes.key?(:'mint_jwt_intent')
+        self.mint_jwt_intent = attributes[:'mint_jwt_intent']
+      end
+
+      if attributes.key?(:'add_notification_domains_intent')
+        self.add_notification_domains_intent = attributes[:'add_notification_domains_intent']
+      end
+
+      if attributes.key?(:'delete_notification_domains_intent')
+        self.delete_notification_domains_intent = attributes[:'delete_notification_domains_intent']
+      end
+
+      if attributes.key?(:'init_oauth2_authenticate_intent')
+        self.init_oauth2_authenticate_intent = attributes[:'init_oauth2_authenticate_intent']
+      end
+
+      if attributes.key?(:'oauth2_authenticate_intent_v2')
+        self.oauth2_authenticate_intent_v2 = attributes[:'oauth2_authenticate_intent_v2']
+      end
+
+      if attributes.key?(:'create_ip_allowlists_intent')
+        self.create_ip_allowlists_intent = attributes[:'create_ip_allowlists_intent']
+      end
+
+      if attributes.key?(:'update_ip_allowlist_rules_intent')
+        self.update_ip_allowlist_rules_intent = attributes[:'update_ip_allowlist_rules_intent']
+      end
+
+      if attributes.key?(:'set_ip_allowlist_enforcement_intent')
+        self.set_ip_allowlist_enforcement_intent = attributes[:'set_ip_allowlist_enforcement_intent']
+      end
+
+      if attributes.key?(:'delete_ip_allowlists_intent')
+        self.delete_ip_allowlists_intent = attributes[:'delete_ip_allowlists_intent']
+      end
+
+      if attributes.key?(:'verify_otp_intent_v3')
+        self.verify_otp_intent_v3 = attributes[:'verify_otp_intent_v3']
+      end
+
+      if attributes.key?(:'tron_send_transaction_intent')
+        self.tron_send_transaction_intent = attributes[:'tron_send_transaction_intent']
+      end
     end
 
     # Show invalid properties with the reasons. Usually used together with valid?
@@ -1305,7 +1769,65 @@ module TurnkeyClient
           spark_prepare_transfer_intent == o.spark_prepare_transfer_intent &&
           spark_claim_transfer_intent == o.spark_claim_transfer_intent &&
           spark_prepare_lightning_receive_intent == o.spark_prepare_lightning_receive_intent &&
-          post_tvc_quorum_key_share_intent == o.post_tvc_quorum_key_share_intent
+          post_tvc_quorum_key_share_intent == o.post_tvc_quorum_key_share_intent &&
+          eth_send_transaction_intent_v2 == o.eth_send_transaction_intent_v2 &&
+          create_mfa_policy_intent == o.create_mfa_policy_intent &&
+          update_mfa_policy_intent == o.update_mfa_policy_intent &&
+          delete_mfa_policy_intent == o.delete_mfa_policy_intent &&
+          create_session_profile_intent == o.create_session_profile_intent &&
+          earn_deploy_wrapper_intent == o.earn_deploy_wrapper_intent &&
+          earn_deposit_intent == o.earn_deposit_intent &&
+          earn_withdraw_intent == o.earn_withdraw_intent &&
+          execute_swap_intent == o.execute_swap_intent &&
+          upsert_swap_config_intent == o.upsert_swap_config_intent &&
+          create_tvc_operator_intent == o.create_tvc_operator_intent &&
+          create_tvc_quorum_key_intent == o.create_tvc_quorum_key_intent &&
+          re_encrypt_tvc_quorum_key_share_intent == o.re_encrypt_tvc_quorum_key_share_intent &&
+          init_import_secrets_intent == o.init_import_secrets_intent &&
+          sol_send_transaction_intent_v2 == o.sol_send_transaction_intent_v2 &&
+          claim_swap_fees_intent == o.claim_swap_fees_intent &&
+          earn_set_wrapper_state_intent == o.earn_set_wrapper_state_intent &&
+          claim_earn_fees_intent == o.claim_earn_fees_intent &&
+          update_wallet_account_name_intent == o.update_wallet_account_name_intent &&
+          eth_undelegate7702_intent == o.eth_undelegate7702_intent &&
+          execute_swap_intent_v2 == o.execute_swap_intent_v2 &&
+          create_swap_quote_intent == o.create_swap_quote_intent &&
+          import_secrets_intent == o.import_secrets_intent &&
+          export_secrets_intent == o.export_secrets_intent &&
+          create_usage_control_intent == o.create_usage_control_intent &&
+          delete_usage_controls_intent == o.delete_usage_controls_intent &&
+          update_payment_method_intent == o.update_payment_method_intent &&
+          create_swap_quote_intent_v2 == o.create_swap_quote_intent_v2 &&
+          execute_swap_intent_v3 == o.execute_swap_intent_v3 &&
+          delete_secrets_intent == o.delete_secrets_intent &&
+          earn_claim_rewards_intent == o.earn_claim_rewards_intent &&
+          create_swap_quote_intent_v3 == o.create_swap_quote_intent_v3 &&
+          create_sub_organization_intent_v9 == o.create_sub_organization_intent_v9 &&
+          verify_wallet_authenticator_intent == o.verify_wallet_authenticator_intent &&
+          upsert_swap_fee_sponsorship_limit_config_intent == o.upsert_swap_fee_sponsorship_limit_config_intent &&
+          upsert_swap_fixed_rate_limit_config_intent == o.upsert_swap_fixed_rate_limit_config_intent &&
+          create_fiat_on_ramp_session_intent == o.create_fiat_on_ramp_session_intent &&
+          create_fiat_off_ramp_session_intent == o.create_fiat_off_ramp_session_intent &&
+          execute_swap_intent_v4 == o.execute_swap_intent_v4 &&
+          create_wallet_authenticators_intent == o.create_wallet_authenticators_intent &&
+          delete_wallet_authenticators_intent == o.delete_wallet_authenticators_intent &&
+          enable_sms_for_countries_intent == o.enable_sms_for_countries_intent &&
+          disable_sms_for_countries_intent == o.disable_sms_for_countries_intent &&
+          create_fiat_ramp_credential_intent == o.create_fiat_ramp_credential_intent &&
+          update_fiat_ramp_credential_intent == o.update_fiat_ramp_credential_intent &&
+          create_external_signer_intent_v1 == o.create_external_signer_intent_v1 &&
+          delete_external_signer_intent_v1 == o.delete_external_signer_intent_v1 &&
+          mint_jwt_intent == o.mint_jwt_intent &&
+          add_notification_domains_intent == o.add_notification_domains_intent &&
+          delete_notification_domains_intent == o.delete_notification_domains_intent &&
+          init_oauth2_authenticate_intent == o.init_oauth2_authenticate_intent &&
+          oauth2_authenticate_intent_v2 == o.oauth2_authenticate_intent_v2 &&
+          create_ip_allowlists_intent == o.create_ip_allowlists_intent &&
+          update_ip_allowlist_rules_intent == o.update_ip_allowlist_rules_intent &&
+          set_ip_allowlist_enforcement_intent == o.set_ip_allowlist_enforcement_intent &&
+          delete_ip_allowlists_intent == o.delete_ip_allowlists_intent &&
+          verify_otp_intent_v3 == o.verify_otp_intent_v3 &&
+          tron_send_transaction_intent == o.tron_send_transaction_intent
     end
 
     # @see the `==` method
@@ -1317,7 +1839,7 @@ module TurnkeyClient
     # Calculates hash code according to all attributes.
     # @return [Integer] Hash code
     def hash
-      [create_organization_intent, create_authenticators_intent, create_users_intent, create_private_keys_intent, sign_raw_payload_intent, create_invitations_intent, accept_invitation_intent, create_policy_intent, disable_private_key_intent, delete_users_intent, delete_authenticators_intent, delete_invitation_intent, delete_organization_intent, delete_policy_intent, create_user_tag_intent, delete_user_tags_intent, sign_transaction_intent, create_api_keys_intent, delete_api_keys_intent, approve_activity_intent, reject_activity_intent, create_private_key_tag_intent, delete_private_key_tags_intent, create_policy_intent_v2, set_payment_method_intent, activate_billing_tier_intent, delete_payment_method_intent, create_policy_intent_v3, create_api_only_users_intent, update_root_quorum_intent, update_user_tag_intent, update_private_key_tag_intent, create_authenticators_intent_v2, accept_invitation_intent_v2, create_organization_intent_v2, create_users_intent_v2, create_sub_organization_intent, create_sub_organization_intent_v2, update_allowed_origins_intent, create_private_keys_intent_v2, update_user_intent, update_policy_intent, set_payment_method_intent_v2, create_sub_organization_intent_v3, create_wallet_intent, create_wallet_accounts_intent, init_user_email_recovery_intent, recover_user_intent, set_organization_feature_intent, remove_organization_feature_intent, sign_raw_payload_intent_v2, sign_transaction_intent_v2, export_private_key_intent, export_wallet_intent, create_sub_organization_intent_v4, email_auth_intent, export_wallet_account_intent, init_import_wallet_intent, import_wallet_intent, init_import_private_key_intent, import_private_key_intent, create_policies_intent, sign_raw_payloads_intent, create_read_only_session_intent, create_oauth_providers_intent, delete_oauth_providers_intent, create_sub_organization_intent_v5, oauth_intent, create_api_keys_intent_v2, create_read_write_session_intent, email_auth_intent_v2, create_sub_organization_intent_v6, delete_private_keys_intent, delete_wallets_intent, create_read_write_session_intent_v2, delete_sub_organization_intent, init_otp_auth_intent, otp_auth_intent, create_sub_organization_intent_v7, update_wallet_intent, update_policy_intent_v2, create_users_intent_v3, init_otp_auth_intent_v2, init_otp_intent, verify_otp_intent, otp_login_intent, stamp_login_intent, oauth_login_intent, update_user_name_intent, update_user_email_intent, update_user_phone_number_intent, init_fiat_on_ramp_intent, create_smart_contract_interface_intent, delete_smart_contract_interface_intent, enable_auth_proxy_intent, disable_auth_proxy_intent, update_auth_proxy_config_intent, create_oauth2_credential_intent, update_oauth2_credential_intent, delete_oauth2_credential_intent, oauth2_authenticate_intent, delete_wallet_accounts_intent, delete_policies_intent, eth_send_raw_transaction_intent, eth_send_transaction_intent, create_fiat_on_ramp_credential_intent, update_fiat_on_ramp_credential_intent, delete_fiat_on_ramp_credential_intent, email_auth_intent_v3, init_user_email_recovery_intent_v2, init_otp_intent_v2, init_otp_auth_intent_v3, upsert_gas_usage_config_intent, create_tvc_app_intent, create_tvc_deployment_intent, create_tvc_manifest_approvals_intent, sol_send_transaction_intent, init_otp_intent_v3, verify_otp_intent_v2, otp_login_intent_v2, update_organization_name_intent, create_sub_organization_intent_v8, create_oauth_providers_intent_v2, create_users_intent_v4, create_webhook_endpoint_intent, update_webhook_endpoint_intent, delete_webhook_endpoint_intent, set_ip_allowlist_intent, remove_ip_allowlist_intent, update_tvc_app_live_deployment_intent, delete_tvc_deployment_intent, delete_tvc_app_and_deployments_intent, restore_tvc_deployment_intent, spark_sign_frost_intent, spark_prepare_transfer_intent, spark_claim_transfer_intent, spark_prepare_lightning_receive_intent, post_tvc_quorum_key_share_intent].hash
+      [create_organization_intent, create_authenticators_intent, create_users_intent, create_private_keys_intent, sign_raw_payload_intent, create_invitations_intent, accept_invitation_intent, create_policy_intent, disable_private_key_intent, delete_users_intent, delete_authenticators_intent, delete_invitation_intent, delete_organization_intent, delete_policy_intent, create_user_tag_intent, delete_user_tags_intent, sign_transaction_intent, create_api_keys_intent, delete_api_keys_intent, approve_activity_intent, reject_activity_intent, create_private_key_tag_intent, delete_private_key_tags_intent, create_policy_intent_v2, set_payment_method_intent, activate_billing_tier_intent, delete_payment_method_intent, create_policy_intent_v3, create_api_only_users_intent, update_root_quorum_intent, update_user_tag_intent, update_private_key_tag_intent, create_authenticators_intent_v2, accept_invitation_intent_v2, create_organization_intent_v2, create_users_intent_v2, create_sub_organization_intent, create_sub_organization_intent_v2, update_allowed_origins_intent, create_private_keys_intent_v2, update_user_intent, update_policy_intent, set_payment_method_intent_v2, create_sub_organization_intent_v3, create_wallet_intent, create_wallet_accounts_intent, init_user_email_recovery_intent, recover_user_intent, set_organization_feature_intent, remove_organization_feature_intent, sign_raw_payload_intent_v2, sign_transaction_intent_v2, export_private_key_intent, export_wallet_intent, create_sub_organization_intent_v4, email_auth_intent, export_wallet_account_intent, init_import_wallet_intent, import_wallet_intent, init_import_private_key_intent, import_private_key_intent, create_policies_intent, sign_raw_payloads_intent, create_read_only_session_intent, create_oauth_providers_intent, delete_oauth_providers_intent, create_sub_organization_intent_v5, oauth_intent, create_api_keys_intent_v2, create_read_write_session_intent, email_auth_intent_v2, create_sub_organization_intent_v6, delete_private_keys_intent, delete_wallets_intent, create_read_write_session_intent_v2, delete_sub_organization_intent, init_otp_auth_intent, otp_auth_intent, create_sub_organization_intent_v7, update_wallet_intent, update_policy_intent_v2, create_users_intent_v3, init_otp_auth_intent_v2, init_otp_intent, verify_otp_intent, otp_login_intent, stamp_login_intent, oauth_login_intent, update_user_name_intent, update_user_email_intent, update_user_phone_number_intent, init_fiat_on_ramp_intent, create_smart_contract_interface_intent, delete_smart_contract_interface_intent, enable_auth_proxy_intent, disable_auth_proxy_intent, update_auth_proxy_config_intent, create_oauth2_credential_intent, update_oauth2_credential_intent, delete_oauth2_credential_intent, oauth2_authenticate_intent, delete_wallet_accounts_intent, delete_policies_intent, eth_send_raw_transaction_intent, eth_send_transaction_intent, create_fiat_on_ramp_credential_intent, update_fiat_on_ramp_credential_intent, delete_fiat_on_ramp_credential_intent, email_auth_intent_v3, init_user_email_recovery_intent_v2, init_otp_intent_v2, init_otp_auth_intent_v3, upsert_gas_usage_config_intent, create_tvc_app_intent, create_tvc_deployment_intent, create_tvc_manifest_approvals_intent, sol_send_transaction_intent, init_otp_intent_v3, verify_otp_intent_v2, otp_login_intent_v2, update_organization_name_intent, create_sub_organization_intent_v8, create_oauth_providers_intent_v2, create_users_intent_v4, create_webhook_endpoint_intent, update_webhook_endpoint_intent, delete_webhook_endpoint_intent, set_ip_allowlist_intent, remove_ip_allowlist_intent, update_tvc_app_live_deployment_intent, delete_tvc_deployment_intent, delete_tvc_app_and_deployments_intent, restore_tvc_deployment_intent, spark_sign_frost_intent, spark_prepare_transfer_intent, spark_claim_transfer_intent, spark_prepare_lightning_receive_intent, post_tvc_quorum_key_share_intent, eth_send_transaction_intent_v2, create_mfa_policy_intent, update_mfa_policy_intent, delete_mfa_policy_intent, create_session_profile_intent, earn_deploy_wrapper_intent, earn_deposit_intent, earn_withdraw_intent, execute_swap_intent, upsert_swap_config_intent, create_tvc_operator_intent, create_tvc_quorum_key_intent, re_encrypt_tvc_quorum_key_share_intent, init_import_secrets_intent, sol_send_transaction_intent_v2, claim_swap_fees_intent, earn_set_wrapper_state_intent, claim_earn_fees_intent, update_wallet_account_name_intent, eth_undelegate7702_intent, execute_swap_intent_v2, create_swap_quote_intent, import_secrets_intent, export_secrets_intent, create_usage_control_intent, delete_usage_controls_intent, update_payment_method_intent, create_swap_quote_intent_v2, execute_swap_intent_v3, delete_secrets_intent, earn_claim_rewards_intent, create_swap_quote_intent_v3, create_sub_organization_intent_v9, verify_wallet_authenticator_intent, upsert_swap_fee_sponsorship_limit_config_intent, upsert_swap_fixed_rate_limit_config_intent, create_fiat_on_ramp_session_intent, create_fiat_off_ramp_session_intent, execute_swap_intent_v4, create_wallet_authenticators_intent, delete_wallet_authenticators_intent, enable_sms_for_countries_intent, disable_sms_for_countries_intent, create_fiat_ramp_credential_intent, update_fiat_ramp_credential_intent, create_external_signer_intent_v1, delete_external_signer_intent_v1, mint_jwt_intent, add_notification_domains_intent, delete_notification_domains_intent, init_oauth2_authenticate_intent, oauth2_authenticate_intent_v2, create_ip_allowlists_intent, update_ip_allowlist_rules_intent, set_ip_allowlist_enforcement_intent, delete_ip_allowlists_intent, verify_otp_intent_v3, tron_send_transaction_intent].hash
     end
 
     # Builds the object from hash

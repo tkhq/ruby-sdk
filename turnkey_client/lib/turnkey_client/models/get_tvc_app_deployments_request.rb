@@ -12,7 +12,7 @@ require 'date'
 
 module TurnkeyClient
   class GetTvcAppDeploymentsRequest
-    # Unique identifier for a given organization.
+    # Unique identifier for a given Organization.
     attr_accessor :organization_id
 
     # Unique identifier for a given TVC App.

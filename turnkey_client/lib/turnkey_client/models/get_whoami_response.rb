@@ -12,7 +12,7 @@ require 'date'
 
 module TurnkeyClient
   class GetWhoamiResponse
-    # Unique identifier for a given organization.
+    # Unique identifier for a given Organization.
     attr_accessor :organization_id
 
     # Human-readable name for an organization.

@@ -22,6 +22,7 @@ module TurnkeyClient
     READ_WRITE_SESSION_KEY_P256 = 'CREDENTIAL_TYPE_READ_WRITE_SESSION_KEY_P256'.freeze
     OAUTH_KEY_P256 = 'CREDENTIAL_TYPE_OAUTH_KEY_P256'.freeze
     LOGIN = 'CREDENTIAL_TYPE_LOGIN'.freeze
+    API_KEY_ML_DSA_44 = 'CREDENTIAL_TYPE_API_KEY_ML_DSA_44'.freeze
 
     # Builds the enum from string
     # @param [String] The enum value in the form of the string
