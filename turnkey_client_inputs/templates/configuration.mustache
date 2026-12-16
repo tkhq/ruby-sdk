@@ -29,9 +29,13 @@ module {{moduleName}}
     #   config.api_key_prefix['api_key'] = 'Token'
     attr_accessor :api_key_prefix
 
-    # Let users configure their Turnkey API key
+    # Let users configure their Turnkey API key.
+    # api_key_algorithm defaults to API_KEY_CURVE_P256. Pass API_KEY_CURVE_ML_DSA_44
+    # for a post-quantum key. The private key is then a 32-byte hex seed, and the
+    # public key is the 1312-byte raw public key.
     attr_accessor :api_public_key
     attr_accessor :api_private_key
+    attr_accessor :api_key_algorithm
 
     # Defines the username used with HTTP basic authentication.
     #
@@ -138,6 +142,7 @@ module {{moduleName}}
       @inject_format = false
       @force_ending_format = false
       @logger = defined?(Rails) ? Rails.logger : Logger.new(STDOUT)
+      @api_key_algorithm = 'API_KEY_CURVE_P256'
 
       yield(self) if block_given?
     end
