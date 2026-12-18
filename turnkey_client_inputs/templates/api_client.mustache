@@ -13,6 +13,7 @@ require 'json'
 require 'base64'
 
 ASN1_DER_P256_PRIVATE_KEY_PREFIX = "308141020100301306072a8648ce3d020106082a8648ce3d030107042730250201010420"
+ML_DSA_44_PUBLIC_KEY_SIZE = 1312
 
 module {{moduleName}}
   class ApiClient
@@ -43,23 +44,36 @@ module {{moduleName}}
           raise "Unable to find :api_private_key in configuration. Please configure it with `TurnkeyClient.configure`"
       end
 
-      # This hex prefix represents the start of a private key object in ASN.1, encoded in DER
-      # This is necessary to load the private key in raw format with openssl.
-      pkcs8_hex = ASN1_DER_P256_PRIVATE_KEY_PREFIX + config.api_private_key
+      @api_key_algorithm = config.api_key_algorithm || 'API_KEY_CURVE_P256'
 
-      # See https://anthonylewis.com/2011/02/09/to-hex-and-back-with-ruby/
-      pkcs8_bytes = pkcs8_hex.scan(/../).map { |x| x.hex }.pack('c*')
+      case @api_key_algorithm
+      when 'API_KEY_CURVE_P256'
+        # This hex prefix represents the start of a private key object in ASN.1, encoded in DER
+        # This is necessary to load the private key in raw format with openssl.
+        pkcs8_hex = ASN1_DER_P256_PRIVATE_KEY_PREFIX + config.api_private_key
 
-      @turnkey_api_key = OpenSSL::PKey.read(pkcs8_bytes)
-    
-      # Check that we loaded the right key by comparing the public key to the passed in public key
-      if self.turnkey_api_public_key != config.api_public_key.downcase
-          raise "Expected public key to be #{config.api_public_key} (value configured), but computed #{self.turnkey_api_public_key} from configured private key"
+        # See https://anthonylewis.com/2011/02/09/to-hex-and-back-with-ruby/
+        pkcs8_bytes = pkcs8_hex.scan(/../).map { |x| x.hex }.pack('c*')
+
+        @turnkey_api_key = OpenSSL::PKey.read(pkcs8_bytes)
+
+        # Check that we loaded the right key by comparing the public key to the passed in public key
+        if self.turnkey_api_public_key != config.api_public_key.downcase
+            raise "Expected public key to be #{config.api_public_key} (value configured), but computed #{self.turnkey_api_public_key} from configured private key"
+        end
+      when 'API_KEY_CURVE_ML_DSA_44'
+        load_ml_dsa_44_key(config)
+      else
+        raise "Unsupported API key algorithm: #{@api_key_algorithm}"
       end
     end
 
-    # Return the hex-encoded public key in compressed form
+    # Return the hex key to register. Compressed for P-256, raw for ML-DSA-44.
     def turnkey_api_public_key
+      if @api_key_algorithm == 'API_KEY_CURVE_ML_DSA_44'
+        return ml_dsa_44_public_key_bytes.unpack('H*').first
+      end
+
       # This gives the public point as a [OpenSSL::BN](https://ruby-doc.org/stdlib-2.4.1/libdoc/openssl/rdoc/OpenSSL/BN.html)
       public_key_bn = @turnkey_api_key.public_key.to_bn :compressed
       public_key_hex = public_key_bn.to_s 16
@@ -69,19 +83,55 @@ module {{moduleName}}
     # Given a string (often, a POST request body), returns a hash with the correct auth header
     # to authenticate the request.
     def turnkey_stamp(data)
-      hash = OpenSSL::Digest::SHA256.digest(data)
-      signature = @turnkey_api_key.dsa_sign_asn1(hash)
+      if @api_key_algorithm == 'API_KEY_CURVE_ML_DSA_44'
+        signature = @turnkey_api_key.sign(nil, data)
+        public_key = OpenSSL::Digest::SHA256.hexdigest(ml_dsa_44_public_key_bytes)
+        scheme = 'SIGNATURE_SCHEME_TK_API_ML_DSA_44'
+        signature_value = Base64.urlsafe_encode64(signature, padding: false)
+      else
+        hash = OpenSSL::Digest::SHA256.digest(data)
+        signature = @turnkey_api_key.dsa_sign_asn1(hash)
 
-      # See https://anthonylewis.com/2011/02/09/to-hex-and-back-with-ruby/
-      signature_hex = signature.unpack('H*').first
+        # See https://anthonylewis.com/2011/02/09/to-hex-and-back-with-ruby/
+        public_key = self.turnkey_api_public_key
+        scheme = 'SIGNATURE_SCHEME_TK_API_P256'
+        signature_value = signature.unpack('H*').first
+      end
 
       stamp = {
-          publicKey: self.turnkey_api_public_key,
-          scheme: "SIGNATURE_SCHEME_TK_API_P256",
-          signature: signature_hex,
+          publicKey: public_key,
+          scheme: scheme,
+          signature: signature_value,
       }
 
       { "x-stamp" => Base64.urlsafe_encode64(stamp.to_json, padding: false) }
+    end
+
+    def load_ml_dsa_44_key(config)
+      seed = config.api_private_key.to_s
+      unless seed =~ /\A[0-9a-fA-F]{64}\z/
+        raise "Bad API key. Expected a 32-byte API_KEY_CURVE_ML_DSA_44 private key, got #{seed.length / 2} bytes"
+      end
+
+      begin
+        @turnkey_api_key = OpenSSL::PKey.generate_key('ML-DSA-44', hexseed: seed.downcase)
+      rescue OpenSSL::PKey::PKeyError, ArgumentError => e
+        raise "Unable to load an API_KEY_CURVE_ML_DSA_44 key. This requires OpenSSL 3.5 or newer. #{e.message}"
+      end
+
+      derived = ml_dsa_44_public_key_bytes.unpack('H*').first
+      if derived != config.api_public_key.downcase
+        raise "Expected public key to be #{config.api_public_key} (value configured), but computed #{derived} from configured private key"
+      end
+    end
+
+    # The raw ML-DSA-44 public key.
+    def ml_dsa_44_public_key_bytes
+      raw = @turnkey_api_key.raw_public_key
+      if raw.bytesize != ML_DSA_44_PUBLIC_KEY_SIZE
+        raise "Unable to read the ML-DSA-44 public key from OpenSSL"
+      end
+      raw
     end
 
     def self.default

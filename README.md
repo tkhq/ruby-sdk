@@ -22,6 +22,14 @@ client = TurnkeyClient.configure do |c|
     c.api_private_key = "your API private key"
 end
 
+# ML-DSA-44 uses the same client. The private key is a 32-byte hex seed and the
+# public key is the 1312-byte raw key. P-256 stays the default when api_key_algorithm is omitted.
+ml_dsa_client = TurnkeyClient.configure do |c|
+    c.api_public_key = "your ML-DSA-44 public key"
+    c.api_private_key = "your ML-DSA-44 seed"
+    c.api_key_algorithm = "API_KEY_CURVE_ML_DSA_44"
+end
+
 response = TurnkeyClient::SessionsApi.new(client).get_whoami({ organization_id: "your organization ID"})
 puts response
 ```
