@@ -1,4 +1,4 @@
-turnkey_client: turnkey_client_inputs/public_api.swagger.json turnkey_client_inputs/config.json turnkey_client_inputs/templates/*
+turnkey_client: turnkey_client_inputs/public_api.swagger.json turnkey_client_inputs/config.json turnkey_client_inputs/templates/* turnkey_client_inputs/ecdsa.rb turnkey_client_inputs/mldsa.rb
 	swagger-codegen generate \
 		-l ruby \
 		-i turnkey_client_inputs/public_api.swagger.json \
@@ -9,6 +9,8 @@ turnkey_client: turnkey_client_inputs/public_api.swagger.json turnkey_client_inp
 		--disable-examples true
 	rm -rf turnkey_client/docs turnkey_client/spec
 	rm turnkey_client/.rubocop.yml
+	cp turnkey_client_inputs/ecdsa.rb turnkey_client/lib/turnkey_client/ecdsa.rb
+	cp turnkey_client_inputs/mldsa.rb turnkey_client/lib/turnkey_client/mldsa.rb
 
 clean:
 	rm -rf turnkey_client
